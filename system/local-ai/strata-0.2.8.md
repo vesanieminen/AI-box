@@ -77,8 +77,20 @@ The selector configuration validates with 24 routes including the existing
 unlisted image applications, and all 28 suspend-guard tests pass. Both profiles
 were captured and all 39 managed files match their live sources.
 
-System configuration installation, selector reload, live suspend protection,
-model loading, inference, vision and tool calls remain unverified pending
-administrator authentication. Full-context stability, long-running performance
-and calibration for 0.1.54 are also unverified. Validation artifacts remain
-outside Git under `~/.cache/strata-0.2.8-validation/`.
+Installed system configuration and suspend guard match the retained templates;
+both services are active and the running selector advertises both new entries.
+Both models loaded with a 262144-token context and passed arithmetic (323) and
+streaming (STREAM_OK) through llama-swap. Qwen passed synthetic red-image vision
+and browser-Origin LAN chat. Its metrics confirm engine 0.1.54, INT8 KV, MTP4,
+7 workers, PCIe share 0.35, draft confidence 0.70 and disabled conversation
+caching; its log confirms the PLE table was locked in RAM. DeepSeek passed an
+echo tool call with parsed JSON arguments; DSpark remained automatic and was
+not loaded on this hardware.
+
+Both models served LAN HTML and all 11 local CSS/JS assets. An established
+connection to each new port was detected by the installed suspend guard.
+Qwen-to-DeepSeek switching passed, and the original Strata 0.2.4.2 Qwen route
+was restored and passed loaded health afterward. The boot unit still preloads
+that original route. Full-context stability, long-running
+performance and calibration for 0.1.54 remain unverified. Validation artifacts
+remain outside Git under `~/.cache/strata-0.2.8-validation/`.
