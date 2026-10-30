@@ -57,8 +57,11 @@ empty preference files use Chezmoi's `empty_` attribute.
 - The custom idle plugin publishes desktop activity to the AI-aware suspend guard.
   Automatic suspend occurs after 15 minutes without desktop or AI activity.
   The guard template ignores ended SSH sessions in `State=closing`, even when
-  Orca retains background processes; connected SSH sessions still block suspend.
-  The policy is installed, its service is active, and all 22 regression tests pass.
+  Orca retains background processes; connected SSH sessions block suspend and
+  reset the 15-minute inactivity timer, preserving grace during reconnect gaps.
+  SSH reconnect regression tests and the template's read-only diagnostic pass.
+  Installing the SSH grace update and restarting the system service remain
+  pending root authentication; end-to-end automatic suspend is unverified.
   The runtime Stay Awake switch overrides idle behavior and is not managed by Git.
 - `~/.local/bin/disconnect-ssh` prints and closes incoming SSH connections and
   login sessions that can block the suspend guard. Use `--list` to inspect them

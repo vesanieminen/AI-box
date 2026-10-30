@@ -49,6 +49,20 @@ def desktop_idle():
     return True
 
 
+def ssh_connected():
+    for line in command('loginctl', 'list-sessions', '--no-legend').splitlines():
+        fields = line.split()
+        if not fields:
+            continue
+        info = dict(item.split('=', 1) for item in command(
+            'loginctl', 'show-session', fields[0], '-p', 'Class',
+            '-p', 'Remote', '-p', 'State').splitlines())
+        if (info.get('Class') == 'user' and info.get('Remote') == 'yes'
+                and info.get('State') != 'closing'):
+            return True
+    return False
+
+
 def ollama_connected():
     # Conservatively count any established client connection, even if it is
     # idle keep-alive. This protects long streaming and queued requests.
@@ -175,12 +189,15 @@ def inspect(last_activity):
     connected = ollama_connected() or swap_busy() or downloads_active()
     last_activity = max(last_activity, recent_ollama_request(), recent_swap_request(),
                         recent_maya_request(), recent_comfy_request())
-    if connected:
+    # SSH activity must reset the grace period too, so a brief reconnect gap
+    # cannot immediately suspend a machine whose AI servers are already idle.
+    remote = ssh_connected()
+    if connected or remote:
         last_activity = now
     desktop = desktop_idle()
     return last_activity, {'desktop_idle': desktop, 'ollama_connected': connected,
                            'ollama_idle_seconds': max(0, int(now - last_activity)),
-                           'would_suspend': desktop and not connected and now - last_activity >= IDLE_SECONDS}
+                           'would_suspend': desktop and not remote and not connected and now - last_activity >= IDLE_SECONDS}
 
 
 def main():

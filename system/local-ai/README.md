@@ -589,7 +589,9 @@ requests and recent completed inference/model-management requests. Keeping the
 UI or model list open does not count as inference activity. Failure to verify
 activity prevents suspend. The Stay Awake switch overrides the idle policy.
 
-Connected remote SSH login sessions also block the guard, even when idle.
+Connected remote SSH login sessions also block the guard, even when idle,
+and reset its 15-minute inactivity timer. Brief SSH reconnect gaps preserve
+that grace period after the last observed connection.
 Sessions in `State=closing` are ignored: the login has ended, but Orca or other
 background processes may remain for reconnection. These processes survive
 suspend, but their work pauses until wake; use Stay Awake for unattended tasks
@@ -615,11 +617,12 @@ verified against two SSH sessions; syntax and mocked list/disconnect checks
 passed. Live session termination and subsequent automatic suspend remain
 unverified.
 
-All 22 suspend-guard regression tests pass, including closing and connected
-SSH sessions and the Stay Awake override. The installed guard matches this
-template, and the restarted service is active. Its read-only diagnostic runs
-successfully; an actual automatic suspend with retained Orca processes remains
-unverified. Restore the guard with:
+Suspend-guard regression tests pass, including closing and connected SSH
+sessions, reconnect grace, and the Stay Awake override. The template's read-only
+diagnostic confirms connected SSH resets the timer. Installing this SSH grace
+update and restarting the system service require root authentication and remain
+pending. Automatic suspend after the new grace period remains unverified end
+to end. Install or restore the guard with:
 
 ```bash
 cd ~/Projects/dotfiles

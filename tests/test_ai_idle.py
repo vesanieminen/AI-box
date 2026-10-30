@@ -33,6 +33,13 @@ class DesktopSessionTests(unittest.TestCase):
             awake.exists.return_value = stay_awake
             return guard.desktop_idle()
 
+    def test_ssh_activity_ignores_only_ended_sessions(self):
+        for state, expected in (('active', True), ('online', True),
+                                ('', True), ('closing', False)):
+            with self.subTest(state=state), patch.object(guard, 'command', side_effect=[
+                    '1', f'Class=user\nRemote=yes\nState={state}\n']):
+                self.assertEqual(guard.ssh_connected(), expected)
+
     def test_closing_remote_session_does_not_block_suspend(self):
         self.assertTrue(self.desktop_idle(['closing']))
 
@@ -50,6 +57,9 @@ class DesktopSessionTests(unittest.TestCase):
 
 class ActivityTests(unittest.TestCase):
     def setUp(self):
+        ssh = patch.object(guard, 'ssh_connected', return_value=False)
+        ssh.start()
+        self.addCleanup(ssh.stop)
         service = patch.object(guard, 'command', return_value='active\n')
         service.start()
         self.addCleanup(service.stop)
@@ -138,6 +148,29 @@ class ActivityTests(unittest.TestCase):
             _, status = guard.inspect(1000)
             self.assertTrue(status['would_suspend'])
 
+    def test_ssh_reconnect_gap_retains_fifteen_minute_grace(self):
+        with patch.object(guard.time, 'time') as clock, \
+             patch.object(guard, 'ollama_connected', return_value=False), \
+             patch.object(guard, 'swap_busy', return_value=False), \
+             patch.object(guard, 'downloads_active', return_value=False), \
+             patch.object(guard, 'desktop_idle', return_value=True), \
+             patch.object(guard, 'recent_ollama_request', return_value=0), \
+             patch.object(guard, 'recent_swap_request', return_value=0), \
+             patch.object(guard, 'ssh_connected') as ssh:
+            last = 0
+            for now, connected, expected in ((2000, True, False),
+                                              (2005, False, False),
+                                              (2010, True, False),
+                                              (2909, False, False),
+                                              (2910, False, True)):
+                with self.subTest(now=now):
+                    clock.return_value = now
+                    ssh.return_value = connected
+                    last, status = guard.inspect(last)
+                    self.assertEqual(status['would_suspend'], expected)
+                    if connected:
+                        self.assertEqual(last, now)
+
     def test_completed_inference_resets_idle_deadline(self):
         with patch.object(guard.time, 'time', return_value=2000), \
              patch.object(guard, 'ollama_connected', return_value=False), \
@@ -152,6 +185,11 @@ class ActivityTests(unittest.TestCase):
 
 
 class MayaActivityTests(unittest.TestCase):
+    def setUp(self):
+        ssh = patch.object(guard, 'ssh_connected', return_value=False)
+        ssh.start()
+        self.addCleanup(ssh.stop)
+
     def test_unloaded_maya_does_not_prevent_suspend(self):
         with patch.object(guard, 'urlopen', side_effect=URLError(ConnectionRefusedError())):
             self.assertEqual(guard.recent_maya_request(), 0)
@@ -200,6 +238,11 @@ class MayaActivityTests(unittest.TestCase):
 
 
 class ComfyActivityTests(unittest.TestCase):
+    def setUp(self):
+        ssh = patch.object(guard, 'ssh_connected', return_value=False)
+        ssh.start()
+        self.addCleanup(ssh.stop)
+
     def test_stopped_container_does_not_prevent_suspend(self):
         with patch.object(guard, 'urlopen', side_effect=URLError(ConnectionRefusedError())):
             self.assertEqual(guard.recent_comfy_request(), 0)
