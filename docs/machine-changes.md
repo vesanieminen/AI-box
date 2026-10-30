@@ -429,3 +429,6 @@ entries `qwen3.8-flash-next-iq3-s-028` and
 exclusive GPU group. The automatic suspend guard includes both ports.
 The selected boot service, Strata 0.2.8 preload and default vLLM profile
 are retained. [Restore instructions, pinned provenance and validation](../system/local-ai/strata-0.2.8.md).
+Qwen quick automatic tuning on engine 0.1.54 confirmed the current profile
+within its tested search space; no settings or presets changed. Serving was
+restored and verified. The linked guide records measurements and scope.

@@ -97,5 +97,31 @@ Qwen-to-DeepSeek switching passed. The selected boot model is now
 template; llama-swap is enabled and active. A service restart successfully
 preloaded this model, with ExecStartPost exiting 0 and loaded health confirming
 262144 context and vision. A fresh boot, full-context stability, long-running
-performance and calibration for 0.1.54 remain unverified. Validation artifacts
+performance and DeepSeek tuning for 0.1.54 remain unverified. Validation artifacts
 remain outside Git under `~/.cache/strata-0.2.8-validation/`.
+
+## Automatic Qwen tuning
+
+On 2026-10-30, bundled `strata tune auto` completed a quick coding-workload
+sweep on engine 0.1.54 in 568.2 seconds across seven engine runs. It used a
+20-minute budget, `--no-save` and the existing two-GPU 256K INT8-KV profile,
+including GPU vision, the RAM-locked PLE table and retained tuning. The tuner
+reported `default_confirmed` / `already_fastest`: no accepted improvement,
+no saved preset and no changes to the live profile. This conclusion applies
+to the quick search and its tested workloads, not every possible configuration.
+
+The initial baseline median generation rate was 122.8 tokens/second, with warm
+prompt processing at 1819.0 tokens/second. Baseline coding-metric spread was
+2.14% and end-to-start drift 0.87%. More GPU-resident KV and larger prompt chunks
+did not win the coding objective. Draft confidence 0.50 looked faster initially,
+but its five-pair confirmation median gain was only 1.67%, below acceptance,
+so the existing 0.70 was retained. Answer-changing options were excluded;
+thorough-mode-only candidates were not tested.
+
+The transient system tuning job paused llama-swap after checking inference and
+the ComfyUI queue were idle, inhibited suspend and inherited unlimited memlock
+so the production PLE mode was preserved. It restarted llama-swap after the
+sweep; live health confirmed the default Qwen loaded with 262144 context and
+vision. The Qwen profile, installed selector configuration and boot unit match
+their pre-tuning backups byte for byte. Full report, status, baseline backup and
+trial logs remain outside Git at `~/.cache/strata-0.2.8-autotune-qwen/`.

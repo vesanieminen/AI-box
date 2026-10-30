@@ -38,8 +38,9 @@ Qwen tuning flags must not be assumed to apply to DeepSeek.
 
 Qwen's inherited calibration was measured on engine 0.1.48 on this hardware.
 It found a 3.1% short-prompt generation improvement, near the tool's 3% threshold.
-Neither 0.1.54 profile has been recalibrated. The current smoke tests establish
-basic operation, not sustained throughput or full-context memory safety.
+A quick automatic tune on Qwen engine 0.1.54 confirmed the current profile
+within the tested search space; DeepSeek has not been tuned on 0.1.54.
+Full-context memory safety and sustained performance remain unverified.
 
 A new calibration should compare current tuning against the new engine defaults,
 use repeated paired measurements, cover prompt processing and generation,
@@ -52,7 +53,9 @@ normal llama-swap ownership afterward.
 The bundled `strata tune auto --help` describes a quick run as about 20 minutes;
 actual time depends on model loading and the search. DeepSeek's read-only
 `tune plan` reports `engine_flags_known: false` with a generic search space, so
-its supported knobs require verification before a sweep. No calibration sweep
-was started during hardware inspection.
+its supported knobs require verification before a sweep. Qwen quick tuning
+completed in 568.2 seconds across seven engine runs, using the coding workload
+and report-only mode. No preset was saved or live settings changed.
+[Measured tuning results](../system/local-ai/strata-0.2.8.md#automatic-qwen-tuning).
 
 [Strata 0.2.8 profiles, restore procedure and validation](../system/local-ai/strata-0.2.8.md).
