@@ -80,7 +80,7 @@ at the next prompt. The configuration is managed by Chezmoi.
 Follow [AI service restoration](../system/local-ai/README.md) to create the
 containers and install the system units. Docker, `llama-swap.service`,
 `ollama-idle-suspend.service` and `lactd.service` are enabled. The direct
-`vllm-boot.service` is disabled. The retained llama-swap unit preloads calibrated Strata 0.2.4.2 Flash Next IQ3_S on boot and manages
+`vllm-boot.service` is disabled. The retained llama-swap unit preloads Strata 0.2.8 Flash Next IQ3_S on boot and manages
 one model at a time; GPU placement follows the selected backend profile.
 
 - Qwen INT8 alternative: `vllm/vllm-openai:v0.29.0`, pinned by digest in
@@ -108,7 +108,7 @@ one model at a time; GPU placement follows the selected backend profile.
   stopped. A synthetic 262080-input-token request generated eight output tokens
   without error; general long-context quality and multimodal behavior remain
   unverified.
-  Strata 0.2.4.2 Flash Next IQ3_S is the retained boot default.
+  Strata 0.2.8 Flash Next IQ3_S is the retained boot default.
 - Strata v0.1.44.1 serves standard Qwen3.8 Flash Next IQ3_S as the on-demand
   `qwen3.8-flash-next-iq3-s` entry, with both RTX 3090 GPUs, MTP4, INT8 KV,
   262144 configured context and GPU vision. Its official Dockerfile is built
@@ -121,7 +121,7 @@ one model at a time; GPU placement follows the selected backend profile.
   on v0.1.44.1. Sustained performance remains unbenchmarked on this version.
   Resident-expert mode and asynchronous updates remain off. Runtime updates
   are manual. The retained system service waits for
-  the Strata 0.2.4.2 Flash Next health endpoint on startup; a fresh boot remains unverified.
+  the Strata 0.2.8 Flash Next health endpoint on startup; a fresh boot remains unverified.
   The suspend guard watches port 5808 as well as the DFlash backend on 5807.
   Strata's web UI is served to the LAN through llama-swap at
   `http://192.168.0.181:8000/upstream/qwen3.8-flash-next-iq3-s/`.
@@ -159,7 +159,7 @@ one model at a time; GPU placement follows the selected backend profile.
   Beta loading through the selector, LAN health and remote beta
   HTML access passed. Installed LAN HTML/assets and browser-Origin chat checks passed. Keep only one Strata model UI open so
   model-specific monitoring requests do not switch to an unwanted backend. Beta
-  remains available on demand; the retained boot unit selects Strata 0.2.4.2.
+  remains available on demand; the retained boot unit selects Strata 0.2.8.
 - Nemotron 3.5 Bolt is installed as the on-demand `nemotron-bolt` entry on
   localhost port 5809, using a dedicated llama.cpp v0.7.0 CUDA image, native IQ2
   target, vision projector and NVIDIA's LiLiCorr draft. All three files are
@@ -287,9 +287,8 @@ engine reads in RAM mode; repeatable speedup and full-context RAM headroom remai
 unverified. Conversation caching remains disabled. LAN HTML and all four CSS/JS
 assets passed. The previous baseline is committed as `4ba9578`; the full report
 and a live-file backup remain outside Git under the release calibration directory.
-Older containers remain available. The installed, enabled boot unit selects the
-new route; systemd was reloaded and the Qwen preload passed after a service
-restart. Full-context, sustained-workload and fresh-boot checks remain
+Older containers remain available on demand. The retained boot unit selects
+native Strata 0.2.8 Qwen. Full-context, sustained-workload and fresh-boot checks remain
 outstanding. Restore commands and verified provenance are in
 [the release instructions](../system/local-ai/images/strata-release/README.md).
 
@@ -320,7 +319,7 @@ the exclusive GPU group; the installed suspend guard includes that port. Both
 installed files and the installed boot unit match their retained templates.
 Qwen-to-DeepSeek switching, loaded health and LAN monitor HTML plus all four
 CSS/JS assets passed, as did arithmetic (323) through the LAN API.
-Calibrated Qwen remains the installed boot default; the
+Strata 0.2.8 Qwen is the retained boot default; the
 service is enabled and its preload passed after restart, with fresh boot still
 unverified. DeepSeek was left loaded through llama-swap. Do not start a standalone
 test server beside a managed GPU backend. Weights, generated packs, logs and
@@ -348,7 +347,7 @@ and packs. This adds about 2.1 GB without new host packages. Profiles for
 `qwen3.8-flash-next-iq3-s-027` (5820) and
 `deepseek-v4.1-flash-iq2-xs-027` (5821) retain the existing 256K settings and
 explicit tuning. Both join the selector's exclusive GPU group and suspend
-activity detection. The selected boot service, Qwen 0.2.4.2 preload and default
+activity detection. The selected boot service, Qwen 0.2.8 preload and default
 vLLM profile are preserved. Signed-feed, archive, manifest and full engine-file
 verification passed, as did runtime imports, shared-library resolution and
 selector configuration validation. Both entries are visible in the running
@@ -424,5 +423,5 @@ and existing model assets without additional host packages. New llama-swap
 entries `qwen3.8-flash-next-iq3-s-028` and
 `deepseek-v4.1-flash-iq2-xs-028` use localhost ports 5822 and 5823 in the
 exclusive GPU group. The automatic suspend guard includes both ports.
-The selected boot service, Strata 0.2.4.2 preload and default vLLM profile
+The selected boot service, Strata 0.2.8 preload and default vLLM profile
 are retained. [Restore instructions, pinned provenance and validation](../system/local-ai/strata-0.2.8.md).

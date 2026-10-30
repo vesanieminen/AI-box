@@ -61,7 +61,7 @@ The complete DeepSeek seven-file set is **273,803,809,901 bytes** (255.000 GiB).
 Its installed configuration and running engine both use `--ssd-cache 112`, with
 262144 context. Startup preloaded 87.7 GB of hot expert payloads; one short request
 passed after restart. Sustained memory/performance at 112 GB and full-context
-operation remain unverified. Qwen Strata 0.2.4.2 remains the boot default.
+operation remain unverified. Qwen Strata 0.2.8 remains the boot default.
 
 Pinned sources, revisions and download/restore commands are linked from
 [the model index](README.md). The empty Gemma 8bpw folder is not a usable model.

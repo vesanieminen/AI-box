@@ -18,7 +18,8 @@ memlock and 1136 MiB second-GPU reserve. Tuning has not been recalibrated for
 0.1.54. DeepSeek retains its explicit `deepseek41` architecture and text/tools
 profile without a vision tower. Both routes belong to the exclusive GPU group;
 the automatic suspend guard covers both ports. The selected llama-swap boot
-service, Strata 0.2.4.2 preload and default vLLM profile are retained.
+service and default vLLM profile are retained. The boot unit preloads
+`qwen3.8-flash-next-iq3-s-028` and requires the native 0.2.8 runtime mount.
 
 Open `http://192.168.0.181:8000/upstream/qwen3.8-flash-next-iq3-s-028/`
 for the Qwen UI, or choose the new entries in llama-swap. Keep only the selected
@@ -54,12 +55,14 @@ PYRESTORE
 llama-swap -config system/local-ai/etc/llama-swap/config.yaml -validate
 sudo install -Dm644 system/local-ai/etc/llama-swap/config.yaml /etc/llama-swap/config.yaml
 sudo install -Dm755 system/local-ai/usr/local/libexec/ollama-idle-suspend.py /usr/local/libexec/ollama-idle-suspend.py
-sudo systemctl kill --kill-whom=main --signal=HUP llama-swap.service
+sudo install -Dm644 system/local-ai/etc/systemd/system/llama-swap.service /etc/systemd/system/llama-swap.service
+sudo systemctl daemon-reload
+sudo systemctl restart llama-swap.service
 sudo systemctl restart ollama-idle-suspend.service
 ```
 
-Reloading the selector unloads its current backend; wait for active inference
-to finish first. The boot unit is not changed. The archives can be removed from
+Restarting the selector unloads its current backend and preloads Qwen 0.2.8;
+wait for active inference to finish first. The archives can be removed from
 the download cache after successful extraction and verification.
 
 ## Verification
@@ -89,8 +92,8 @@ not loaded on this hardware.
 
 Both models served LAN HTML and all 11 local CSS/JS assets. An established
 connection to each new port was detected by the installed suspend guard.
-Qwen-to-DeepSeek switching passed, and the original Strata 0.2.4.2 Qwen route
-was restored and passed loaded health afterward. The boot unit still preloads
-that original route. Full-context stability, long-running
+Qwen-to-DeepSeek switching passed. The selected boot model is now
+`qwen3.8-flash-next-iq3-s-028`; boot-unit installation and startup validation
+are pending administrator authentication. A fresh boot remains unverified. Full-context stability, long-running
 performance and calibration for 0.1.54 remain unverified. Validation artifacts
 remain outside Git under `~/.cache/strata-0.2.8-validation/`.

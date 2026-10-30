@@ -15,9 +15,8 @@ engine 0.1.48 otherwise automatically enables an 8 GiB parked-conversation cache
 The expert-profile bytes match beta. The installed llama-swap route belongs to
 the exclusive GPU group, and the installed suspend guard includes port 5816.
 Both installed files match their retained templates. The vLLM profiles remain
-unchanged. The installed boot unit selects this new route and systemd has been
-reloaded. The service is enabled and its startup preload passed after restart;
-a fresh boot remains unverified.
+unchanged. The 0.2.4.2 container remains available on demand. The retained boot unit
+selects [native Strata 0.2.8 Qwen](../../strata-0.2.8.md).
 
 ## Verified preparation
 
@@ -99,8 +98,8 @@ outside Git in `~/.cache/strata-ple-ram-test/`.
 
 ## Boot default
 
-The retained unit preloads `qwen3.8-flash-next-iq3-s-0242` and requires its
-configuration/runtime mount. Install it without interrupting the running model:
+The retained unit preloads native Strata 0.2.8 Qwen
+(`qwen3.8-flash-next-iq3-s-028`) and requires its runtime mount. Install it without interrupting the running model:
 
 ```bash
 sudo install -Dm644 ~/Projects/dotfiles/system/local-ai/etc/systemd/system/llama-swap.service \
@@ -151,7 +150,7 @@ sudo docker compose -f ~/.local/share/strata-release/compose.yaml create
 
 Install the retained llama-swap configuration and suspend guard after finishing
 active inference. Restarting llama-swap interrupts serving. Install the boot unit above to
-select the new release at startup.
+select Strata 0.2.8 Qwen at startup.
 
 ```bash
 cd ~/Projects/dotfiles

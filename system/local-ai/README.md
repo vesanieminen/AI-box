@@ -1,7 +1,7 @@
 # AI box services
 
 Llama-swap serves the LAN API on port 8000 and manages one model at a time
-using the available GPUs. The retained boot unit selects calibrated Strata 0.2.4.2 Qwen3.8 Flash Next IQ3_S with GPU vision.
+using the available GPUs. The retained boot unit selects Strata 0.2.8 Qwen3.8 Flash Next IQ3_S with GPU vision.
 Other models are available on demand through vLLM, TabbyAPI, SGLang or Strata, using
 pinned runtime images and existing local weights. Model switching stops the old container before loading
 another model.
@@ -16,7 +16,7 @@ another model.
 2. Restore model weights from a separate backup or follow `models/README.md`.
    Runtime caches can be recreated.
 3. Build stable Strata, prepare its model assets, build the beta base image, then
-   build/create Strata 0.2.4.2 using [the release instructions](images/strata-release/README.md). The boot preload requires the release container. Then
+   install Strata 0.2.8 using [the native runtime instructions](strata-0.2.8.md). The boot preload requires that native runtime and its Qwen assets. Then
    create the containers using the declarative Compose file:
 
 ```bash
@@ -67,7 +67,7 @@ the UI and its API requests.
 The beta UI uses
 `http://192.168.0.181:8000/upstream/qwen3.8-flash-next-iq3-s-beta/`.
 Its API model ID is `qwen3.8-flash-next-iq3-s-beta` at the same `/v1` base URL.
-The beta integration is installed and enabled. The retained system unit selects Strata 0.2.4.2 at boot.
+The beta integration is installed and enabled. The retained system unit selects Strata 0.2.8 at boot.
 
 Select `qwen3.8-27b-int8` or `qwen3.8-27b-int4` in the client model dropdown,
 or send that ID in the request's `model` field. A request starts the selected
@@ -84,7 +84,7 @@ curl http://127.0.0.1:8000/running
 Loading can take several minutes. The readiness timeout is 900 seconds and the
 container stop deadline is 60 seconds. Models stay loaded until a switch,
 manual unload or service stop; there is no automatic model-unload TTL.
-Restarting llama-swap with the retained system unit preloads Strata 0.2.4.2 Flash Next IQ3_S. No weights are redownloaded during
+Restarting llama-swap with the retained system unit preloads Strata 0.2.8 Flash Next IQ3_S. No weights are redownloaded during
 normal switching. Configuration is in `etc/llama-swap/config.yaml`; container
 definitions are in `compose.yaml`.
 
@@ -97,7 +97,8 @@ inference and stops the previous backend before starting another.
 | --- | --- | --- |
 | `qwen3.8-flash-next-iq3-s` | Strata, IQ3_S, MTP4, GPU vision; on demand | 262144 |
 | `qwen3.8-flash-next-iq3-s-beta` | Strata 0.2.0-beta, IQ3_S, MTP4, GPU vision; on demand | 262144 |
-| `qwen3.8-flash-next-iq3-s-0242` | Strata 0.2.4.2, calibrated IQ3_S, MTP4, GPU vision; retained boot default | 262144 |
+| `qwen3.8-flash-next-iq3-s-028` | Native Strata 0.2.8, IQ3_S, MTP4, INT8 KV, GPU vision; boot default | 262144 |
+| `qwen3.8-flash-next-iq3-s-0242` | Strata 0.2.4.2, calibrated IQ3_S, MTP4, GPU vision; available on demand | 262144 |
 | `deepseek-v4.1-flash-iq2-xs` | Native Strata DeepSeek engine 0.1.49.2, IST-DAS 2.25 bpw, text/tools; on demand | 262144 |
 | `nemotron-bolt` | llama.cpp CUDA, native IQ2, GPU vision, LiLiCorr DFlash7 | 262144 |
 | `glm-5.3-flash-maya-s24` | Project Maya 1.1.13, IQ2_XXS_S, MTP, GPU vision | 262144 |
@@ -152,7 +153,7 @@ model-card recipe: the runtime, 0.975 memory budget and disabled prefix caching.
 The bundled backport supports both W4 and W8 packed draft projection weights.
 
 Select either DFlash2 ID in the llama-swap UI or the client model selector.
-Strata 0.2.4.2 Flash Next IQ3_S is the retained boot default. Qwen INT8 MTP remains available on its existing vLLM 0.29.0 runtime.
+Strata 0.2.8 Flash Next IQ3_S is the retained boot default. Qwen INT8 MTP remains available on its existing vLLM 0.29.0 runtime.
 The W8 entry returned the expected short response through llama-swap on this
 machine with the desktop stopped. Its KV pool contains 268290 tokens. A
 near-maximum-context capacity test completed: 262080 input tokens plus eight
@@ -194,7 +195,7 @@ Backend port 5808 is localhost only. The container explicitly passes the host
 and port to `serve.server` and uses the installer's retained config in
 `etc/strata/strata-iq3_s.json`. It runs directly without invoking setup during
 model switches. Stable is available on demand; the retained system service
-preloads Strata 0.2.4.2 and waits for its health endpoint.
+preloads Strata 0.2.8 and waits for its health endpoint.
 The Strata UI is proxied through the LAN URL above. Its page, JavaScript, CSS,
 status/settings endpoints and a chat request with the LAN browser Origin were
 verified through the machine's LAN address from this host. Remote-browser
@@ -264,7 +265,7 @@ The beta remains available on demand in llama-swap's exclusive GPU
 group, with a 150-second unload deadline and a 120-second Docker stop grace.
 It has no container restart policy; the enabled llama-swap service owns startup.
 The installed suspend guard includes backend port 5815. The selector and suspend guard match their retained templates, and both services
-are active. The retained boot unit selects the newer 0.2.4.2 container.
+are active. The retained boot unit selects the native 0.2.8 runtime.
 
 The official CUDA 13 engine package is version 0.1.45.3, build
 `f6d65cb58+cuda13.0`; its binary prints `strata 0.1.45`.
@@ -401,7 +402,7 @@ sudo systemctl enable llama-swap.service
 sudo systemctl restart llama-swap.service ollama-idle-suspend.service
 ```
 
-Restarting llama-swap with this unit preloads Strata 0.2.4.2. Select
+Restarting llama-swap with this unit preloads Strata 0.2.8. Select
 `qwen3.8-flash-next-iq3-s-beta` in a client using
 `http://192.168.0.181:8000/v1`, or open the beta UI:
 `http://192.168.0.181:8000/upstream/qwen3.8-flash-next-iq3-s-beta/`.
@@ -422,7 +423,7 @@ requests for beta assets during that switch return HTTP 409. Close the other
 model's UI before loading or reloading beta. The vLLM profiles and automatic
 suspend policy are retained.
 
-The retained boot unit now selects Strata 0.2.4.2. Beta remains an on-demand
+The retained boot unit now selects Strata 0.2.8. Beta remains an on-demand
 alternative; do not keep its model monitor open while using another backend.
 
 ### Strata 0.2.4.2 calibrated profile
@@ -433,8 +434,8 @@ through llama-swap port 8000 at
 `http://192.168.0.181:8000/upstream/qwen3.8-flash-next-iq3-s-0242/`.
 Calibration selected PCIe share 0.35 and draft confidence 0.70; the paired
 confirmation medians were 141.7 versus 146.1 generation tokens/second (+3.1%).
-The installed, enabled boot unit selects this route. Systemd was reloaded and
-the Qwen preload passed after a service restart. Full-context and fresh-boot
+This calibrated 0.2.4.2 route remains available on demand. The retained boot
+unit selects the native Strata 0.2.8 Qwen route. Full-context and fresh-boot
 verification remain outstanding.
 
 [Runtime provenance, calibration and restore instructions](images/strata-release/README.md).
@@ -847,14 +848,14 @@ the completed-request timestamp; dashboard polling preserved that timestamp.
 All 18 suspend-guard regression tests passed. Graceful server shutdown released
 its engine and GPU allocation. Maya → Nemotron Bolt → Maya switching passed
 through the exclusive group, with the old Maya engine confirmed stopped and
-Maya ready at 256K afterward. The retained llama-swap unit selects Strata 0.2.4.2 Flash Next on boot. Long-context comprehension, maximum-context multimodal capacity,
+Maya ready at 256K afterward. The retained llama-swap unit selects Strata 0.2.8 Flash Next on boot. Long-context comprehension, maximum-context multimodal capacity,
 tool use and general model/vision quality remain unverified.
 
 ## Additional Strata 0.2.7 backends
 
 [Strata 0.2.7](strata-0.2.7.md) adds isolated Qwen and DeepSeek 0.1.52
 runtimes sharing the existing weights and packs. The `-027` selector entries
-use localhost ports 5820 and 5821 and preserve the 0.2.4.2 boot default.
+use localhost ports 5820 and 5821 and preserve the 0.2.8 boot default.
 Both entries passed live text and streaming checks; Qwen vision and DeepSeek
 tool calls also passed. See the linked instructions for restoration, validation
 and remaining full-context/performance checks.

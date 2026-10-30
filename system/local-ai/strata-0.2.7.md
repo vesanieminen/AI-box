@@ -20,7 +20,7 @@ to the user's identity so its 26.82 GiB PLE table can be locked in RAM. The seco
 1136 MiB reserve (`--vram-reserve-later-mib`) for generation workspace. DeepSeek
 retains text/tools support; this profile does not provision the new vision tower.
 The two routes join the existing exclusive GPU group. The suspend guard includes
-both ports. The selected boot service, Qwen 0.2.4.2 preload and default vLLM
+both ports. The selected boot service, Qwen 0.2.8 preload and default vLLM
 profile are preserved. Select these models through llama-swap on port 8000;
 do not start GPU backends separately while another is loaded.
 
@@ -87,7 +87,7 @@ system swap in use; full-context memory headroom has not been established.
 Both backends served LAN HTML and all 11 local CSS/JS assets, and an established
 connection on each port prevented automatic suspend. Qwen-to-DeepSeek switching
 passed, and the original 0.2.4.2 Qwen route was restored and passed loaded
-health afterward. The installed boot unit still selects that route. Runtime
+health afterward. The retained boot unit now selects Strata 0.2.8 Qwen. Runtime
 verification outputs remain outside Git under
 `~/.cache/strata-0.2.7-validation/`.
 Full-context stability, long-running performance and new-version calibration
