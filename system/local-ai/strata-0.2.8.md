@@ -93,7 +93,9 @@ not loaded on this hardware.
 Both models served LAN HTML and all 11 local CSS/JS assets. An established
 connection to each new port was detected by the installed suspend guard.
 Qwen-to-DeepSeek switching passed. The selected boot model is now
-`qwen3.8-flash-next-iq3-s-028`; boot-unit installation and startup validation
-are pending administrator authentication. A fresh boot remains unverified. Full-context stability, long-running
+`qwen3.8-flash-next-iq3-s-028`. The installed boot unit matches the retained
+template; llama-swap is enabled and active. A service restart successfully
+preloaded this model, with ExecStartPost exiting 0 and loaded health confirming
+262144 context and vision. A fresh boot, full-context stability, long-running
 performance and calibration for 0.1.54 remain unverified. Validation artifacts
 remain outside Git under `~/.cache/strata-0.2.8-validation/`.
