@@ -59,9 +59,10 @@ empty preference files use Chezmoi's `empty_` attribute.
   The guard template ignores ended SSH sessions in `State=closing`, even when
   Orca retains background processes; connected SSH sessions block suspend and
   reset the 15-minute inactivity timer, preserving grace during reconnect gaps.
-  SSH reconnect regression tests and the template's read-only diagnostic pass.
-  Installing the SSH grace update and restarting the system service remain
-  pending root authentication; end-to-end automatic suspend is unverified.
+  SSH reconnect regression tests pass. The installed guard matches the template,
+  its restarted service is active, and its read-only diagnostic confirms SSH
+  resets the timer and blocks sleep. End-to-end automatic suspend after the
+  SSH grace period remains unverified.
   The runtime Stay Awake switch overrides idle behavior and is not managed by Git.
 - `~/.local/bin/disconnect-ssh` prints and closes incoming SSH connections and
   login sessions that can block the suspend guard. Use `--list` to inspect them

@@ -618,11 +618,11 @@ passed. Live session termination and subsequent automatic suspend remain
 unverified.
 
 Suspend-guard regression tests pass, including closing and connected SSH
-sessions, reconnect grace, and the Stay Awake override. The template's read-only
-diagnostic confirms connected SSH resets the timer. Installing this SSH grace
-update and restarting the system service require root authentication and remain
-pending. Automatic suspend after the new grace period remains unverified end
-to end. Install or restore the guard with:
+sessions, reconnect grace, and the Stay Awake override. The installed guard
+matches the retained template and its restarted service is active. Its read-only
+diagnostic confirms connected SSH resets the timer to zero and prevents suspend.
+Automatic suspend after the new grace period remains unverified end to end.
+Install or restore the guard with:
 
 ```bash
 cd ~/Projects/dotfiles
