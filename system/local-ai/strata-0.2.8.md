@@ -1,0 +1,84 @@
+# Strata 0.2.8 additional backends
+
+[Strata 0.2.8](https://github.com/Niko1221/Strata/releases/tag/v0.2.8), Control
+0.1.54 and both CUDA 13 engines 0.1.54 use an isolated native installation at
+`~/.local/share/strata-0.2.8`. The official bundled Python and GPU libraries
+require no additional host packages. Existing Qwen and DeepSeek weights,
+tokenizers and packs are shared in place. Binaries, weights, downloads and logs
+stay outside Git. [Pinned archive provenance](strata-0.2.8.json) records hashes,
+sizes and build IDs.
+
+| Selector entry | Local port | Profile |
+| --- | --- | --- |
+| `qwen3.8-flash-next-iq3-s-028` | 5822 | Qwen IQ3_S, MTP4, 256K, INT8 KV, GPU vision, PLE in RAM |
+| `deepseek-v4.1-flash-iq2-xs-028` | 5823 | DeepSeek IQ2_XS, 256K, two GPUs, TP1, 112 GB expert store |
+
+The profiles retain the validated 0.2.7 tuning, including Qwen's unlimited
+memlock and 1136 MiB second-GPU reserve. Tuning has not been recalibrated for
+0.1.54. DeepSeek retains its explicit `deepseek41` architecture and text/tools
+profile without a vision tower. Both routes belong to the exclusive GPU group;
+the automatic suspend guard covers both ports. The selected llama-swap boot
+service, Strata 0.2.4.2 preload and default vLLM profile are retained.
+
+Open `http://192.168.0.181:8000/upstream/qwen3.8-flash-next-iq3-s-028/`
+for the Qwen UI, or choose the new entries in llama-swap. Keep only the selected
+model's Strata UI open, because polling an older model's UI can switch it back.
+
+## Restore
+
+Restore existing Qwen and DeepSeek model assets first, then apply the two
+Chezmoi-managed profiles under `~/.local/share/strata-0.2.8/config/`. From this
+repository root, download and verify the pinned archives and unpack them:
+
+```bash
+python - <<'PYRESTORE'
+import hashlib, json, pathlib, tarfile, urllib.request
+r = json.loads(pathlib.Path('system/local-ai/strata-0.2.8.json').read_text())
+base = pathlib.Path(r['directory']).expanduser()
+cache = pathlib.Path('~/.cache/strata-0.2.8-downloads').expanduser()
+cache.mkdir(parents=True, exist_ok=True)
+folders = {'control': 'terminal',
+           'engine': 'engine/0.1.54-linux-x86_64-cuda-cuda13',
+           'dsv41': 'engine-dsv41/0.1.54-linux-x86_64-cuda-cuda13'}
+for a in r['packages']:
+    archive = cache / a['archive']
+    urllib.request.urlretrieve(r['download_base'] + a['archive'], archive)
+    with archive.open('rb') as stream:
+        assert hashlib.file_digest(stream, 'sha256').hexdigest() == a['sha256']
+    target = base / folders[a['component']]
+    target.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(archive) as bundle:
+        bundle.extractall(target, filter='data')
+(base / 'runtime').mkdir(exist_ok=True)
+PYRESTORE
+llama-swap -config system/local-ai/etc/llama-swap/config.yaml -validate
+sudo install -Dm644 system/local-ai/etc/llama-swap/config.yaml /etc/llama-swap/config.yaml
+sudo install -Dm755 system/local-ai/usr/local/libexec/ollama-idle-suspend.py /usr/local/libexec/ollama-idle-suspend.py
+sudo systemctl kill --kill-whom=main --signal=HUP llama-swap.service
+sudo systemctl restart ollama-idle-suspend.service
+```
+
+Reloading the selector unloads its current backend; wait for active inference
+to finish first. The boot unit is not changed. The archives can be removed from
+the download cache after successful extraction and verification.
+
+## Verification
+
+The release feed (sequence 117) passed signature verification with the prior
+installation's trusted key `5d1bc23abbeffd0d` and a minimum sequence of 115.
+All three archives match the signed feed and upstream SHA256SUMS. Both engine
+manifests match the signed feed, their signatures verify, and every packaged
+file hash passed using Control 0.1.52's verifier. Terminal reports 0.2.8/build
+0.1.54; server import and both engine help commands pass. All native library
+dependencies resolve and configured model assets are readable. Installed
+payloads total 2,070,099,156 bytes (about 1.93 GiB).
+
+The selector configuration validates with 24 routes including the existing
+unlisted image applications, and all 28 suspend-guard tests pass. Both profiles
+were captured and all 39 managed files match their live sources.
+
+System configuration installation, selector reload, live suspend protection,
+model loading, inference, vision and tool calls remain unverified pending
+administrator authentication. Full-context stability, long-running performance
+and calibration for 0.1.54 are also unverified. Validation artifacts remain
+outside Git under `~/.cache/strata-0.2.8-validation/`.

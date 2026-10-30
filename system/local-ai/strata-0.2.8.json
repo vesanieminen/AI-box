@@ -1,0 +1,37 @@
+{
+  "release": "v0.2.8",
+  "terminal_version": "0.2.8",
+  "component_version": "0.1.54",
+  "release_url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.8",
+  "download_base": "https://github.com/Niko1221/Strata/releases/download/v0.2.8/",
+  "feed_sequence": 117,
+  "signing_key": "5d1bc23abbeffd0d",
+  "directory": "~/.local/share/strata-0.2.8",
+  "packages": [
+    {
+      "component": "control",
+      "archive": "strata-control-0.1.54-linux-x86_64.tar.gz",
+      "sha256": "572520fbb0df30cc164fc7ce195c84908b02aaa67b569d7b1982d94cd18a364b",
+      "size": 99467792,
+      "installed_bytes": 333959789
+    },
+    {
+      "component": "engine",
+      "archive": "strata-engine-0.1.54-linux-x86_64-cuda-cuda13.tar.gz",
+      "sha256": "a183c298e26145a11b87baaeda5fe2ec32b305c600e6886206fd225bf3070726",
+      "size": 645985849,
+      "installed_bytes": 1039572817,
+      "manifest_sha256": "5c2504c1440c219c6cba0714913101ea0b079deb91d9bb02629354a67754ca5a",
+      "build_id": "8c1aea4bca1b+cuda13.0"
+    },
+    {
+      "component": "dsv41",
+      "archive": "strata-dsv41-0.1.54-linux-x86_64-cuda-cuda13.tar.gz",
+      "sha256": "23f4f5f184cb540641631308832d60a771325d792a0ff2bd44b5d342c6fedd80",
+      "size": 444775208,
+      "installed_bytes": 696566550,
+      "manifest_sha256": "119ee653c1bbd54d083e3da69ec6c45f41f3edd9d4e19100d816dc102d5d9113",
+      "build_id": "8c1aea4bca1b+dsv41+cuda13.0"
+    }
+  ]
+}

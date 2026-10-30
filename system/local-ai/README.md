@@ -866,3 +866,10 @@ native `/comfyui/` route starts the image container and the local stop helper
 drains accepted image jobs before releasing the GPU for chat. Install the
 helper and create the container before applying this selector; see
 [ComfyUI setup and verification status](../comfyui/README.md).
+
+## Additional Strata 0.2.8 backends
+
+[Strata 0.2.8](strata-0.2.8.md) supplies isolated Qwen and DeepSeek 0.1.54
+CUDA 13 engines on localhost ports 5822 and 5823. The additional selector IDs
+end in `-028`; both reuse existing model assets and retain the current profiles.
+Pinned provenance, restoration and validation are recorded in the linked guide.

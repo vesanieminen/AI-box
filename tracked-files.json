@@ -91,6 +91,14 @@
     "source": "dot_local/share/strata-0.2.7/config/private_qwen-iq3-s.json",
     "sha256": "462fe6654cb7d91407e65a8b7c4787552c5e42f9665bae236e6ba156add2b0ae"
   },
+  ".local/share/strata-0.2.8/config/deepseek-iq2-xs.json": {
+    "source": "dot_local/share/strata-0.2.8/config/private_deepseek-iq2-xs.json",
+    "sha256": "554cbdad09e754fa776bc8d8a5c6a5fb47769c082c7757c02788f637836e84dc"
+  },
+  ".local/share/strata-0.2.8/config/qwen-iq3-s.json": {
+    "source": "dot_local/share/strata-0.2.8/config/private_qwen-iq3-s.json",
+    "sha256": "9d1eedb8072595593ce728d2a3a06ef3d01b5a9d9832ee2742b9b626fc9bc50e"
+  },
   ".local/share/strata-beta/compose.yaml": {
     "source": "dot_local/share/strata-beta/private_compose.yaml",
     "sha256": "f2429cd973c4e6d7b313ba20f3eb5693c9a041f19c054dcdb6c283afded62f0f"

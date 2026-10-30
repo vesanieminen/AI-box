@@ -415,3 +415,14 @@ automatically; its full URL is retained in the setup guide.
 [Working setup and restore commands](../system/comfyui/README.md) and
 [pinned model provenance](../models/qwen-image-2.1.json) are retained; weights
 and generated images stay outside Git.
+
+## Strata 0.2.8 additional backends
+
+Strata Terminal 0.2.8, Control and Qwen/DeepSeek engines 0.1.54 are installed
+separately under `~/.local/share/strata-0.2.8`, using official bundled runtimes
+and existing model assets without additional host packages. New llama-swap
+entries `qwen3.8-flash-next-iq3-s-028` and
+`deepseek-v4.1-flash-iq2-xs-028` use localhost ports 5822 and 5823 in the
+exclusive GPU group. The automatic suspend guard includes both ports.
+The selected boot service, Strata 0.2.4.2 preload and default vLLM profile
+are retained. [Restore instructions, pinned provenance and validation](../system/local-ai/strata-0.2.8.md).
