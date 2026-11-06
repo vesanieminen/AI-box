@@ -441,13 +441,15 @@ Native Terminal 0.2.11 / Control and CUDA 13 engine 0.1.57 are installed at
 on port 5824; the current 0.2.8 boot preload and vLLM profile remain selected.
 Release-feed signature, archive hashes, engine signature and all packaged
 file hashes verify. The selector template and suspend-guard tests pass.
-Installed route activation and live inference await administrator authentication.
+The installed route passed arithmetic, streaming and red-image vision through
+llama-swap, with engine 0.1.57, 256K configured context and RAM-locked PLE.
+Installed selector and suspend guard match the templates; both services are active.
 
 The existing second SSD is mounted at `/mnt/data` and provides new model
 storage at `/mnt/data/models/strata-unsloth`. The sequential pinned queue begins
 with UD-IQ3_XXS and UD-Q3_K_XL, then IQ4 variants and Q4/Q5/Q6/Q8, reuses
 existing Q4/Q5 files, shares identical shards and keeps 20% of destination
 capacity free. New unique files total about 512 GiB. A transient download job
-blocks suspend only while running; download completion and serving the new
-quantizations remain unverified. No formatting or host package changes are
+blocks suspend only while running. Acquisition has started with UD-IQ3_XXS;
+download completion and serving the new quantizations remain unverified. No formatting or host package changes are
 required. [Restore, acquisition and validation](../system/local-ai/strata-0.2.11.md).

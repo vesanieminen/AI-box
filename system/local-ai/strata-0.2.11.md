@@ -54,9 +54,22 @@ and every packaged file hash verify using the prior Control verifier. Terminal
 reports 0.2.11/build 0.1.57 and the engine help command succeeds. The selector
 template validates with 25 routes and all 30 suspend-guard tests pass.
 
-Installed route activation, live inference and download start await administrator
-authentication. Full-context stability, long-running performance and retuning
-for the new engine remain unverified.
+Installed selector and suspend guard match the retained templates; both services
+are active. The new route loaded the existing IQ3_S model on both RTX 3090 GPUs
+and passed arithmetic (323), SSE streaming (STREAM_OK), and synthetic red-image
+vision through llama-swap. Health reports a loaded 262144-token context with
+vision; metrics confirm engine 0.1.57, INT8 KV, MTP4, seven workers, PCIe share
+0.35 and draft confidence 0.70. The engine log confirms the PLE table locked in
+RAM. This checks short requests with a 256K configuration, rather than a full
+256K prompt. Full-context stability, long-running performance and retuning
+for the new engine remain unverified. Validation results remain outside Git at
+`~/.cache/strata-0.2.11-task/validation.json`.
+
+The transient `strata-model-downloads.service` is running and its sleep
+inhibitor is active. The first IQ3_XXS shard passed SHA-256 verification and
+the second is downloading on the second SSD. Complete model acquisition and
+serving the downloaded variants remain unverified. The current boot default
+remains 0.2.8; opening its UI can select that route again.
 
 ## Sequential Unsloth downloads
 

@@ -884,5 +884,5 @@ Pinned provenance, restoration and validation are recorded in the linked guide.
 for the current Qwen IQ3_S model on localhost port 5824. The retained 0.2.8
 boot preload stays selected. The pinned sequential model queue uses the second
 SSD under `/mnt/data/models/strata-unsloth`, reuses existing Q4/Q5 files and
-reserves 20% free space. Activation and inference verification currently await
-administrator authentication; the queue starts after inference checks pass.
+reserves 20% free space. The installed route passed arithmetic, streaming and
+image-input checks; the sequential download job is running on the second SSD.
