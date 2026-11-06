@@ -1,0 +1,26 @@
+{
+  "release": "v0.2.11",
+  "release_url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.11",
+  "download_base": "https://github.com/Niko1221/Strata/releases/download/v0.2.11/",
+  "directory": "~/.local/share/strata-0.2.11",
+  "packages": [
+    {
+      "component": "control",
+      "archive": "strata-control-0.1.57-linux-x86_64.tar.gz",
+      "sha256": "2ac78cffee4a638b4f32d3020d5a85da8bd1d32a2b12705d8c4fb706b6094d08",
+      "size": 99944994
+    },
+    {
+      "component": "engine",
+      "archive": "strata-engine-0.1.57-linux-x86_64-cuda-cuda13.tar.gz",
+      "sha256": "cc58226bffc12216a5a2e6019dfdbf4896042500df132cc3fa3c72a2388a228b",
+      "size": 720473300,
+      "build_id": "0bdcef4682c5+cuda13.0",
+      "manifest_sha256": "282771015927d9584f3f9590db273567db4814de9e640cdef1027fea244af756"
+    }
+  ],
+  "feed_sequence": 121,
+  "signing_key": "5d1bc23abbeffd0d",
+  "terminal_version": "0.2.11",
+  "component_version": "0.1.57"
+}

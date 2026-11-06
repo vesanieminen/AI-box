@@ -83,6 +83,10 @@
     "source": "dot_local/share/ollama/warm-start.py",
     "sha256": "9a4ad8c1ef581def4b6c2e5a0b3802d20e70e7762115b72ff1501b3a37754189"
   },
+  ".local/share/strata-0.2.11/config/qwen-iq3-s.json": {
+    "source": "dot_local/share/strata-0.2.11/config/private_qwen-iq3-s.json",
+    "sha256": "5c09888e6ad40abb9b9092fdc420c928871f0f9f5884622b8a012e24a899d438"
+  },
   ".local/share/strata-0.2.7/config/deepseek-iq2-xs.json": {
     "source": "dot_local/share/strata-0.2.7/config/private_deepseek-iq2-xs.json",
     "sha256": "3b2a547f281b6b7341d301902de368bd0491d4169ae0aa2f3094bf900cc1c7b6"

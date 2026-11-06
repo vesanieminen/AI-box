@@ -877,3 +877,12 @@ helper and create the container before applying this selector; see
 CUDA 13 engines on localhost ports 5822 and 5823. The additional selector IDs
 end in `-028`; both reuse existing model assets and retain the current profiles.
 Pinned provenance, restoration and validation are recorded in the linked guide.
+
+## Strata 0.2.11 and sequential Unsloth acquisition
+
+[Strata 0.2.11](strata-0.2.11.md) adds a separate native engine 0.1.57 route
+for the current Qwen IQ3_S model on localhost port 5824. The retained 0.2.8
+boot preload stays selected. The pinned sequential model queue uses the second
+SSD under `/mnt/data/models/strata-unsloth`, reuses existing Q4/Q5 files and
+reserves 20% free space. Activation and inference verification currently await
+administrator authentication; the queue starts after inference checks pass.
