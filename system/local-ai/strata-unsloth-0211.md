@@ -84,8 +84,22 @@ configuration validates with five additional routes, the service unit validates,
 30 suspend-guard tests pass. Five profiles have been captured. All ten existing Q4/Q5
 files were rehashed and match their pinned SHA-256 values.
 
-System installation and live arithmetic, streaming, vision and LAN
-HTML/assets/browser-Origin metrics checks await administrator authentication.
+The installed selector, suspend guard and service unit match the retained
+templates. All five routes are advertised, and each loaded on both GPUs with
+262144-token context and engine 0.1.57. Every route passed arithmetic (323),
+SSE streaming (STREAM_OK), red-image vision and LAN HTML, all 12 linked assets
+and browser-Origin metrics checks through port 8000. Logs confirm the PLE
+tables locked in RAM. The original IQ3_S 0.2.11 route was restored afterward;
+its loaded health and the continuing download job were confirmed. The boot
+default remains 0.2.8, and the service's second-SSD mount dependency is installed.
+
+Q5's requested 64 GiB resident budget was clamped by the engine to 57.76 GiB
+with 4 GiB headroom and its internal margin. Both GPU caches held about
+26.6 GiB of experts and about 7.2 GiB remained in the SSD file tier. Its startup
+log notes that lending expert-cache slots for long prompt chunks can require
+additional SSD reads. Short chat and vision requests passed; Q5 is not fully
+resident and its long-prompt throughput has not been measured.
+
 Full-context and sustained-load tests and per-quant tuning remain outstanding.
 Validation artifacts are kept outside Git under
 `~/.cache/strata-unsloth-routes/`.

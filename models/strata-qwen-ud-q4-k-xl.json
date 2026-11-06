@@ -30,5 +30,5 @@
       "url": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF/resolve/38bb39ee97821de2c9009abb7e93950eec396e66/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00004-of-00004.gguf"
     }
   ],
-  "verification": "All files match pinned sizes and freshly computed SHA-256 hashes. Native Strata 0.2.11 pack prepared; live selector verification awaits administrator authentication."
+  "verification": "All files match pinned sizes and freshly computed SHA-256 hashes. The native Strata 0.2.11 selector route passed arithmetic, streaming, red-image vision and LAN HTML/assets/browser-Origin metrics checks with 256K configured context. Full-context stability and sustained performance remain unverified."
 }

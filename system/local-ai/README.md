@@ -890,5 +890,7 @@ image-input checks; the sequential download job is running on the second SSD.
 [Completed Unsloth quantizations on Strata 0.2.11](strata-unsloth-0211.md) add
 separate IQ3_XXS, Q3_K_XL, IQ4_XS-v31, Q4_K_XL and Q5_K_XL routes on ports
 5825–5829, with LAN monitors through port 8000. The second SSD holds their
-small native packs; Q4/Q5 weights are reused in place. Installation and live
-verification await administrator authentication.
+small native packs; Q4/Q5 weights are reused in place. All five installed routes
+passed arithmetic, streaming, vision and LAN HTML/assets/browser-Origin metrics
+checks. Q5 uses bounded RAM and SSD streaming; full-context performance remains
+unverified. The original IQ3_S route is restored and downloads continue.

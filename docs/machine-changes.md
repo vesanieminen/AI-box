@@ -463,6 +463,11 @@ and RAM-locked PLE; Q5 bounds the host expert budget to 64 GiB. Their monitors
 are exposed through llama-swap on `0.0.0.0:8000`; backend ports 5825–5829 join
 the suspend guard and exclusive GPU group. The boot default remains 0.2.8.
 The selector unit requires the second SSD model mount. Packs occupy about
-6.95 GiB on `/mnt/data`, with no host packages or expert copies added. Static
-configuration and suspend checks pass; installation and live verification
-await administrator authentication. [Restore and validation](../system/local-ai/strata-unsloth-0211.md).
+6.95 GiB on `/mnt/data`, with no host packages or expert copies added. Installed
+configuration matches the templates. All five routes passed arithmetic,
+streaming, vision and LAN HTML, all 12 assets and browser-Origin metrics checks;
+all loaded with 256K configured context and engine 0.1.57. Q5's host budget
+was automatically clamped to 57.76 GiB and its remaining experts stream from
+SSD. The original IQ3_S route was restored and downloads continue. Full-context
+performance and per-quant tuning remain unverified.
+[Restore and validation](../system/local-ai/strata-unsloth-0211.md).
