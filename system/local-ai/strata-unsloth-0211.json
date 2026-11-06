@@ -1,0 +1,54 @@
+{
+  "strata_version": "0.2.11",
+  "engine_version": "0.1.57",
+  "model_manifest": "models/strata-unsloth-0211.json",
+  "gguf_py_repository": "https://github.com/ggml-org/llama.cpp",
+  "gguf_py_revision": "620d2225cc436ab0b001e3200e590e3b286ef9ab",
+  "gguf_py_path": "~/.local/share/llama.cpp/source/gguf-py",
+  "packer": "~/.local/share/strata-0.2.11/terminal/tools/iq_pack.py",
+  "pack_arguments": [
+    "--compat-bf16"
+  ],
+  "routes": [
+    {
+      "model": "qwen3.8-flash-next-ud-iq3-xxs-0211",
+      "quant": "UD-IQ3_XXS",
+      "port": 5825,
+      "profile": "/home/vesanieminen/.local/share/strata-0.2.11/config/ud-iq3-xxs.json",
+      "pack": "/mnt/data/models/strata-unsloth/packs/ud-iq3-xxs",
+      "ple": "/mnt/data/models/strata-unsloth/UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00004-of-00004.gguf"
+    },
+    {
+      "model": "qwen3.8-flash-next-ud-q3-k-xl-0211",
+      "quant": "UD-Q3_K_XL",
+      "port": 5826,
+      "profile": "/home/vesanieminen/.local/share/strata-0.2.11/config/ud-q3-k-xl.json",
+      "pack": "/mnt/data/models/strata-unsloth/packs/ud-q3-k-xl",
+      "ple": "/mnt/data/models/strata-unsloth/UD-Q3_K_XL/Qwen3.8-Flash-Next-UD-Q3_K_XL-00004-of-00004.gguf"
+    },
+    {
+      "model": "qwen3.8-flash-next-ud-iq4-xs-v31-0211",
+      "quant": "UD-IQ4_XS-v31",
+      "port": 5827,
+      "profile": "/home/vesanieminen/.local/share/strata-0.2.11/config/ud-iq4-xs-v31.json",
+      "pack": "/mnt/data/models/strata-unsloth/packs/ud-iq4-xs-v31",
+      "ple": "/mnt/data/models/strata-unsloth/UD-IQ4_XS-v31/Qwen3.8-Flash-Next-UD-IQ4_XS-00004-of-00004.gguf"
+    },
+    {
+      "model": "qwen3.8-flash-next-ud-q4-k-xl-0211",
+      "quant": "UD-Q4_K_XL",
+      "port": 5828,
+      "profile": "/home/vesanieminen/.local/share/strata-0.2.11/config/ud-q4-k-xl.json",
+      "pack": "/mnt/data/models/strata-unsloth/packs/ud-q4-k-xl",
+      "ple": "/home/vesanieminen/.local/share/strata-unsloth/models/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00002-of-00004.gguf"
+    },
+    {
+      "model": "qwen3.8-flash-next-ud-q5-k-xl-0211",
+      "quant": "UD-Q5_K_XL",
+      "port": 5829,
+      "profile": "/home/vesanieminen/.local/share/strata-0.2.11/config/ud-q5-k-xl.json",
+      "pack": "/mnt/data/models/strata-unsloth/packs/ud-q5-k-xl",
+      "ple": "/home/vesanieminen/.local/share/strata-unsloth/models/UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00003-of-00006.gguf"
+    }
+  ]
+}

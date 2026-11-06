@@ -296,7 +296,7 @@
       ]
     }
   ],
-  "verification": "Queued; download/hash completion is recorded outside Git. Serving these variants remains unverified.",
+  "verification": "UD-IQ3_XXS, UD-Q3_K_XL and UD-IQ4_XS-v31 are fully downloaded and SHA-256 verified by the sequential queue. Existing UD-Q4_K_XL and UD-Q5_K_XL also match freshly computed SHA-256 hashes. Native Strata 0.2.11 packs and routes are prepared for these five variants; live serving checks await administrator authentication. Other downloads continue; runtime acquisition status remains outside Git.",
   "memory": "RAM/SSD expert budget allows Q8_0 on 128 GB RAM, with SSD streaming; full-resident Q8_0 requires more RAM.",
   "required_mount": "/mnt/data"
 }

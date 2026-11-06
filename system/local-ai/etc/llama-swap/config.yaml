@@ -425,6 +425,106 @@
           "text"
         ]
       }
+    },
+    "qwen3.8-flash-next-ud-iq3-xxs-0211": {
+      "name": "Qwen3.8 Flash Next UD-IQ3_XXS Strata 0.2.11 (256K, Vision)",
+      "description": "Strata 0.2.11 / engine 0.1.57, Unsloth UD-IQ3_XXS, two RTX 3090 GPUs, MTP4, 262144-token context, GPU vision, RAM-locked PLE",
+      "cmd": "/usr/bin/prlimit --memlock=unlimited -- /usr/bin/setpriv --reuid=vesanieminen --regid=vesanieminen --init-groups --reset-env /home/vesanieminen/.local/share/strata-0.2.11/terminal/python/bin/python3 -u /home/vesanieminen/.local/share/strata-0.2.11/terminal/serve/server.py --engine strata --config /home/vesanieminen/.local/share/strata-0.2.11/config/ud-iq3-xxs.json --host 127.0.0.1 --port 5825",
+      "proxy": "http://127.0.0.1:5825",
+      "checkEndpoint": "/health",
+      "useModelName": "qwen3.8-flash-next-ud-iq3-xxs-0211",
+      "ttl": 0,
+      "unloadTimeout": 150,
+      "capabilities": {
+        "context": 262144,
+        "in": [
+          "text",
+          "image"
+        ],
+        "out": [
+          "text"
+        ]
+      }
+    },
+    "qwen3.8-flash-next-ud-q3-k-xl-0211": {
+      "name": "Qwen3.8 Flash Next UD-Q3_K_XL Strata 0.2.11 (256K, Vision)",
+      "description": "Strata 0.2.11 / engine 0.1.57, Unsloth UD-Q3_K_XL, two RTX 3090 GPUs, MTP4, 262144-token context, GPU vision, RAM-locked PLE",
+      "cmd": "/usr/bin/prlimit --memlock=unlimited -- /usr/bin/setpriv --reuid=vesanieminen --regid=vesanieminen --init-groups --reset-env /home/vesanieminen/.local/share/strata-0.2.11/terminal/python/bin/python3 -u /home/vesanieminen/.local/share/strata-0.2.11/terminal/serve/server.py --engine strata --config /home/vesanieminen/.local/share/strata-0.2.11/config/ud-q3-k-xl.json --host 127.0.0.1 --port 5826",
+      "proxy": "http://127.0.0.1:5826",
+      "checkEndpoint": "/health",
+      "useModelName": "qwen3.8-flash-next-ud-q3-k-xl-0211",
+      "ttl": 0,
+      "unloadTimeout": 150,
+      "capabilities": {
+        "context": 262144,
+        "in": [
+          "text",
+          "image"
+        ],
+        "out": [
+          "text"
+        ]
+      }
+    },
+    "qwen3.8-flash-next-ud-iq4-xs-v31-0211": {
+      "name": "Qwen3.8 Flash Next UD-IQ4_XS-v31 Strata 0.2.11 (256K, Vision)",
+      "description": "Strata 0.2.11 / engine 0.1.57, Unsloth UD-IQ4_XS-v31, two RTX 3090 GPUs, MTP4, 262144-token context, GPU vision, RAM-locked PLE",
+      "cmd": "/usr/bin/prlimit --memlock=unlimited -- /usr/bin/setpriv --reuid=vesanieminen --regid=vesanieminen --init-groups --reset-env /home/vesanieminen/.local/share/strata-0.2.11/terminal/python/bin/python3 -u /home/vesanieminen/.local/share/strata-0.2.11/terminal/serve/server.py --engine strata --config /home/vesanieminen/.local/share/strata-0.2.11/config/ud-iq4-xs-v31.json --host 127.0.0.1 --port 5827",
+      "proxy": "http://127.0.0.1:5827",
+      "checkEndpoint": "/health",
+      "useModelName": "qwen3.8-flash-next-ud-iq4-xs-v31-0211",
+      "ttl": 0,
+      "unloadTimeout": 150,
+      "capabilities": {
+        "context": 262144,
+        "in": [
+          "text",
+          "image"
+        ],
+        "out": [
+          "text"
+        ]
+      }
+    },
+    "qwen3.8-flash-next-ud-q4-k-xl-0211": {
+      "name": "Qwen3.8 Flash Next UD-Q4_K_XL Strata 0.2.11 (256K, Vision)",
+      "description": "Strata 0.2.11 / engine 0.1.57, Unsloth UD-Q4_K_XL, two RTX 3090 GPUs, MTP4, 262144-token context, GPU vision, RAM-locked PLE",
+      "cmd": "/usr/bin/prlimit --memlock=unlimited -- /usr/bin/setpriv --reuid=vesanieminen --regid=vesanieminen --init-groups --reset-env /home/vesanieminen/.local/share/strata-0.2.11/terminal/python/bin/python3 -u /home/vesanieminen/.local/share/strata-0.2.11/terminal/serve/server.py --engine strata --config /home/vesanieminen/.local/share/strata-0.2.11/config/ud-q4-k-xl.json --host 127.0.0.1 --port 5828",
+      "proxy": "http://127.0.0.1:5828",
+      "checkEndpoint": "/health",
+      "useModelName": "qwen3.8-flash-next-ud-q4-k-xl-0211",
+      "ttl": 0,
+      "unloadTimeout": 150,
+      "capabilities": {
+        "context": 262144,
+        "in": [
+          "text",
+          "image"
+        ],
+        "out": [
+          "text"
+        ]
+      }
+    },
+    "qwen3.8-flash-next-ud-q5-k-xl-0211": {
+      "name": "Qwen3.8 Flash Next UD-Q5_K_XL Strata 0.2.11 (256K, Vision)",
+      "description": "Strata 0.2.11 / engine 0.1.57, Unsloth UD-Q5_K_XL, two RTX 3090 GPUs, MTP4, 262144-token context, GPU vision, RAM-locked PLE, 64 GiB host expert budget",
+      "cmd": "/usr/bin/prlimit --memlock=unlimited -- /usr/bin/setpriv --reuid=vesanieminen --regid=vesanieminen --init-groups --reset-env /home/vesanieminen/.local/share/strata-0.2.11/terminal/python/bin/python3 -u /home/vesanieminen/.local/share/strata-0.2.11/terminal/serve/server.py --engine strata --config /home/vesanieminen/.local/share/strata-0.2.11/config/ud-q5-k-xl.json --host 127.0.0.1 --port 5829",
+      "proxy": "http://127.0.0.1:5829",
+      "checkEndpoint": "/health",
+      "useModelName": "qwen3.8-flash-next-ud-q5-k-xl-0211",
+      "ttl": 0,
+      "unloadTimeout": 150,
+      "capabilities": {
+        "context": 262144,
+        "in": [
+          "text",
+          "image"
+        ],
+        "out": [
+          "text"
+        ]
+      }
     }
   },
   "routing": {
@@ -459,7 +559,12 @@
               "comfyui_auto",
               "qwen3.8-flash-next-iq3-s-028",
               "deepseek-v4.1-flash-iq2-xs-028",
-              "qwen3.8-flash-next-iq3-s-0211"
+              "qwen3.8-flash-next-iq3-s-0211",
+              "qwen3.8-flash-next-ud-iq3-xxs-0211",
+              "qwen3.8-flash-next-ud-q3-k-xl-0211",
+              "qwen3.8-flash-next-ud-iq4-xs-v31-0211",
+              "qwen3.8-flash-next-ud-q4-k-xl-0211",
+              "qwen3.8-flash-next-ud-q5-k-xl-0211"
             ]
           }
         }

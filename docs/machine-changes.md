@@ -453,3 +453,16 @@ capacity free. New unique files total about 512 GiB. A transient download job
 blocks suspend only while running. Acquisition has started with UD-IQ3_XXS;
 download completion and serving the new quantizations remain unverified. No formatting or host package changes are
 required. [Restore, acquisition and validation](../system/local-ai/strata-0.2.11.md).
+
+## Completed Unsloth selector routes
+
+Five native packs and profiles target Strata 0.2.11 / engine 0.1.57 for
+UD-IQ3_XXS, UD-Q3_K_XL, UD-IQ4_XS-v31, UD-Q4_K_XL and UD-Q5_K_XL. Separate
+selector routes use both RTX 3090 GPUs, 256K INT8-KV context, MTP4, GPU vision
+and RAM-locked PLE; Q5 bounds the host expert budget to 64 GiB. Their monitors
+are exposed through llama-swap on `0.0.0.0:8000`; backend ports 5825–5829 join
+the suspend guard and exclusive GPU group. The boot default remains 0.2.8.
+The selector unit requires the second SSD model mount. Packs occupy about
+6.95 GiB on `/mnt/data`, with no host packages or expert copies added. Static
+configuration and suspend checks pass; installation and live verification
+await administrator authentication. [Restore and validation](../system/local-ai/strata-unsloth-0211.md).

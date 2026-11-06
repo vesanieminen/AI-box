@@ -886,3 +886,9 @@ boot preload stays selected. The pinned sequential model queue uses the second
 SSD under `/mnt/data/models/strata-unsloth`, reuses existing Q4/Q5 files and
 reserves 20% free space. The installed route passed arithmetic, streaming and
 image-input checks; the sequential download job is running on the second SSD.
+
+[Completed Unsloth quantizations on Strata 0.2.11](strata-unsloth-0211.md) add
+separate IQ3_XXS, Q3_K_XL, IQ4_XS-v31, Q4_K_XL and Q5_K_XL routes on ports
+5825–5829, with LAN monitors through port 8000. The second SSD holds their
+small native packs; Q4/Q5 weights are reused in place. Installation and live
+verification await administrator authentication.

@@ -72,9 +72,10 @@ for the new engine remain unverified. Validation results remain outside Git at
 `~/.cache/strata-0.2.11-task/validation.json`.
 
 The transient `strata-model-downloads.service` is running and its sleep
-inhibitor is active. The first IQ3_XXS shard passed SHA-256 verification and
-the second is downloading on the second SSD. Complete model acquisition and
-serving the downloaded variants remain unverified. The current boot default
+inhibitor is active. UD-IQ3_XXS, UD-Q3_K_XL and UD-IQ4_XS-v31 are downloaded
+and SHA-256 verified. Separate [Unsloth selector routes](strata-unsloth-0211.md)
+prepare these variants and the existing Q4/Q5 files. Remaining model acquisition
+and serving validation are recorded in that guide. The current boot default
 remains 0.2.8; opening its UI can select that route again.
 
 ## Sequential Unsloth downloads
