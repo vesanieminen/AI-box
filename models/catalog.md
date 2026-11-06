@@ -1,6 +1,6 @@
 # Local models and companion assets
 
-Sizes on disk, measured 2026-11-06.
+Sizes on disk, checked 2026-11-06 21:52 EET.
 
 ## Models
 
@@ -71,3 +71,9 @@ Shared HyperQwen files and Ollama weights count once in totals. Heads or MTP
 weights embedded inside model shards remain included in the model size; only
 separately stored companion files are split out. Incomplete downloads and the
 Gemma 8bpw folder without weights are excluded.
+
+## Incomplete downloads — excluded from totals
+
+| Name | Size currently on disk |
+| --- | ---: |
+| Qwen3.8 Flash Next UD-IQ4_XS — older three-shard version | 67.35 GiB |
