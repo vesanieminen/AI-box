@@ -11,7 +11,13 @@ belongs to the exclusive GPU group, and is covered by the suspend guard. The
 selected llama-swap boot service, 0.2.8 boot preload and vLLM profile remain
 unchanged. Open the UI through
 `http://192.168.0.181:8000/upstream/qwen3.8-flash-next-iq3-s-0211/`.
-Keep only one model UI open because polling another model's UI can switch it.
+The public monitor/UI is served by llama-swap bound to `0.0.0.0:8000`;
+Strata itself listens on `127.0.0.1:5824` behind the proxy. LAN access to the
+HTML, all 12 linked assets and metrics with a browser Origin header returned
+HTTP 200. Every future Strata installation and model route must provide this
+LAN monitor access by default, as recorded in the home and repository agent
+instructions. Keep only one model UI open because polling another model's UI
+can switch it.
 
 ## Restore
 

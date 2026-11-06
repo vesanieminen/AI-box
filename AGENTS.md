@@ -40,3 +40,10 @@ their purpose, retained settings, restore commands and verified behavior. Update
 existing entries when the configuration changes. Do not append troubleshooting
 chronology, failed attempts, temporary workarounds or superseded settings. Keep
 model provenance and clearly identify verification that is still outstanding.
+
+For every new Strata installation, engine or model route, expose its browser UI
+and monitor to the LAN through llama-swap listening on `0.0.0.0:8000`.
+Register the `/upstream/<model-id>/` route and verify LAN access to its HTML,
+assets and metrics, including a browser Origin header. Backend Strata ports
+may remain on loopback when the full UI and monitor work through this proxy.
+Do this by default without asking the user to repeat the LAN-access requirement.
