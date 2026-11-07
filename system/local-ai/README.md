@@ -885,7 +885,8 @@ for the current Qwen IQ3_S model on localhost port 5824. The retained 0.2.8
 boot preload stays selected. The pinned sequential model queue uses the second
 SSD under `/mnt/data/models/strata-unsloth`, reuses existing Q4/Q5 files and
 reserves 20% free space. The installed route passed arithmetic, streaming and
-image-input checks; the sequential download job is running on the second SSD.
+image-input checks. All eight queued variants are downloaded and SHA-256
+verified; IQ4_XS, Q6_K_XL and Q8_0 still need serving profiles and live tests.
 
 [Completed Unsloth quantizations on Strata 0.2.11](strata-unsloth-0211.md) add
 separate IQ3_XXS, Q3_K_XL, IQ4_XS-v31, Q4_K_XL and Q5_K_XL routes on ports
@@ -893,4 +894,4 @@ separate IQ3_XXS, Q3_K_XL, IQ4_XS-v31, Q4_K_XL and Q5_K_XL routes on ports
 small native packs; Q4/Q5 weights are reused in place. All five installed routes
 passed arithmetic, streaming, vision and LAN HTML/assets/browser-Origin metrics
 checks. Q5 uses bounded RAM and SSD streaming; full-context performance remains
-unverified. The original IQ3_S route is restored and downloads continue.
+unverified. The original IQ3_S route is restored; all queued downloads are complete.

@@ -35,8 +35,8 @@ no route-tail skipping, following Strata's full-arena Unsloth setup defaults.
 [Model sources, immutable revisions, sizes and hashes](../../models/strata-unsloth-0211.json)
 cover every weight file. The three v3.1 quantizations live on the second SSD
 under `/mnt/data/models/strata-unsloth`; Q4/Q5 reuse their existing files under
-`~/.local/share/strata-unsloth/models`. The other downloading variants are not
-registered until their files are complete. Packs are generated under
+`~/.local/share/strata-unsloth/models`. The other three variants (IQ4_XS, Q6_K_XL and Q8_0) are now
+fully downloaded and hash verified; their serving routes remain outstanding. Packs are generated under
 `/mnt/data/models/strata-unsloth/packs`, approximately 1.39 GiB each, keeping
 weights and generated files outside Git. No expert-weight copies are created.
 The existing MTP subset, vision projector and bundled expert profile are shared.
@@ -90,7 +90,8 @@ templates. All five routes are advertised, and each loaded on both GPUs with
 SSE streaming (STREAM_OK), red-image vision and LAN HTML, all 12 linked assets
 and browser-Origin metrics checks through port 8000. Logs confirm the PLE
 tables locked in RAM. The original IQ3_S 0.2.11 route was restored afterward;
-its loaded health and the continuing download job were confirmed. The boot
+its loaded health was confirmed. All eight queued variants have since completed
+download and SHA-256 verification. The boot
 default remains 0.2.8, and the service's second-SSD mount dependency is installed.
 
 Q5's requested 64 GiB resident budget was clamped by the engine to 57.76 GiB

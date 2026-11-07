@@ -296,7 +296,7 @@
       ]
     }
   ],
-  "verification": "UD-IQ3_XXS, UD-Q3_K_XL and UD-IQ4_XS-v31 are fully downloaded and SHA-256 verified by the sequential queue. Existing UD-Q4_K_XL and UD-Q5_K_XL also match freshly computed SHA-256 hashes. All five native Strata 0.2.11 routes passed arithmetic, streaming, red-image vision and LAN HTML/assets/browser-Origin metrics checks with 256K configured context. Other downloads continue; acquisition status remains outside Git. Full-context stability and per-quant performance remain unverified.",
+  "verification": "All eight queued variants are fully downloaded and SHA-256 verified by the sequential queue, completed 2026-11-07 07:46 Europe/Helsinki. All expected shards have pinned sizes and no partial files remain. Five native Strata 0.2.11 routes (UD-IQ3_XXS, UD-Q3_K_XL, UD-IQ4_XS-v31, UD-Q4_K_XL, UD-Q5_K_XL) passed arithmetic, streaming, red-image vision and LAN HTML/assets/browser-Origin metrics checks with 256K configured context. Serving profiles and tests remain outstanding for UD-IQ4_XS, UD-Q6_K_XL and Q8_0. Full-context stability and per-quant performance remain unverified.",
   "memory": "RAM/SSD expert budget allows Q8_0 on 128 GB RAM, with SSD streaming; full-resident Q8_0 requires more RAM.",
   "required_mount": "/mnt/data"
 }
