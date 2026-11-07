@@ -49,6 +49,30 @@
       "profile": "/home/vesanieminen/.local/share/strata-0.2.11/config/ud-q5-k-xl.json",
       "pack": "/mnt/data/models/strata-unsloth/packs/ud-q5-k-xl",
       "ple": "/home/vesanieminen/.local/share/strata-unsloth/models/UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00003-of-00006.gguf"
+    },
+    {
+      "model": "qwen3.8-flash-next-ud-iq4-xs-0211",
+      "quant": "UD-IQ4_XS",
+      "port": 5835,
+      "profile": "/home/vesanieminen/.local/share/strata-0.2.11/config/ud-iq4-xs.json",
+      "pack": "/mnt/data/models/strata-unsloth/packs/ud-iq4-xs",
+      "ple": "/mnt/data/models/strata-unsloth/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00002-of-00003.gguf"
+    },
+    {
+      "model": "qwen3.8-flash-next-ud-q6-k-xl-0211",
+      "quant": "UD-Q6_K_XL",
+      "port": 5836,
+      "profile": "/home/vesanieminen/.local/share/strata-0.2.11/config/ud-q6-k-xl.json",
+      "pack": "/mnt/data/models/strata-unsloth/packs/ud-q6-k-xl",
+      "ple": "/mnt/data/models/strata-unsloth/UD-Q6_K_XL/Qwen3.8-Flash-Next-UD-Q6_K_XL-00003-of-00006.gguf"
+    },
+    {
+      "model": "qwen3.8-flash-next-q8-0-0211",
+      "quant": "Q8_0",
+      "port": 5837,
+      "profile": "/home/vesanieminen/.local/share/strata-0.2.11/config/q8-0.json",
+      "pack": "/mnt/data/models/strata-unsloth/packs/q8-0",
+      "ple": "/mnt/data/models/strata-unsloth/Q8_0/Qwen3.8-Flash-Next-Q8_0-00003-of-00006.gguf"
     }
   ]
 }

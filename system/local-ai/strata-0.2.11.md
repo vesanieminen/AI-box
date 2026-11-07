@@ -74,8 +74,10 @@ for the new engine remain unverified. Validation results remain outside Git at
 All eight queued variants completed SHA-256 verification on 2026-11-07 at
 07:46 Helsinki time. Every expected shard is present with its pinned size and
 no partial downloads remain. Separate [Unsloth selector routes](strata-unsloth-0211.md)
-serve IQ3_XXS, Q3_K_XL, IQ4_XS-v31, Q4_K_XL and Q5_K_XL; IQ4_XS, Q6_K_XL
-and Q8_0 still need profiles and live serving validation. The root-owned
+serve IQ3_XXS, Q3_K_XL, both IQ4_XS revisions, Q4_K_XL, Q5_K_XL, Q6_K_XL
+and Q8_0. All eight passed short text, streaming, image-input and LAN
+UI/assets/browser-Origin metrics checks. Q5/Q6/Q8 use bounded RAM with SSD
+streaming; long-context stability remains unverified. The root-owned
 transient supervisor is stopped and still holds a sleep inhibitor; releasing
 it requires administrator authentication (`sudo kill -CONT 710546` on this
 running instance). The current boot default remains 0.2.8.
@@ -91,7 +93,7 @@ and existing assets are retained. The queue reserves 20% of the destination
 filesystem's total capacity before each new shard, downloads one file at a
 time, resumes partial files, and hardlinks identical verified shards on the
 same filesystem. Downloads must finish before preparing and serving these
-variants; their serving performance remains unverified.
+variants. Full-context performance and sustained-load stability remain unverified.
 
 Order: UD-IQ3_XXS, UD-Q3_K_XL, UD-IQ4_XS-v31, UD-IQ4_XS, UD-Q4_K_XL,
 UD-Q5_K_XL, UD-Q6_K_XL, Q8_0. The v3.1 variants use revision

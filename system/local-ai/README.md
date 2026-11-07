@@ -886,12 +886,13 @@ boot preload stays selected. The pinned sequential model queue uses the second
 SSD under `/mnt/data/models/strata-unsloth`, reuses existing Q4/Q5 files and
 reserves 20% free space. The installed route passed arithmetic, streaming and
 image-input checks. All eight queued variants are downloaded and SHA-256
-verified; IQ4_XS, Q6_K_XL and Q8_0 still need serving profiles and live tests.
+verified. All eight have captured serving profiles and passed live checks.
 
 [Completed Unsloth quantizations on Strata 0.2.11](strata-unsloth-0211.md) add
 separate IQ3_XXS, Q3_K_XL, IQ4_XS-v31, Q4_K_XL and Q5_K_XL routes on ports
-5825–5829, with LAN monitors through port 8000. The second SSD holds their
-small native packs; Q4/Q5 weights are reused in place. All five installed routes
+5825–5829, plus original IQ4_XS, Q6_K_XL and Q8_0 on ports 5835–5837,
+with LAN monitors through port 8000. The second SSD holds their
+small native packs; Q4/Q5 weights are reused in place. All eight installed routes
 passed arithmetic, streaming, vision and LAN HTML/assets/browser-Origin metrics
-checks. Q5 uses bounded RAM and SSD streaming; full-context performance remains
-unverified. The original IQ3_S route is restored; all queued downloads are complete.
+checks. Q5/Q6/Q8 use bounded RAM and SSD streaming; full-context performance remains
+unverified. IQ3_S Parallel 2 is restored; all queued downloads are complete.

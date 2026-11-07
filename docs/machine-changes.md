@@ -449,27 +449,30 @@ The existing second SSD is mounted at `/mnt/data` and provides new model
 storage at `/mnt/data/models/strata-unsloth`. The sequential pinned queue begins
 with UD-IQ3_XXS and UD-Q3_K_XL, then IQ4 variants and Q4/Q5/Q6/Q8, reuses
 existing Q4/Q5 files, shares identical shards and keeps 20% of destination
-capacity free. New unique files total about 512 GiB. A transient download job
-blocks suspend only while running. Acquisition has started with UD-IQ3_XXS;
-download completion and serving the new quantizations remain unverified. No formatting or host package changes are
-required. [Restore, acquisition and validation](../system/local-ai/strata-0.2.11.md).
+capacity free. New unique files total about 512 GiB. The transient download job
+holds a sleep inhibitor for its lifetime. All eight variants completed
+SHA-256 verification. Serving profiles and validation are recorded below.
+No formatting or host package changes are required. [Restore, acquisition and validation](../system/local-ai/strata-0.2.11.md).
 
 ## Completed Unsloth selector routes
 
-Five native packs and profiles target Strata 0.2.11 / engine 0.1.57 for
-UD-IQ3_XXS, UD-Q3_K_XL, UD-IQ4_XS-v31, UD-Q4_K_XL and UD-Q5_K_XL. Separate
-selector routes use both RTX 3090 GPUs, 256K INT8-KV context, MTP4, GPU vision
-and RAM-locked PLE; Q5 bounds the host expert budget to 64 GiB. Their monitors
-are exposed through llama-swap on `0.0.0.0:8000`; backend ports 5825–5829 join
-the suspend guard and exclusive GPU group. The boot default remains 0.2.8.
-The selector unit requires the second SSD model mount. Packs occupy about
-6.95 GiB on `/mnt/data`, with no host packages or expert copies added. Installed
-configuration matches the templates. All five routes passed arithmetic,
-streaming, vision and LAN HTML, all 12 assets and browser-Origin metrics checks;
-all loaded with 256K configured context and engine 0.1.57. Q5's host budget
-was automatically clamped to 57.76 GiB and its remaining experts stream from
-SSD. The original IQ3_S route was restored and downloads continue. Full-context
-performance and per-quant tuning remain unverified.
+Eight native packs and profiles target Strata 0.2.11 / engine 0.1.57 for
+UD-IQ3_XXS, UD-Q3_K_XL, both UD-IQ4_XS revisions, UD-Q4_K_XL, UD-Q5_K_XL,
+UD-Q6_K_XL and Q8_0. Selector routes use both RTX 3090 GPUs, 256K INT8-KV
+context, MTP4, GPU vision and RAM-locked PLE. Q5/Q6/Q8 request a 64 GiB RAM
+expert budget, automatically clamped to available RAM, with remaining experts
+streamed from SSD. Monitors are exposed through llama-swap on `0.0.0.0:8000`;
+backend ports 5825–5829 and 5835–5837 join the suspend guard and exclusive
+GPU group. The boot default remains 0.2.8; the default vLLM profile is retained.
+The selector unit requires the second SSD model mount. Eight packs occupy
+11.14 GiB on `/mnt/data`, with no host packages or expert copies added.
+All downloaded shards are SHA-256 verified. All eight routes passed arithmetic,
+streaming, vision and LAN HTML/all 12 assets/browser-Origin metrics checks.
+Installed selector and guard match the templates, and all 30 guard tests pass.
+Q6/Q8 bounded expert caches loaded at 57.05/57.94 GiB; their remaining expert
+data streams from SSD. Q8 uses 768/1204 MiB GPU reserves. IQ3_S Parallel 2 is
+restored after validation. Full-context performance, long-session RAM headroom
+and per-quant tuning remain unverified.
 [Restore and validation](../system/local-ai/strata-unsloth-0211.md).
 
 ## Strata Parallel 2 selector profiles
