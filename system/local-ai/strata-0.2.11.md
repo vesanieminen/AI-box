@@ -77,10 +77,10 @@ no partial downloads remain. Separate [Unsloth selector routes](strata-unsloth-0
 serve IQ3_XXS, Q3_K_XL, both IQ4_XS revisions, Q4_K_XL, Q5_K_XL, Q6_K_XL
 and Q8_0. All eight passed short text, streaming, image-input and LAN
 UI/assets/browser-Origin metrics checks. Q5/Q6/Q8 use bounded RAM with SSD
-streaming; long-context stability remains unverified. The root-owned
-transient supervisor is stopped and still holds a sleep inhibitor; releasing
-it requires administrator authentication (`sudo kill -CONT 710546` on this
-running instance). The current boot default remains 0.2.8.
+streaming; long-context stability remains unverified. The download unit has
+finished successfully and is inactive; no download sleep inhibitor remains.
+The AI-aware suspend guard and llama-swap are active. An actual suspend/resume
+cycle after cleanup has not been tested. The current boot default remains 0.2.8.
 
 ## Sequential Unsloth downloads
 

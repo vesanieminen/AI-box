@@ -451,7 +451,9 @@ with UD-IQ3_XXS and UD-Q3_K_XL, then IQ4 variants and Q4/Q5/Q6/Q8, reuses
 existing Q4/Q5 files, shares identical shards and keeps 20% of destination
 capacity free. New unique files total about 512 GiB. The transient download job
 holds a sleep inhibitor for its lifetime. All eight variants completed
-SHA-256 verification. Serving profiles and validation are recorded below.
+SHA-256 verification. The completed download supervisor has exited successfully;
+the download unit is inactive and its sleep inhibitor is released. The AI-aware
+suspend guard remains active. Serving profiles and validation are recorded below.
 No formatting or host package changes are required. [Restore, acquisition and validation](../system/local-ai/strata-0.2.11.md).
 
 ## Completed Unsloth selector routes
