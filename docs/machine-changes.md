@@ -471,3 +471,22 @@ was automatically clamped to 57.76 GiB and its remaining experts stream from
 SSD. The original IQ3_S route was restored and downloads continue. Full-context
 performance and per-quant tuning remain unverified.
 [Restore and validation](../system/local-ai/strata-unsloth-0211.md).
+
+## Strata Parallel 2 selector profiles
+
+Five optional Strata 0.2.11 profiles add two simultaneous conversations for
+IQ3_S, UD-IQ3_XXS, UD-Q3_K_XL, UD-IQ4_XS-v31 and UD-Q4_K_XL. Their selector
+IDs append `-p2`, use loopback ports 5830–5834 and share the existing model
+assets. Only `parallel` and each route's model name, port and log path differ
+from the original profiles. The exclusive GPU group and AI-aware suspend guard
+include the new entries; the selected boot service, 0.2.8 preload and default
+vLLM profile are retained. LAN UI and monitors use
+`http://192.168.0.181:8000/upstream/<selector-id>/`. Selector validation and
+all 30 suspend-guard tests pass. All five routes loaded with two effective
+slots and passed arithmetic, overlapping SSE streams, two-slot decoding,
+LAN HTML/all 12 assets/browser-Origin metrics and live suspend-guard checks.
+IQ3_S median solo decode in three short runs was 161.7 tok/s on the original
+profile and 152.0 tok/s on Parallel 2; its paired streams measured 80.6 and
+84.8 tok/s. Full-context and sustained-load validation remain outstanding.
+No packages or model copies are added.
+[Restore, usage and verification](../system/local-ai/strata-parallel2.md).
