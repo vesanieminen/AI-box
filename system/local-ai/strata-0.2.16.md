@@ -110,7 +110,12 @@ of the added routes remain unverified.
 
 Parallel 2: the 44-model selector configuration validates and all 30
 suspend-guard tests pass. The installed selector and guard match the retained
-templates and both services are active. Live two-slot concurrency, overlapping
-SSE requests, LAN HTML/assets/browser-Origin metrics and suspend-guard checks
+templates and both services are active. All three Parallel 2 routes report
+`concurrency.requested = concurrency.serving = 2`. Each passed arithmetic and
+two overlapping 512-output-token SSE requests with completion usage and DONE
+markers; metrics showed two slots decoding simultaneously. HTML, all 14 linked
+assets and monitor metrics returned HTTP 200 through the LAN proxy with a
+browser Origin header on every route. The installed suspend guard detected
+each active test stream. Full-context capacity and sustained parallel load
 remain unverified. Validation artifacts are kept outside Git in
 `~/.cache/strata-0216-parallel2/`.

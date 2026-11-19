@@ -525,6 +525,8 @@ browser-Origin metrics checks; the suspend guard detected each active stream.
 Three additional Parallel 2 profiles share these models on ports 5841–5843,
 with matching LAN UI/monitor access and suspend protection. Configuration and
 suspend-guard tests pass; the installed selector and guard match the retained
-templates. Live parallel validation remains unverified.
+templates. All three Parallel 2 routes passed arithmetic, two simultaneous
+512-output-token SSE streams, two decoding-slot metrics, LAN HTML/14 assets/
+browser-Origin metrics and active-stream suspend protection.
 Full-context and sustained-load checks remain unverified.
 [Restore and verification](../system/local-ai/strata-0.2.16.md).
