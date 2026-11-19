@@ -109,7 +109,8 @@ Full-context capacity, sustained performance, retuning and a fresh-boot check
 of the added routes remain unverified.
 
 Parallel 2: the 44-model selector configuration validates and all 30
-suspend-guard tests pass. Live two-slot concurrency, overlapping SSE requests,
-LAN HTML/assets/browser-Origin metrics and suspend-guard checks are pending
-authentication. Validation artifacts are kept outside Git in
+suspend-guard tests pass. The installed selector and guard match the retained
+templates and both services are active. Live two-slot concurrency, overlapping
+SSE requests, LAN HTML/assets/browser-Origin metrics and suspend-guard checks
+remain unverified. Validation artifacts are kept outside Git in
 `~/.cache/strata-0216-parallel2/`.
