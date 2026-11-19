@@ -1,0 +1,49 @@
+{
+  "release": "v0.2.16",
+  "release_url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.16",
+  "download_base": "https://github.com/Niko1221/Strata/releases/download/v0.2.16/",
+  "directory": "~/.local/share/strata-0.2.16",
+  "packages": [
+    {
+      "component": "control",
+      "archive": "strata-control-0.1.62-linux-x86_64.tar.gz",
+      "sha256": "045b6a7d7fbfbddab814794db5763d6244c887a394403b9fe0e8a4714d9bef8c",
+      "size": 94383559
+    },
+    {
+      "component": "engine",
+      "archive": "strata-engine-0.1.62-linux-x86_64-cuda-cuda13.tar.gz",
+      "sha256": "6723e1b6b6042bfe1d368723ebf873afb0fa65f4f1908d948dd865098f6cfb9e",
+      "size": 580095243,
+      "manifest_sha256": "b3bed57ca4e3de27c69317d61657260dd492edb1161affcc4eeda9216abd136f",
+      "build_id": "18526b879231+cuda13.0"
+    }
+  ],
+  "feed_sequence": 128,
+  "signing_key": "5d1bc23abbeffd0d",
+  "terminal_version": "0.2.16",
+  "component_version": "0.1.62",
+  "routes": [
+    {
+      "quant": "IQ3_S",
+      "model": "qwen3.8-flash-next-iq3-s-0216",
+      "previous_model": "qwen3.8-flash-next-iq3-s-0211",
+      "profile": "/home/vesanieminen/.local/share/strata-0.2.16/config/qwen-iq3-s.json",
+      "port": 5838
+    },
+    {
+      "quant": "UD-IQ3_XXS",
+      "model": "qwen3.8-flash-next-ud-iq3-xxs-0216",
+      "previous_model": "qwen3.8-flash-next-ud-iq3-xxs-0211",
+      "profile": "/home/vesanieminen/.local/share/strata-0.2.16/config/ud-iq3-xxs.json",
+      "port": 5839
+    },
+    {
+      "quant": "UD-IQ4_XS",
+      "model": "qwen3.8-flash-next-ud-iq4-xs-0216",
+      "previous_model": "qwen3.8-flash-next-ud-iq4-xs-0211",
+      "profile": "/home/vesanieminen/.local/share/strata-0.2.16/config/ud-iq4-xs.json",
+      "port": 5840
+    }
+  ]
+}

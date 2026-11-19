@@ -896,3 +896,7 @@ small native packs; Q4/Q5 weights are reused in place. All eight installed route
 passed arithmetic, streaming, vision and LAN HTML/assets/browser-Origin metrics
 checks. Q5/Q6/Q8 use bounded RAM and SSD streaming; full-context performance remains
 unverified. IQ3_S Parallel 2 is restored; all queued downloads are complete.
+
+[Strata 0.2.16](strata-0.2.16.md) adds separate IQ3_S, UD-IQ3_XXS and original
+UD-IQ4_XS routes with CUDA 13 engine 0.1.62, reusing the existing weights and
+tuning. The 0.2.8 boot preload remains selected.

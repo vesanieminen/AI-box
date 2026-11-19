@@ -511,3 +511,16 @@ profile and 152.0 tok/s on Parallel 2; its paired streams measured 80.6 and
 84.8 tok/s. Full-context and sustained-load validation remain outstanding.
 No packages or model copies are added.
 [Restore, usage and verification](../system/local-ai/strata-parallel2.md).
+
+## Strata 0.2.16 model routes
+
+Strata Terminal 0.2.16 and CUDA 13 engine 0.1.62 are installed separately under
+`~/.local/share/strata-0.2.16`, sharing existing IQ3_S, UD-IQ3_XXS and original
+UD-IQ4_XS weights and packs. Three exclusive llama-swap routes use backend
+ports 5838–5840, with LAN UI/monitor access through port 8000 and suspend-guard
+coverage. The 0.2.8 boot preload and vLLM default are retained. Signed release
+and archive verification, selector validation and 30 suspend-guard tests pass.
+All three routes passed short text, streaming, vision, LAN HTML/14 assets/
+browser-Origin metrics checks; the suspend guard detected each active stream.
+Full-context and sustained-load checks remain unverified.
+[Restore and verification](../system/local-ai/strata-0.2.16.md).
