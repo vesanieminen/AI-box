@@ -45,5 +45,28 @@
       "profile": "/home/vesanieminen/.local/share/strata-0.2.16/config/ud-iq4-xs.json",
       "port": 5840
     }
+  ],
+  "parallel_routes": [
+    {
+      "quant": "IQ3_S",
+      "model": "qwen3.8-flash-next-iq3-s-0216-p2",
+      "base_model": "qwen3.8-flash-next-iq3-s-0216",
+      "profile": "/home/vesanieminen/.local/share/strata-0.2.16/config/qwen-iq3-s-p2.json",
+      "port": 5841
+    },
+    {
+      "quant": "UD-IQ3_XXS",
+      "model": "qwen3.8-flash-next-ud-iq3-xxs-0216-p2",
+      "base_model": "qwen3.8-flash-next-ud-iq3-xxs-0216",
+      "profile": "/home/vesanieminen/.local/share/strata-0.2.16/config/ud-iq3-xxs-p2.json",
+      "port": 5842
+    },
+    {
+      "quant": "UD-IQ4_XS",
+      "model": "qwen3.8-flash-next-ud-iq4-xs-0216-p2",
+      "base_model": "qwen3.8-flash-next-ud-iq4-xs-0216",
+      "profile": "/home/vesanieminen/.local/share/strata-0.2.16/config/ud-iq4-xs-p2.json",
+      "port": 5843
+    }
   ]
 }

@@ -21,8 +21,30 @@ Each profile uses both RTX 3090s, automatic layer placement, 262144-token
 configured context, INT8 KV, MTP4, GPU vision and RAM-locked PLE with unlimited
 memlock. The existing tuning retains seven workers, PCIe fraction 0.35,
 draft confidence 0.70, GPU reserves of 700/1136 MiB and disabled conversation
-caching. These are single-request profiles. The Unsloth profiles retain their
+caching. The Unsloth profiles retain their
 HC Q8 and disabled route-tail-skip environment settings.
+
+## Parallel 2 profiles
+
+Three additional selector entries serve up to two conversations in one loaded
+instance. Each `*-p2.json` profile differs from its single-request profile only
+in `parallel: 2`, model name, port and engine log. They share all weights,
+packs, MTP and vision assets; no additional packages or model downloads are
+required. The original single-request routes remain selectable.
+
+| Quantization | Parallel 2 selector ID | Backend port |
+| --- | --- | --- |
+| IQ3_S | `qwen3.8-flash-next-iq3-s-0216-p2` | 5841 |
+| UD-IQ3_XXS | `qwen3.8-flash-next-ud-iq3-xxs-0216-p2` | 5842 |
+| UD-IQ4_XS | `qwen3.8-flash-next-ud-iq4-xs-0216-p2` | 5843 |
+
+The selector labels these routes **Parallel 2**. They belong to the same
+exclusive GPU group and expose their UI/monitor through the same LAN proxy.
+The suspend guard includes ports 5841–5843. The two slots share the loaded
+model; choosing another route unloads that instance. Strata applies its bundled
+parallel scheduling defaults. Parallel slot state reduces the GPU expert cache
+and can reduce solo-request throughput. Full-context capacity with two busy
+slots has not been verified.
 
 llama-swap listens on `0.0.0.0:8000`. Each UI and monitor is exposed at
 `http://192.168.0.181:8000/upstream/<selector-id>/`; Strata binds to loopback.
@@ -35,7 +57,7 @@ Strata UI open because polling another model's UI can switch models.
 Restore the shared weights and packs using the
 [0.2.11 instructions](strata-0.2.11.md) and
 [Unsloth pack instructions](strata-unsloth-0211.md), then apply the three
-captured profiles with Chezmoi. Archives, exact sizes, SHA-256 digests and
+captured single-request and Parallel 2 profiles with Chezmoi. Archives, exact sizes, SHA-256 digests and
 route profiles are pinned in [the release manifest](strata-0.2.16.json).
 From the dotfiles checkout:
 
@@ -85,3 +107,9 @@ rather than full-context tests. Validation artifacts remain outside Git at
 `~/.cache/strata-latest-task/validation.json`.
 Full-context capacity, sustained performance, retuning and a fresh-boot check
 of the added routes remain unverified.
+
+Parallel 2: the 44-model selector configuration validates and all 30
+suspend-guard tests pass. Live two-slot concurrency, overlapping SSE requests,
+LAN HTML/assets/browser-Origin metrics and suspend-guard checks are pending
+authentication. Validation artifacts are kept outside Git in
+`~/.cache/strata-0216-parallel2/`.
