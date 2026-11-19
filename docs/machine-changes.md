@@ -41,6 +41,22 @@ mise selects that version, and `opencode models --pure` lists models.
 The AUR `opencode-beta` package is confirmed absent. Interactive model inference
 has not been tested.
 
+## OS updates
+
+Run `bash -lc 'omarchy update'` as the desktop user. The login shell loads
+Omarchy's packaged environment bootstrap, including `OMARCHY_PATH`; the updater
+requests sudo for privileged steps. Keep the update running through completion
+and answer its reboot prompt when ready.
+
+The update log `/tmp/omarchy-update.log` must be writable by the desktop user.
+If it is root-owned, restore ownership with
+`sudo chown "$(id -u):$(id -g)" /tmp/omarchy-update.log`.
+No packaged Omarchy scripts or privilege rules are customized.
+
+Verified on 2026-11-19: environment preflight, snapshot creation, signing-key
+refresh and entry into the full package download phase. Upgrade completion and
+post-reboot validation remain outstanding.
+
 ## User configuration
 
 Chezmoi manages 26 files. Configure it with `scripts/setup-chezmoi.sh` from this
