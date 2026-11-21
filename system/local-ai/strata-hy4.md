@@ -22,12 +22,16 @@ total 182,173,601,792 bytes (182.17 GB), stored on the second internal NVMe at
 `/mnt/data/models/strata-hy4`. Engram remains on SSD with a small RAM cache;
 its 67.58 GB disk size is not an equivalent resident-RAM allocation.
 
-The initial acquisition runs in the temporary `strata-hy4-install.service`.
-Its sleep inhibitor lasts only for acquisition, activation and validation.
-After whole-file SHA-256 verification, it waits for active API requests to
-finish, registers/reloads the route, tests it over the LAN and records results.
-It leaves Hy4 selected when successful. Status and validation artifacts stay
-outside Git at `~/.cache/strata-hy4-task/{install-status,parallel-status,validation}.json`.
+Acquisition runs in the temporary user service `strata-hy4-download.service`.
+It holds a temporary stay-awake indicator while downloading and hashing,
+removes its own indicator on exit, and preserves an existing user indicator.
+Privileged activation runs in the temporary `strata-hy4-install.service`,
+which requires root authentication to start in a headless session. It holds
+a sleep inhibitor until activation and validation finish. After whole-file
+SHA-256 verification, it waits for active API requests to finish, registers
+and reloads the route, tests it over the LAN and records results. It leaves
+Hy4 selected when successful. Status and validation artifacts stay outside
+Git at `~/.cache/strata-hy4-task/{install-status,parallel-status,validation}.json`.
 Temporary installation helpers are not retained in this repository.
 
 ## Restore
