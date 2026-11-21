@@ -1,0 +1,41 @@
+{
+  "release": "v0.2.18",
+  "release_url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.18",
+  "download_base": "https://github.com/Niko1221/Strata/releases/download/v0.2.18/",
+  "directory": "~/.local/share/strata-0.2.18",
+  "packages": [
+    {
+      "component": "control",
+      "archive": "strata-control-0.1.64-linux-x86_64.tar.gz",
+      "size": 94485451,
+      "sha256": "85836931810ca5de5b078a3ada64d677acba1e77d5e8d9612f08e2557b326099"
+    },
+    {
+      "component": "engine",
+      "archive": "strata-hy4-0.1.64-linux-x86_64-cuda-cuda13.tar.gz",
+      "size": 447410737,
+      "sha256": "2b9b713bfb735ba4f5479163daae7c436852bc6ea095b7154336d6589dd8404f"
+    }
+  ],
+  "feed_sequence": 130,
+  "signing_key": "5d1bc23abbeffd0d",
+  "terminal_version": "0.2.18",
+  "component_version": "0.1.64",
+  "engine_manifest_sha256": "736fc37404cc6931a3123ff6b634fde8356d86f9d20c9258407f5a8b1ad23eac",
+  "engine_build_id": "6e38f588a646+cuda13.0",
+  "routes": [
+    {
+      "model": "hy4-flash-sq-128",
+      "quant": "SQ-128",
+      "profile": "/home/vesanieminen/.local/share/strata-0.2.18/config/hy4-sq-128.json",
+      "port": 5844,
+      "context": 262144,
+      "gpus": [
+        0,
+        1
+      ],
+      "drafting": "dfly2",
+      "vision": true
+    }
+  ]
+}

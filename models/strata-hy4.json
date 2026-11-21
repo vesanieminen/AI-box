@@ -1,0 +1,32 @@
+{
+  "repo": "strata-engine/Hy4-Flash-Strata",
+  "revision": "995bac227ab7e0d221772be641e2b5954a9fac06",
+  "required_mount": "/mnt/data",
+  "reserve_free_fraction": 0.2,
+  "order": [
+    {
+      "model": "hy4-flash-sq-128",
+      "directory": "/mnt/data/models/strata-hy4",
+      "files": [
+        {
+          "name": "Hy4-Flash-SQ-128.strata",
+          "bytes": 113654603776,
+          "sha256": "6e8ba2729465f38ed42b5bfa7db02c92beddc25ca0413b7f0c24ab9f1e8b51f4",
+          "url": "https://huggingface.co/strata-engine/Hy4-Flash-Strata/resolve/995bac227ab7e0d221772be641e2b5954a9fac06/Hy4-Flash-SQ-128.strata"
+        },
+        {
+          "name": "Hy4-Flash-Engram-Q8.strata",
+          "bytes": 67584905216,
+          "sha256": "ab0cf9b3f9c64bd25f6212d4508e7443ab8b9bc133fbccc7bdfb83510a20c2c1",
+          "url": "https://huggingface.co/strata-engine/Hy4-Flash-Strata/resolve/995bac227ab7e0d221772be641e2b5954a9fac06/Hy4-Flash-Engram-Q8.strata"
+        },
+        {
+          "name": "Hy4-Flash-Vision.strata",
+          "bytes": 934092800,
+          "sha256": "ef09bceff8f01b8d226d2dc56aef09cec719b21b45783ee9b5d64e7241b72a09",
+          "url": "https://huggingface.co/strata-engine/Hy4-Flash-Strata/resolve/995bac227ab7e0d221772be641e2b5954a9fac06/Hy4-Flash-Vision.strata"
+        }
+      ]
+    }
+  ]
+}

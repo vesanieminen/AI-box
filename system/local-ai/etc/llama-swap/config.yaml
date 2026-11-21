@@ -805,6 +805,26 @@
           "text"
         ]
       }
+    },
+    "hy4-flash-sq-128": {
+      "name": "Tencent Hy4-Flash SQ-128 Strata (256K, DFly2, Vision)",
+      "description": "Strata 0.2.18 / native Hy4 engine 0.1.64, SQ-128, both RTX 3090 GPUs, 262144-token context, DFly2 speculative decoding and native vision; Engram on NVMe",
+      "cmd": "/usr/bin/prlimit --memlock=unlimited -- /usr/bin/setpriv --reuid=vesanieminen --regid=vesanieminen --init-groups --reset-env /home/vesanieminen/.local/share/strata-0.2.18/terminal/python/bin/python3 -u /home/vesanieminen/.local/share/strata-0.2.18/terminal/serve/server.py --engine strata --config /home/vesanieminen/.local/share/strata-0.2.18/config/hy4-sq-128.json --host 127.0.0.1 --port 5844",
+      "proxy": "http://127.0.0.1:5844",
+      "checkEndpoint": "/health",
+      "useModelName": "hy4-flash-sq-128",
+      "ttl": 0,
+      "unloadTimeout": 150,
+      "capabilities": {
+        "context": 262144,
+        "in": [
+          "text",
+          "image"
+        ],
+        "out": [
+          "text"
+        ]
+      }
     }
   },
   "routing": {
@@ -858,7 +878,8 @@
               "qwen3.8-flash-next-ud-iq4-xs-0216",
               "qwen3.8-flash-next-iq3-s-0216-p2",
               "qwen3.8-flash-next-ud-iq3-xxs-0216-p2",
-              "qwen3.8-flash-next-ud-iq4-xs-0216-p2"
+              "qwen3.8-flash-next-ud-iq4-xs-0216-p2",
+              "hy4-flash-sq-128"
             ]
           }
         }
