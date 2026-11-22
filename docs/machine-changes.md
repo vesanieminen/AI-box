@@ -534,11 +534,14 @@ Full-context and sustained-load checks remain unverified.
 ## Hy4-Flash SQ-128
 
 Strata 0.2.18 / native Hy4 engine 0.1.64 is installed separately under
-`~/.local/share/strata-0.2.18`. SQ-128 is configured for 262144-token context,
-both RTX 3090 GPUs, built-in DFly2 and native vision. Pinned model assets
-are acquired on `/mnt/data/models/strata-hy4` and SHA-256 verified before
-automated activation of `hy4-flash-sq-128` on localhost 5844. Its UI and monitor
-use the llama-swap LAN proxy on port 8000, and its backend port is included
-in the suspend guard. No host packages are added. The selected boot service,
-Qwen boot preload and vLLM default profile are retained.
-[Restore, provenance, acquisition status and validation](../system/local-ai/strata-hy4.md).
+`~/.local/share/strata-0.2.18`. Verified SQ-128 assets are stored on
+`/mnt/data/models/strata-hy4`. The `hy4-flash-sq-128` route on localhost 5844
+uses 262144-token context, both RTX 3090 GPUs, built-in DFly2 and native vision.
+An 11 GiB primary-GPU reserve leaves room for KV, workspaces and vision.
+Text, streaming, image input, LAN UI/assets/monitor with a browser Origin and
+active-stream suspend protection passed. The UI and monitor use the llama-swap
+LAN proxy on port 8000; the backend port is included in the suspend guard.
+No host packages are added. The selected boot service, Qwen boot preload and
+vLLM default profile are retained. Full-context capacity and sustained
+performance remain unverified.
+[Restore, provenance and validation](../system/local-ai/strata-hy4.md).

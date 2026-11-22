@@ -903,9 +903,9 @@ tuning. The 0.2.8 boot preload remains selected.
 
 ## Hy4-Flash SQ-128
 
-[Native Hy4-Flash on Strata 0.2.18](strata-hy4.md) configures SQ-128 with
+[Native Hy4-Flash on Strata 0.2.18](strata-hy4.md) serves verified SQ-128 with
 256K context, both RTX 3090s, DFly2 and vision as `hy4-flash-sq-128` on port
-5844. Model acquisition verifies pinned whole-file hashes before automated
-route activation and LAN UI/monitor validation. The selected boot preload
-remains Qwen 0.2.8. Acquisition status and outstanding verification are in
-the installation record.
+5844. An 11 GiB primary-GPU reserve accommodates KV/workspaces and vision.
+Text, streaming, image input and LAN UI/assets/monitor checks with a browser
+Origin header passed. Full-context capacity and sustained performance remain
+unverified. The selected boot preload remains Qwen 0.2.8.

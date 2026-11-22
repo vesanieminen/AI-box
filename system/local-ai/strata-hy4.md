@@ -94,10 +94,19 @@ All three model files match their pinned whole-file SHA-256 hashes and the
 live llama-swap route is registered. The native engine loads on both GPUs at
 configured 262144-token context. With the retained reserve, expert pools hold
 29.85 GB in VRAM and 75.91 GB in pinned system RAM; the primary GPU has about
-3.9 GiB free after loading. Text arithmetic and SSE with completion usage and
-active-stream suspend protection have passed. Image input and LAN UI, assets
-and monitor metrics with a browser Origin header remain unverified with the
-retained reserve. Keep other model UIs closed during verification.
+3.9 GiB free after loading. Arithmetic, SSE with completion usage, red-image
+recognition, LAN HTML, all 14 linked assets and monitor metrics passed
+with a browser Origin header. The installed suspend guard detected the
+active stream. Both GPU allocations were verified through nvidia-smi.
+Validation artifacts remain outside Git at
+`~/.cache/strata-hy4-task/validation.json`. These are short-request checks,
+not full-context tests.
+
+The current native monitor reports `hy4-serve-0`, backend `hip` and drafting
+`off` in generic metadata fields. The signed package and CLI identify CUDA 13
+engine 0.1.64; the native engine advertises `drafter=dfly2`, and its run log
+confirms speculative draft/verify execution. These metadata labels do not
+reflect the actual installed backend or drafting state.
 
 Full-context capacity, long-context quality, sustained throughput, tuning and
 a fresh-boot check of this route remain unverified.
