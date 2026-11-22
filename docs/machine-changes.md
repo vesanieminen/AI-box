@@ -545,3 +545,13 @@ No host packages are added. The selected boot service, Qwen boot preload and
 vLLM default profile are retained. Full-context capacity and sustained
 performance remain unverified.
 [Restore, provenance and validation](../system/local-ai/strata-hy4.md).
+
+## Hy4-Flash SQ-96 fallback
+
+SQ-96 is acquired on `/mnt/data/models/strata-hy4` and shares SQ-128's existing
+native Hy4 engine, Engram, vision and tokenizer. A separate captured profile
+configures 262144-token context, both RTX 3090 GPUs, DFly2, vision and an 11 GiB
+primary-GPU reserve. The prepared `hy4-flash-sq-96` route uses localhost 5845,
+with LAN UI/monitor through llama-swap and backend connections covered by the
+suspend guard. No packages are added; SQ-128 stays the main Hy4 option.
+[Restore, provenance and validation status](../system/local-ai/strata-hy4-sq96.md).

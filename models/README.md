@@ -262,3 +262,11 @@ To download or resume the pinned files from this checkout:
 python scripts/download-strata-models.py models/strata-hy4.json \
   --status ~/.cache/strata-hy4-download-status.json
 ```
+
+## Hy4-Flash SQ-96 fallback
+
+[The pinned SQ-96 manifest](strata-hy4-sq96.json) records its 89,577,742,336-byte
+pack, SHA-256, revision and download URL. The destination is the data SSD at
+`/mnt/data/models/strata-hy4`. Engram-Q8 and Vision are shared with the verified
+SQ-128 installation. [Acquisition status, restore and serving validation](../system/local-ai/strata-hy4-sq96.md)
+are maintained with the separate 256K fallback profile.

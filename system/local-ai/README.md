@@ -909,3 +909,11 @@ tuning. The 0.2.8 boot preload remains selected.
 Text, streaming, image input and LAN UI/assets/monitor checks with a browser
 Origin header passed. Full-context capacity and sustained performance remain
 unverified. The selected boot preload remains Qwen 0.2.8.
+
+## Hy4-Flash SQ-96 fallback
+
+[The separate SQ-96 profile](strata-hy4-sq96.md) configures a 256K, two-GPU
+fallback with DFly2 and vision as `hy4-flash-sq-96` on port 5845. Its pinned
+89.58 GB pack shares SQ-128's Engram, vision and tokenizer assets. Acquisition
+and live validation status are recorded in the installation instructions.
+SQ-128 remains the main Hy4 option.
