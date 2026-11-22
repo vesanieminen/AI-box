@@ -27,5 +27,8 @@
     1
   ],
   "gpus_asked": true,
-  "drafting": "dfly2"
+  "drafting": "dfly2",
+  "env": {
+    "HY4_RESERVE_GB": "11"
+  }
 }

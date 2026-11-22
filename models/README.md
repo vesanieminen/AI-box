@@ -245,3 +245,20 @@ schedule; the model files, official downloader and checksum logic are unchanged.
 the limit without restarting. When enabled, the cap applies to Swift and then Q5 and does not
 limit inference traffic. A cap may permit brief network-buffer bursts. The user
 requested full speed; no bandwidth cap is currently applied.
+
+## Hy4-Flash SQ-128
+
+[Pinned native Strata assets](strata-hy4.json) record SQ-128, Engram-Q8 and
+Vision from `strata-engine/Hy4-Flash-Strata` revision
+`995bac227ab7e0d221772be641e2b5954a9fac06`. All three complete files match
+their pinned sizes and SHA-256 hashes, totaling 182,173,601,792 bytes. They
+are stored on the internal data SSD at `/mnt/data/models/strata-hy4`.
+[Runtime settings, restore commands and serving validation](../system/local-ai/strata-hy4.md)
+cover the native Hy4 engine, 256K context, both GPUs, DFly2 and vision.
+
+To download or resume the pinned files from this checkout:
+
+```bash
+python scripts/download-strata-models.py models/strata-hy4.json \
+  --status ~/.cache/strata-hy4-download-status.json
+```

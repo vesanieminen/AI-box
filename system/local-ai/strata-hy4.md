@@ -4,7 +4,9 @@ Native Hy4 engine 0.1.64 and Terminal/Control 0.2.18 are installed under
 `~/.local/share/strata-0.2.18`, alongside existing runtimes. No host packages are
 added. The captured profile configures SQ-128 with 262144-token context,
 both RTX 3090 GPUs (`--gpus 0,1`), built-in DFly2 speculative decoding and native
-vision. Qwen-specific KV, PLE, MTP and tuning flags do not apply to this engine.
+vision. `HY4_RESERVE_GB=11` reserves 11 GiB on the primary GPU for KV,
+workspaces and the vision encoder, placing more experts in system RAM.
+Qwen-specific KV, PLE, MTP and tuning flags do not apply to this engine.
 
 The selector ID is `hy4-flash-sq-128`, backend `127.0.0.1:5844`. It joins the
 exclusive GPU group and its active connections are included in the suspend
@@ -22,17 +24,10 @@ total 182,173,601,792 bytes (182.17 GB), stored on the second internal NVMe at
 `/mnt/data/models/strata-hy4`. Engram remains on SSD with a small RAM cache;
 its 67.58 GB disk size is not an equivalent resident-RAM allocation.
 
-Acquisition runs in the temporary user service `strata-hy4-download.service`.
-It holds a temporary stay-awake indicator while downloading and hashing,
-removes its own indicator on exit, and preserves an existing user indicator.
-Privileged activation runs in the temporary `strata-hy4-install.service`,
-which requires root authentication to start in a headless session. It holds
-a sleep inhibitor until activation and validation finish. After whole-file
-SHA-256 verification, it waits for active API requests to finish, registers
-and reloads the route, tests it over the LAN and records results. It leaves
-Hy4 selected when successful. Status and validation artifacts stay outside
-Git at `~/.cache/strata-hy4-task/{install-status,parallel-status,validation}.json`.
-Temporary installation helpers are not retained in this repository.
+All three assets match their pinned whole-file SHA-256 hashes. Runtime/model
+files, tokenizer exports, download checkpoints and validation artifacts
+remain outside Git. Acquisition services and their temporary sleep
+inhibitors have stopped; normal AI-aware suspend behavior applies.
 
 ## Restore
 
@@ -95,9 +90,14 @@ Terminal reports 0.2.18/build 0.1.64. Tokenizer extraction from the model's
 independently SHA-256-checked manifest passes. The 45-model selector template
 validates and all 30 suspend-guard tests pass.
 
-Model acquisition and whole-file SHA-256 verification are pending. Live route
-activation, GPU load, arithmetic, SSE, vision and LAN UI/assets/metrics checks
-with a browser Origin header remain pending until acquisition completes.
+All three model files match their pinned whole-file SHA-256 hashes and the
+live llama-swap route is registered. The native engine loads on both GPUs at
+configured 262144-token context. With the retained reserve, expert pools hold
+29.85 GB in VRAM and 75.91 GB in pinned system RAM; the primary GPU has about
+3.9 GiB free after loading. Text arithmetic and SSE with completion usage and
+active-stream suspend protection have passed. Image input and LAN UI, assets
+and monitor metrics with a browser Origin header remain unverified with the
+retained reserve. Keep other model UIs closed during verification.
 
 Full-context capacity, long-context quality, sustained throughput, tuning and
 a fresh-boot check of this route remain unverified.

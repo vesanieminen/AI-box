@@ -165,7 +165,7 @@
   },
   ".local/share/strata-0.2.18/config/hy4-sq-128.json": {
     "source": "dot_local/share/strata-0.2.18/config/hy4-sq-128.json",
-    "sha256": "3a7e9015ac0c5a17d803ea3d1916efaca4fa2e50ea6b90f683c31c4949a549d4"
+    "sha256": "48891a5fcb51127a84f2975a4633e4e84a68e7e1dcfc243f83017bccf4629157"
   },
   ".local/share/strata-0.2.7/config/deepseek-iq2-xs.json": {
     "source": "dot_local/share/strata-0.2.7/config/private_deepseek-iq2-xs.json",

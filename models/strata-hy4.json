@@ -28,5 +28,10 @@
         }
       ]
     }
-  ]
+  ],
+  "verification": {
+    "whole_file_sha256_verified": true,
+    "verified_on": "2026-11-22",
+    "method": "Downloader verifies complete file sizes and SHA-256 against this pinned manifest before renaming each partial file."
+  }
 }
