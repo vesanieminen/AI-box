@@ -6,9 +6,9 @@ The captured `hy4-sq-96.json` profile configures both RTX 3090 GPUs, 262144-toke
 context, DFly2, native vision and the same 11 GiB primary-GPU reserve for KV,
 workspaces and vision. It reuses the existing tokenizer, Engram and vision files.
 
-The selector ID is `hy4-flash-sq-96`, backend `127.0.0.1:5845`. The prepared
+The selector ID is `hy4-flash-sq-96`, backend `127.0.0.1:5845`. The
 selector entry joins the exclusive GPU group; its backend port is included in
-the prepared suspend guard. The LAN UI and monitor route is
+the installed suspend guard. The LAN UI and monitor route is
 `http://192.168.0.181:8000/upstream/hy4-flash-sq-96/` through llama-swap listening
 on `0.0.0.0:8000`. The selected boot service, Qwen boot preload and default
 vLLM profile are retained.
@@ -36,23 +36,26 @@ llama-swap and suspend-guard templates following the standard
 polling from activating an unloaded model. Opening another model's HTML UI
 or sending it an inference request still switches models normally.
 
-Acquisition runs in the temporary user service `strata-hy4-sq96-download.service`.
-It creates a temporary stay-awake indicator only when absent, removes its own
-indicator on exit and preserves an existing user indicator. The privileged
-`strata-hy4-sq96-install.service` waits for acquisition, checks the runtime,
-registers the route and validates text, SSE, images and LAN UI/assets/metrics
-with a browser Origin header. It restores the previously selected model after
-validation. Its sleep inhibitor ends with the job. Temporary helpers, partial
-files, status and validation artifacts stay outside Git under
-`~/.cache/strata-hy4-sq96-task`; model weights stay outside Git on `/mnt/data`.
+The complete SQ-96 file is SHA-256 verified. Download checkpoints, tokenizer
+exports and validation artifacts remain outside Git. Acquisition services
+and their temporary sleep inhibitors have stopped. Normal AI-aware suspend
+behavior applies. SQ-96 is an on-demand fallback; SQ-128 remains the main
+Hy4 option.
 
 ## Verification
 
 The 46-model selector template validates, all 30 suspend-guard tests pass,
 and the captured profile matches the live file.
 
-SQ-96 acquisition, whole-file SHA-256, live route activation, GPU load, text,
-SSE, vision and LAN UI/assets/metrics validation remain pending.
+SQ-96 matches its pinned whole-file size and SHA-256. The live route loads
+the native engine on both GPUs at configured 262144-token context with
+DFly2 and vision. Arithmetic, SSE with completion usage, red-image
+recognition, LAN HTML, all 14 linked assets and monitor metrics
+with a browser Origin header passed. The suspend guard detected the active
+stream, and nvidia-smi confirmed native engine allocations on both GPUs.
+Artifacts remain at `~/.cache/strata-hy4-sq96-task/validation.json`.
+Polling inactive SQ-128 metrics was also verified not to switch models.
+These are short-request checks; full-context capacity was not tested.
 
 Full-context capacity, sustained performance, a paired SQ-128/SQ-96 benchmark
 and a fresh-boot check of the SQ-96 route remain unverified.

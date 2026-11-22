@@ -21,5 +21,10 @@
   "shared_files": [
     "/mnt/data/models/strata-hy4/Hy4-Flash-Engram-Q8.strata",
     "/mnt/data/models/strata-hy4/Hy4-Flash-Vision.strata"
-  ]
+  ],
+  "verification": {
+    "whole_file_sha256_verified": true,
+    "verified_at": 1795335688.1394644,
+    "serving_validation": "passed; short requests only"
+  }
 }
