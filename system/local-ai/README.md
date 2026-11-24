@@ -920,7 +920,7 @@ SQ-128 remains the main Hy4 option.
 
 ## Inkling 2 Mini SQ-20
 
-[Inkling 2 Mini on Strata 0.2.21](strata-inkling.md) prepares SQ-20 with
-vision in the exclusive GPU group as `inkling-2-mini-sq-20`. Its loopback
-backend is port 5846. On activation, the LAN chat UI and monitor use
+[Inkling 2 Mini on Strata 0.2.21](strata-inkling.md) prepares SQ-20 with Vision
+and a 1,048,576-token configured context across both RTX 3090s. The exclusive
+GPU route `inkling-2-mini-sq-20` uses loopback port 5846. On activation, the LAN chat UI and monitor use
 `http://192.168.0.181:8000/upstream/inkling-2-mini-sq-20/`.

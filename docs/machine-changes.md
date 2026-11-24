@@ -559,6 +559,6 @@ suspend guard. No packages are added; SQ-128 stays the main Hy4 option.
 ## Inkling 2 Mini SQ-20
 
 Strata Terminal 0.2.21, CUDA 13 Inkling engine 0.1.67, SQ-20 and Vision
-were installed and checksum-verified. The profile and templates stage
-`inkling-2-mini-sq-20`; LAN activation and inference verification remain
-pending administrative access. [Restore and provenance](../system/local-ai/strata-inkling.md).
+were installed and checksum-verified. The staged profile configures both
+RTX 3090s and a 1,048,576-token context. LAN activation and inference
+verification remain pending. [Restore and provenance](../system/local-ai/strata-inkling.md).

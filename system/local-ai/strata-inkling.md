@@ -3,8 +3,9 @@
 Strata Terminal 0.2.21 and the native CUDA 13 Inkling engine 0.1.67 are installed
 under `~/.local/share/strata-0.2.21`. SQ-20 and the BF16 Vision add-on total
 19,983,212,544 bytes on the model NVMe at `/mnt/data/models/strata-inkling`.
-The captured profile uses physical GPU 0, one request slot, FP8 KV and a
-32,768-token configured context.
+The captured profile uses automatic layer splitting across both RTX 3090s,
+Vision, FP8 KV, one request slot and a 1,048,576-token configured context.
+DSpark is off because the CUDA layer-split backend does not support it.
 
 The prepared selector ID is `inkling-2-mini-sq-20`. Its exclusive GPU group manages
 the loopback backend on port 5846. The browser UI and monitor use
@@ -67,5 +68,5 @@ manifest signature and engine file hashes verify. The tokenizer was built from
 the verified companion tokenizer and the embedded SQ-20 chat template.
 
 LAN activation requires administrative access. The launch profile and system
-templates use drafting off until the RTX 3090 comparison. GPU inference, image
-input, throughput, and LAN browser UI, assets and monitor remain unverified.
+templates are staged. GPU inference, full-context capacity, vision, throughput,
+and LAN browser UI, assets and monitor remain unverified.

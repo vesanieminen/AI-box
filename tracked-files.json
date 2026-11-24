@@ -173,7 +173,7 @@
   },
   ".local/share/strata-0.2.21/config/inkling-sq-20.json": {
     "source": "dot_local/share/strata-0.2.21/config/inkling-sq-20.json",
-    "sha256": "11674ac5720a34a15ffdbf733373c9281f9a1a2603482eda6d73c0f04370ddc7"
+    "sha256": "7148fa20f8d66bd309c4a3af2e6b3c0cba06d519dae4e0b7b16bf06d17d6c58a"
   },
   ".local/share/strata-0.2.7/config/deepseek-iq2-xs.json": {
     "source": "dot_local/share/strata-0.2.7/config/private_deepseek-iq2-xs.json",
