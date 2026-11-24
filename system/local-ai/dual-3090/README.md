@@ -25,7 +25,8 @@ higher-precision Qwen checkpoint for comparison.
 
 The two batch routes use the existing base W4A16 AutoRound checkpoint instead
 of the fast variant. They enable INT8 MLP activations and FP16 recurrent
-state, and use 64 scheduler slots with a shared FP8 KV pool. Vision and prefix
+state, and use 64 scheduler slots with a shared FP8 KV pool. Llama-swap admits
+64 simultaneous requests on each batch route. Vision and prefix
 caching are off for the published short-request benchmark configuration.
 The 150,000-token cap is per request and the pool is shared by all slots.
 The [published single-GPU run](https://github.com/syv-ai/HyperQwen/tree/main/batch)

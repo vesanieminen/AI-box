@@ -925,7 +925,8 @@
         "out": [
           "text"
         ]
-      }
+      },
+      "concurrencyLimit": 64
     },
     "qwen3.8-27b-hyperqwen-batch-2gpu": {
       "name": "Qwen3.8 27B HyperQwen Batch 64 (2 GPUs)",
@@ -945,7 +946,8 @@
         "out": [
           "text"
         ]
-      }
+      },
+      "concurrencyLimit": 64
     }
   },
   "routing": {
