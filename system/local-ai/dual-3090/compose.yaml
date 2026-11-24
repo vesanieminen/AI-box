@@ -11,6 +11,34 @@ x-gpu-container: &gpu-container
             device_ids: ["0", "1"]
             capabilities: [gpu]
 
+x-hyperqwen-batch: &hyperqwen-batch
+  <<: *gpu-container
+  image: ghcr.io/syv-ai/hyperqwen@sha256:371e1209cd3e717f47c1e94a47d7f20ca63133859c57964d4bd1b38278b7af7b
+  command: ["batch"]
+  environment: &hyperqwen-batch-env
+    HOME: /cache
+    MODEL: /app/models/Qwen3.8-27B-W4A16-AutoRound
+    PREPARE: "0"
+    MAX_LEN: "150000"
+    MAX_SEQS: "64"
+    KV: fp8
+    INT8_ACT: int8
+    INT8_LAYERS: mlp
+    PREFIX_CACHE: "0"
+    VISION: "0"
+    GPU_UTIL: "0.94"
+    VLLM_OFFLOAD_KEEP_SHM: "1"
+    HF_HUB_OFFLINE: "1"
+    TRANSFORMERS_OFFLINE: "1"
+  volumes:
+    - type: bind
+      source: /home/vesanieminen/.local/share/vllm/models/hyperqwen
+      target: /app/models
+      read_only: true
+      bind:
+        create_host_path: false
+    - hyperqwen-cache:/cache
+
 services:
   hyperqwen:
     <<: *gpu-container
@@ -46,6 +74,33 @@ services:
         bind:
           create_host_path: false
       - hyperqwen-cache:/cache
+
+  hyperqwen-batch-1gpu:
+    <<: *hyperqwen-batch
+    container_name: hyperqwen-27b-batch-1gpu-swap
+    ports:
+      - "127.0.0.1:5849:5849"
+    environment:
+      <<: *hyperqwen-batch-env
+      PORT: "5849"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0"]
+              capabilities: [gpu]
+
+  hyperqwen-batch-2gpu:
+    <<: *hyperqwen-batch
+    container_name: hyperqwen-27b-batch-2gpu-swap
+    ports:
+      - "127.0.0.1:5850:5850"
+    environment:
+      <<: *hyperqwen-batch-env
+      PORT: "5850"
+      NCCL_P2P_DISABLE: "1"
+      EXTRA_ARGS: "--tensor-parallel-size 2 --disable-custom-all-reduce"
 
   inkling-vllm:
     <<: *gpu-container

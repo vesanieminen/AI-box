@@ -906,6 +906,46 @@
           "text"
         ]
       }
+    },
+    "qwen3.8-27b-hyperqwen-batch-1gpu": {
+      "name": "Qwen3.8 27B HyperQwen Batch 64 (1 GPU)",
+      "description": "Base AutoRound, INT8 MLP activations, FP8 KV, 64 scheduler slots, 150000-token context",
+      "cmd": "/usr/bin/docker start --attach hyperqwen-27b-batch-1gpu-swap",
+      "cmdStop": "/usr/bin/docker stop --time 90 hyperqwen-27b-batch-1gpu-swap",
+      "proxy": "http://127.0.0.1:5849",
+      "checkEndpoint": "/health",
+      "useModelName": "qwen3.8-27b",
+      "ttl": 0,
+      "unloadTimeout": 150,
+      "capabilities": {
+        "context": 150000,
+        "in": [
+          "text"
+        ],
+        "out": [
+          "text"
+        ]
+      }
+    },
+    "qwen3.8-27b-hyperqwen-batch-2gpu": {
+      "name": "Qwen3.8 27B HyperQwen Batch 64 (2 GPUs)",
+      "description": "Base AutoRound, INT8 MLP activations, FP8 KV, 64 scheduler slots, 150000-token context",
+      "cmd": "/usr/bin/docker start --attach hyperqwen-27b-batch-2gpu-swap",
+      "cmdStop": "/usr/bin/docker stop --time 90 hyperqwen-27b-batch-2gpu-swap",
+      "proxy": "http://127.0.0.1:5850",
+      "checkEndpoint": "/health",
+      "useModelName": "qwen3.8-27b",
+      "ttl": 0,
+      "unloadTimeout": 150,
+      "capabilities": {
+        "context": 150000,
+        "in": [
+          "text"
+        ],
+        "out": [
+          "text"
+        ]
+      }
     }
   },
   "routing": {
@@ -964,7 +1004,9 @@
               "hy4-flash-sq-96",
               "inkling-2-mini-sq-20",
               "qwen3.8-27b-hyperqwen-tp2",
-              "inkling-2-mini-vllm-tp2"
+              "inkling-2-mini-vllm-tp2",
+              "qwen3.8-27b-hyperqwen-batch-1gpu",
+              "qwen3.8-27b-hyperqwen-batch-2gpu"
             ]
           }
         }

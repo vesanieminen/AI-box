@@ -1,6 +1,6 @@
-# Dual RTX 3090 recipes
+# RTX 3090 serving recipes
 
-All three recipes belong to llama-swap's exclusive GPU group. The boot preload,
+All five recipes belong to llama-swap's exclusive GPU group. The boot preload,
 existing Qwen3.8-27B INT8 routes and suspend policy continue to use their retained
 configuration. This machine has PCIe x8 links through the host bridge and the
 driver reports GPU peer access unavailable.
@@ -10,6 +10,8 @@ driver reports GPU peer access unavailable.
 | `qwen3.8-27b-hyperqwen-tp2` | Fast Qwen coding and chat | 245,760 | HyperQwen AutoRound-fast, TP2, BF16 KV, seven-token DFlash2, text |
 | `inkling-2-mini-vllm-tp2` | Fast Inkling with Vision | 262,144 | Official Inkling weights, Ampere overlays, TP2, BF16 KV, adaptive DSpark |
 | `inkling-2-mini-sq-20` | Maximum Inkling context with Vision | 1,048,576 | Strata SQ-20, CUDA layer split, FP8 KV, one slot, DSpark off |
+| `qwen3.8-27b-hyperqwen-batch-1gpu` | 64-way batch on GPU 0 | 150,000 | Base AutoRound, W4A8 MLP, FP8 KV, no speculation |
+| `qwen3.8-27b-hyperqwen-batch-2gpu` | 64-way batch on both GPUs | 150,000 | Same settings with TP2 and host communication |
 
 HyperQwen uses [upstream commit 3d6c954](https://github.com/syv-ai/HyperQwen/tree/3d6c9543292efc17372b824071ef8d9f33366b21)
 and its digest-pinned image, based on vLLM 0.33.0. The existing prepared
@@ -20,6 +22,16 @@ after removing the single-card KV pin. The 240 Ki-token cap is a candidate
 setting for this machine. Keep `qwen3.8-27b-int8-dflash2-w8` available as the
 higher-precision Qwen checkpoint for comparison.
 [Existing weights and provenance](../../../models/README.md#hyperqwen-prepared-assets).
+
+The two batch routes use the existing base W4A16 AutoRound checkpoint instead
+of the fast variant. They enable INT8 MLP activations and FP16 recurrent
+state, and use 64 scheduler slots with a shared FP8 KV pool. Vision and prefix
+caching are off for the published short-request benchmark configuration.
+The 150,000-token cap is per request and the pool is shared by all slots.
+The [published single-GPU run](https://github.com/syv-ai/HyperQwen/tree/main/batch)
+and [dual-GPU run](https://github.com/syv-ai/HyperQwen/blob/main/docs/multi-gpu.md)
+use 128 input and 512 output tokens per request. The dual-GPU published
+result had NVLink. This machine uses host-staged communication.
 
 The vLLM Inkling service uses the [original NVFP4/MXFP8 checkpoint](https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/ed40e7da625f594fc9c4990f5f66be24873c22d7)
 and the [Ampere recipe at 21c8d90](https://github.com/lulakien/inkling2-mini-3090-recipe/tree/21c8d9079c62d91509e36eb2a4cdbbc6fc6b9f26).
@@ -39,7 +51,7 @@ in this setup. [Strata setup, weights and restore](../strata-inkling.md).
 ## Provision when ready
 
 Restore the HyperQwen assets to their existing location. The original Inkling
-safetensors total 20.16 GB, including its DSpark drafter.
+safetensors total 20.16 GB, including its DSpark drafter. The [asset manifest](../../../models/inkling2-vllm.json) pins file sizes and hashes.
 
 ```bash
 git clone https://github.com/lulakien/inkling2-mini-3090-recipe.git ~/Projects/inkling2-mini-3090-recipe
@@ -55,16 +67,16 @@ The pinned overlay checkout is already present on this machine. On restore,
 the clone command is needed only if the checkout is absent. Run the Compose
 commands from the dotfiles root. `create` provisions stopped containers so
 llama-swap can control GPU allocation. The containers publish loopback ports
-5847 and 5848. The shared selector and idle-guard templates include these ports
+5847–5850. The shared selector and idle-guard templates include these ports
 and the Strata route on 5846. Apply them through the
 [AI service restoration workflow](../README.md) with any other current live
 routes preserved. Reload the selector when active inference is finished.
 
 ## Verification outstanding
 
-The Compose configuration renders with both GPUs assigned, loopback bindings
-and pinned model mounts. Both new container images and the official Inkling
-weights still need provisioning. Startup, inference, throughput and near-limit
+The Compose configuration renders with the assigned GPUs, loopback bindings
+and pinned model mounts. Container provisioning and live route checks remain
+pending. Startup, inference, throughput and near-limit
 context checks remain outstanding. The staged Strata route also needs live
 LAN verification including HTML, assets and monitor metrics with a browser
 Origin header at `http://192.168.0.181:8000/upstream/inkling-2-mini-sq-20/`.

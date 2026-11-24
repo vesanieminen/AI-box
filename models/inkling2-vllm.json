@@ -1,0 +1,98 @@
+{
+  "repo": "thinkingmachines/Inkling-2-Mini",
+  "revision": "ed40e7da625f594fc9c4990f5f66be24873c22d7",
+  "required_mount": "/mnt/data",
+  "reserve_free_fraction": 0.2,
+  "order": [
+    {
+      "model": "inkling-2-mini-vllm-tp2",
+      "directory": "/mnt/data/models/inkling2-vllm",
+      "files": [
+        {
+          "name": "chat_template.jinja",
+          "bytes": 6868,
+          "sha256": null,
+          "git_blob": "cae99e08917fe3d9ff21551a7c9a835981c69032",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/resolve/ed40e7da625f594fc9c4990f5f66be24873c22d7/chat_template.jinja"
+        },
+        {
+          "name": "config.json",
+          "bytes": 2722,
+          "sha256": null,
+          "git_blob": "e6c170c3fb666c50e3b509493b6b7a8f948b7d15",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/resolve/ed40e7da625f594fc9c4990f5f66be24873c22d7/config.json"
+        },
+        {
+          "name": "generation_config.json",
+          "bytes": 98,
+          "sha256": null,
+          "git_blob": "1b5d49d129001d2be58c2f254bfae3221eab6d96",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/resolve/ed40e7da625f594fc9c4990f5f66be24873c22d7/generation_config.json"
+        },
+        {
+          "name": "hf_quant_config.json",
+          "bytes": 67924,
+          "sha256": null,
+          "git_blob": "ec915fa4d2b07bfe26240f71e981d34778022baf",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/resolve/ed40e7da625f594fc9c4990f5f66be24873c22d7/hf_quant_config.json"
+        },
+        {
+          "name": "model-00001-of-00001.safetensors",
+          "bytes": 19526019168,
+          "sha256": "65e60f51aa1284d4fb022584908c315270334d991828bb774af60584523539d1",
+          "git_blob": "7f0fa8d80a5140de6e010c49c855be80ccbe86b1",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/resolve/ed40e7da625f594fc9c4990f5f66be24873c22d7/model-00001-of-00001.safetensors"
+        },
+        {
+          "name": "model.safetensors.index.json",
+          "bytes": 109300,
+          "sha256": null,
+          "git_blob": "3b835a38066039133931b604a0734dfae89a644e",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/resolve/ed40e7da625f594fc9c4990f5f66be24873c22d7/model.safetensors.index.json"
+        },
+        {
+          "name": "mtp.safetensors",
+          "bytes": 635801416,
+          "sha256": "7c3b651317f01f73bcf4e1dceba66ef8b7e1a1eac6bc171e882e690a4b10a1d2",
+          "git_blob": "d4be15f6c0f8552e04f4278cd024afd36ad2042b",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/resolve/ed40e7da625f594fc9c4990f5f66be24873c22d7/mtp.safetensors"
+        },
+        {
+          "name": "processor_config.json",
+          "bytes": 461,
+          "sha256": null,
+          "git_blob": "0e6df76a75a15f8af795dc08346dad6741f6421e",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/resolve/ed40e7da625f594fc9c4990f5f66be24873c22d7/processor_config.json"
+        },
+        {
+          "name": "special_tokens_map.json",
+          "bytes": 529,
+          "sha256": null,
+          "git_blob": "e4fe9735b528be1c630eb832d655fc8c4c2c309f",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/resolve/ed40e7da625f594fc9c4990f5f66be24873c22d7/special_tokens_map.json"
+        },
+        {
+          "name": "tiktoken/tokenizer.model",
+          "bytes": 3386494,
+          "sha256": "f170372dd655728909228220d77cf6b8104a59f38a91262a7d2c4027906ec0d8",
+          "git_blob": "5206e2465982316e8d9648a88014d41e059204cf",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/resolve/ed40e7da625f594fc9c4990f5f66be24873c22d7/tiktoken/tokenizer.model"
+        },
+        {
+          "name": "tokenizer.json",
+          "bytes": 26178678,
+          "sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+          "git_blob": "5e55fd2939ffee98a8dd9f273b7e8c999e56f9c2",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/resolve/ed40e7da625f594fc9c4990f5f66be24873c22d7/tokenizer.json"
+        },
+        {
+          "name": "tokenizer_config.json",
+          "bytes": 13235,
+          "sha256": null,
+          "git_blob": "abf8fb60451e6c33d2cfa3c4dfab9f8c1e7516aa",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/resolve/ed40e7da625f594fc9c4990f5f66be24873c22d7/tokenizer_config.json"
+        }
+      ]
+    }
+  ]
+}
