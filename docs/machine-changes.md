@@ -569,6 +569,6 @@ Prepared [dual-GPU profiles](../system/local-ai/dual-3090/README.md) for
 HyperQwen AutoRound-fast and official Inkling 2 Mini with patched vLLM,
 alongside the staged Strata 1M profile. The pinned Inkling Ampere overlay
 source is present under `~/Projects/inkling2-mini-3090-recipe`. The new
-selector and idle-guard entries are staged, including the 64-stream HyperQwen
-batch profiles on one and two GPUs. Container provisioning and live checks
-remain pending.
+live selector and idle guard include the 64-stream HyperQwen batch profiles
+on one and two GPUs. The containers and pinned model assets are provisioned.
+Live checks and remaining verification are recorded with the recipes.

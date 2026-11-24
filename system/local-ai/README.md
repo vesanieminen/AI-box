@@ -931,5 +931,5 @@ The [dual-3090 recipes](dual-3090/README.md) retain the 1M Strata Inkling
 profile and stage HyperQwen AutoRound-fast with DFlash2 on port 5847 and
 official Inkling 2 Mini with the Ampere vLLM overlay on port 5848.
 HyperQwen Batch 64 stages GPU 0 and TP2 profiles on ports 5849 and 5850.
-The new routes join the exclusive GPU group and the suspend guard. Container
-provisioning and live checks remain pending.
+The new routes join the exclusive GPU group and the suspend guard. Container provisioning and live LAN route registration are complete. See
+the recipe verification for results and outstanding checks.

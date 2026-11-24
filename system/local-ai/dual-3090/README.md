@@ -49,7 +49,11 @@ author. [HyperInkling at 14f2283](https://github.com/Pento95/HyperInkling/tree/1
 supports one card. The dual-GPU Inkling vLLM profile supplies its DSpark role
 in this setup. [Strata setup, weights and restore](../strata-inkling.md).
 
-## Provision when ready
+Set `REQ_METRICS=1` to add per-request timing and streaming usage for
+all three HyperQwen profiles. Llama-swap uses these fields for its
+Activity Prefill and Decode columns on new API requests.
+
+## Restore the recipes
 
 Restore the HyperQwen assets to their existing location. The original Inkling
 safetensors total 20.16 GB, including its DSpark drafter. The [asset manifest](../../../models/inkling2-vllm.json) pins file sizes and hashes.
@@ -73,11 +77,19 @@ and the Strata route on 5846. Apply them through the
 [AI service restoration workflow](../README.md) with any other current live
 routes preserved. Reload the selector when active inference is finished.
 
-## Verification outstanding
+## Verification
 
-The Compose configuration renders with the assigned GPUs, loopback bindings
-and pinned model mounts. Container provisioning and live route checks remain
-pending. Startup, inference, throughput and near-limit
-context checks remain outstanding. The staged Strata route also needs live
-LAN verification including HTML, assets and monitor metrics with a browser
-Origin header at `http://192.168.0.181:8000/upstream/inkling-2-mini-sq-20/`.
+The official Inkling checkpoint and companion files matched their pinned
+hashes. The Docker runtime images were pulled by digest and the four
+containers were provisioned. Llama-swap lists all five LAN routes.
+
+| Model ID | Live verification |
+|---|---|
+| `qwen3.8-27b-hyperqwen-batch-1gpu` | 64 concurrent requests completed at 1306.3 output tok/s end to end. Streaming prefill and decode speeds appeared in llama-swap Activity. |
+| `qwen3.8-27b-hyperqwen-batch-2gpu` | 64 concurrent requests completed at 1404.7 output tok/s end to end. Streaming prefill and decode speeds appeared in llama-swap Activity. |
+| `qwen3.8-27b-hyperqwen-tp2` | Text smoke check passed. Streaming prefill and decode speeds appeared in llama-swap Activity. |
+| `inkling-2-mini-vllm-tp2` | Text and Vision smoke checks passed. |
+| `inkling-2-mini-sq-20` | Text, Vision, 14 linked web assets and Origin-header LAN monitor passed. |
+
+Near-limit prompt capacity and quality, sustained workload behavior and
+fresh-boot checks remain outstanding.

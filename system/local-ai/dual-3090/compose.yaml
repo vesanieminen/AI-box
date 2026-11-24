@@ -26,6 +26,7 @@ x-hyperqwen-batch: &hyperqwen-batch
     INT8_LAYERS: mlp
     PREFIX_CACHE: "0"
     VISION: "0"
+    REQ_METRICS: "1"
     GPU_UTIL: "0.94"
     VLLM_OFFLOAD_KEEP_SHM: "1"
     HF_HUB_OFFLINE: "1"
@@ -60,6 +61,7 @@ services:
       DFLASH_TOKENS: "7"
       PREFIX_CACHE: "1"
       VISION: "0"
+      REQ_METRICS: "1"
       GPU_UTIL: "0.93"
       NCCL_P2P_DISABLE: "1"
       VLLM_OFFLOAD_KEEP_SHM: "1"

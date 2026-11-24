@@ -7,7 +7,7 @@ The captured profile uses automatic layer splitting across both RTX 3090s,
 Vision, FP8 KV, one request slot and a 1,048,576-token configured context.
 DSpark is off because the CUDA layer-split backend does not support it.
 
-The prepared selector ID is `inkling-2-mini-sq-20`. Its exclusive GPU group manages
+The selector ID is `inkling-2-mini-sq-20`. Its exclusive GPU group manages
 the loopback backend on port 5846. The browser UI and monitor use
 `http://192.168.0.181:8000/upstream/inkling-2-mini-sq-20/`.
 The suspend guard template includes this backend port. Close other model UIs
@@ -67,6 +67,6 @@ release feed signature (sequence 133, key `5d1bc23abbeffd0d`), component
 manifest signature and engine file hashes verify. The tokenizer was built from
 the verified companion tokenizer and the embedded SQ-20 chat template.
 
-LAN activation requires administrative access. The launch profile and system
-templates are staged. GPU inference, full-context capacity, vision, throughput,
-and LAN browser UI, assets and monitor remain unverified.
+The LAN route is active. Text, Vision, browser HTML, linked assets and
+monitor metrics passed with a browser Origin header. Near-limit
+context operation and sustained throughput remain unverified.
