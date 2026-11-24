@@ -924,3 +924,11 @@ SQ-128 remains the main Hy4 option.
 and a 1,048,576-token configured context across both RTX 3090s. The exclusive
 GPU route `inkling-2-mini-sq-20` uses loopback port 5846. On activation, the LAN chat UI and monitor use
 `http://192.168.0.181:8000/upstream/inkling-2-mini-sq-20/`.
+
+## Dual RTX 3090 recipes
+
+The [dual-3090 recipes](dual-3090/README.md) retain the 1M Strata Inkling
+profile and stage HyperQwen AutoRound-fast with DFlash2 on port 5847 and
+official Inkling 2 Mini with the Ampere vLLM overlay on port 5848.
+Both routes join the exclusive GPU group and the suspend guard. Container
+provisioning and live checks remain pending.

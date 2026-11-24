@@ -1,0 +1,138 @@
+name: dual-3090
+
+x-gpu-container: &gpu-container
+  ipc: host
+  stop_grace_period: 90s
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            device_ids: ["0", "1"]
+            capabilities: [gpu]
+
+services:
+  hyperqwen:
+    <<: *gpu-container
+    container_name: hyperqwen-27b-tp2-swap
+    image: ghcr.io/syv-ai/hyperqwen@sha256:371e1209cd3e717f47c1e94a47d7f20ca63133859c57964d4bd1b38278b7af7b
+    command: ["single"]
+    ports:
+      - "127.0.0.1:5847:5847"
+    environment:
+      HOME: /cache
+      PORT: "5847"
+      MODEL: /app/models/Qwen3.8-27B-W4A16-AutoRound-fast
+      DRAFT: /app/models/Qwen3.8-27B-DFlash2-W4A16
+      PREPARE: "0"
+      CTX: fast
+      MAX_LEN: "245760"
+      MAX_SEQS: "4"
+      SPEC: dflash2
+      DFLASH_TOKENS: "7"
+      PREFIX_CACHE: "1"
+      VISION: "0"
+      GPU_UTIL: "0.93"
+      NCCL_P2P_DISABLE: "1"
+      VLLM_OFFLOAD_KEEP_SHM: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      EXTRA_ARGS: "--tensor-parallel-size 2 --disable-custom-all-reduce"
+    volumes:
+      - type: bind
+        source: /home/vesanieminen/.local/share/vllm/models/hyperqwen
+        target: /app/models
+        read_only: true
+        bind:
+          create_host_path: false
+      - hyperqwen-cache:/cache
+
+  inkling-vllm:
+    <<: *gpu-container
+    container_name: inkling-2-mini-vllm-tp2-swap
+    image: vllm/vllm-openai@sha256:c2dc759f5984f69c1e2418c6af7c26eb756f5ed2a8934c768ae1253645d1449e
+    ports:
+      - "127.0.0.1:5848:8000"
+    environment:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      VLLM_INKLING_W8: "attn,head,markov,draft"
+      VLLM_HOST_ALLREDUCE: "1"
+      HOSTAR_BUILD_DIR: /root/.cache/hostar-build
+      VLLM_CEAR: "1"
+      VLLM_CEAR_TAIL: "1"
+      VLLM_CEAR_TAIL_STAGE: "2"
+      VLLM_ATTN_SPLITK: "5"
+      VLLM_ALIGN_MODE: auto
+      VLLM_ATTN_RES_2PASS: "1"
+      VLLM_PROMPT_LOGPROB_CHUNK: "1024"
+      TORCHINDUCTOR_CACHE_DIR: /root/.cache/inductor
+      TRITON_CACHE_DIR: /root/.cache/triton
+    command:
+      - /model
+      - --served-model-name
+      - inkling-2-mini-vllm-tp2
+      - --tensor-parallel-size
+      - "2"
+      - --max-model-len
+      - "262144"
+      - --max-num-seqs
+      - "4"
+      - --kv-cache-dtype
+      - bfloat16
+      - --gpu-memory-utilization
+      - "0.97"
+      - --reasoning-parser
+      - inkling
+      - --tool-call-parser
+      - inkling
+      - --enable-auto-tool-choice
+      - --compilation-config
+      - '{"max_cudagraph_capture_size": 64}'
+      - --prefix-cache-retention-interval
+      - "64"
+      - --enable-prompt-tokens-details
+      - --enable-batch-sharded-sampling
+      - --speculative-config
+      - '{"method":"dspark","num_speculative_tokens":7,"draft_sample_method":"probabilistic","num_speculative_tokens_per_batch_size":[[1,1,7],[2,2,4],[3,4,2],[5,256,1]]}'
+    volumes:
+      - type: bind
+        source: /mnt/data/models/inkling2-vllm
+        target: /model
+        read_only: true
+        bind:
+          create_host_path: false
+      - inkling-cache:/root/.cache
+      # Whole-file overlays match the Python and vLLM layout in the pinned image.
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/quant_config.py:/usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/quant_config.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/inkling2_init.py:/usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/__init__.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/vision.py:/usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/vision.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/conv_mix.py:/usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/ops/conv_mix.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/linear.py:/usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/ops/linear.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/attn_res.py:/usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/ops/attn_res.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/skinny_gemm.py:/usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/ops/skinny_gemm.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/sconv_ops.py:/usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/ops/sconv.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/attention_sm90.py:/usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/ops/attention_sm90.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/e4m3.py:/usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/ops/e4m3.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/sconv_swa_attn.py:/usr/local/lib/python3.14/dist-packages/vllm/models/inkling/nvidia/sconv_swa_attn.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/inkling_sconv_ops.py:/usr/local/lib/python3.14/dist-packages/vllm/models/inkling/nvidia/ops/sconv.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/w8_gemm.py:/usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/ops/w8_gemm.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/loop.py:/usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/loop.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/sconv.py:/usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/sconv.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/inkling2_attention.py:/usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/attention.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/inkling2_model.py:/usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/model.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/inkling2_dspark.py:/usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/dspark.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/dspark_boot.py:/usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/dspark_boot.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/moe_align_block_size.py:/usr/local/lib/python3.14/dist-packages/vllm/model_executor/layers/fused_moe/moe_align_block_size.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/vocab_parallel_embedding.py:/usr/local/lib/python3.14/dist-packages/vllm/model_executor/layers/vocab_parallel_embedding.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/fa_utils.py:/usr/local/lib/python3.14/dist-packages/vllm/v1/attention/backends/fa_utils.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/cuda_communicator.py:/usr/local/lib/python3.14/dist-packages/vllm/distributed/device_communicators/cuda_communicator.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/hostar:/hostar:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/prompt_logprob.py:/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/sample/prompt_logprob.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/extensible_kv_cache.py:/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/extensible_kv_cache.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/gdc.py:/usr/local/lib/python3.14/dist-packages/triton/language/extra/cuda/gdc.py:ro
+      - /home/vesanieminen/Projects/inkling2-mini-3090-recipe/patches/triton_driver.py:/usr/local/lib/python3.14/dist-packages/triton/backends/nvidia/driver.py:ro
+
+volumes:
+  hyperqwen-cache:
+  inkling-cache:

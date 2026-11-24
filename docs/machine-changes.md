@@ -562,3 +562,12 @@ Strata Terminal 0.2.21, CUDA 13 Inkling engine 0.1.67, SQ-20 and Vision
 were installed and checksum-verified. The staged profile configures both
 RTX 3090s and a 1,048,576-token context. LAN activation and inference
 verification remain pending. [Restore and provenance](../system/local-ai/strata-inkling.md).
+
+## Dual RTX 3090 recipes
+
+Prepared [dual-GPU profiles](../system/local-ai/dual-3090/README.md) for
+HyperQwen AutoRound-fast and official Inkling 2 Mini with patched vLLM,
+alongside the staged Strata 1M profile. The pinned Inkling Ampere overlay
+source is present under `~/Projects/inkling2-mini-3090-recipe`. The new
+selector and idle-guard entries are staged. Runtime downloads, container
+provisioning and live checks remain pending.
