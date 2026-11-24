@@ -1,0 +1,22 @@
+{
+  "release": "v0.2.21",
+  "directory": "~/.local/share/strata-0.2.21",
+  "feed_sequence": 133,
+  "signing_key": "5d1bc23abbeffd0d",
+  "packages": [
+    {
+      "name": "strata-control-0.1.67-linux-x86_64.tar.gz",
+      "size": 94744578,
+      "digest": "sha256:08947dfbbe5f8f5545ac3d36407d5d6872ffc18b71c924d53d5d96c93469387f",
+      "browser_download_url": "https://github.com/Niko1221/Strata/releases/download/v0.2.21/strata-control-0.1.67-linux-x86_64.tar.gz",
+      "directory": "terminal"
+    },
+    {
+      "name": "strata-inkling-0.1.67-linux-x86_64-cuda-cuda13.tar.gz",
+      "size": 440413326,
+      "digest": "sha256:cae72dfe592602c1ffd7ba33eb723e88f915692835813877dc78f8911b95f6f6",
+      "browser_download_url": "https://github.com/Niko1221/Strata/releases/download/v0.2.21/strata-inkling-0.1.67-linux-x86_64-cuda-cuda13.tar.gz",
+      "directory": "engine/0.1.67-linux-x86_64-cuda-cuda13"
+    }
+  ]
+}

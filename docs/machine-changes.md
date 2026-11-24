@@ -555,3 +555,10 @@ primary-GPU reserve. The prepared `hy4-flash-sq-96` route uses localhost 5845,
 with LAN UI/monitor through llama-swap and backend connections covered by the
 suspend guard. No packages are added; SQ-128 stays the main Hy4 option.
 [Restore, provenance and validation status](../system/local-ai/strata-hy4-sq96.md).
+
+## Inkling 2 Mini SQ-20
+
+Strata Terminal 0.2.21, CUDA 13 Inkling engine 0.1.67, SQ-20 and Vision
+were installed and checksum-verified. The profile and templates stage
+`inkling-2-mini-sq-20`; LAN activation and inference verification remain
+pending administrative access. [Restore and provenance](../system/local-ai/strata-inkling.md).

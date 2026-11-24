@@ -1,0 +1,30 @@
+{
+  "exe": "/home/vesanieminen/.local/share/strata-0.2.21/engine/0.1.67-linux-x86_64-cuda-cuda13/strata-inkling",
+  "arch": "inkling2_loop",
+  "args": [
+    "--native",
+    "/mnt/data/models/strata-inkling/Inkling-2-Mini-SQ-20.strata",
+    "--vision",
+    "/mnt/data/models/strata-inkling/Inkling-2-Mini-Vision.strata",
+    "--max-context",
+    "32768",
+    "--kv",
+    "fp8",
+    "--draft",
+    "off"
+  ],
+  "cwd": "/home/vesanieminen/.local/share/strata-0.2.21/terminal",
+  "tokenizer": "/home/vesanieminen/.local/share/strata-0.2.21/tokenizers/inkling",
+  "model_name": "inkling-2-mini-sq-20",
+  "log": "/home/vesanieminen/.local/share/strata-0.2.21/runtime/inkling-sq-20-engine.log",
+  "lib_dirs": [
+    "/home/vesanieminen/.local/share/strata-0.2.21/engine/0.1.67-linux-x86_64-cuda-cuda13"
+  ],
+  "port": 5846,
+  "host": "127.0.0.1",
+  "backend": "cuda",
+  "gpu": 0,
+  "gpus_asked": true,
+  "parallel": 1,
+  "drafting": "off"
+}

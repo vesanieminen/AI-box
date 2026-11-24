@@ -845,6 +845,26 @@
           "text"
         ]
       }
+    },
+    "inkling-2-mini-sq-20": {
+      "name": "Inkling 2 Mini SQ-20 Strata (32K, Vision)",
+      "description": "Strata 0.2.21 / Inkling engine 0.1.67, SQ-20 on one RTX 3090 with native vision",
+      "cmd": "/usr/bin/prlimit --memlock=unlimited -- /usr/bin/setpriv --reuid=vesanieminen --regid=vesanieminen --init-groups --reset-env /home/vesanieminen/.local/share/strata-0.2.21/terminal/python/bin/python3 -u /home/vesanieminen/.local/share/strata-0.2.21/terminal/serve/server.py --engine strata --config /home/vesanieminen/.local/share/strata-0.2.21/config/inkling-sq-20.json --host 127.0.0.1 --port 5846",
+      "proxy": "http://127.0.0.1:5846",
+      "checkEndpoint": "/health",
+      "useModelName": "inkling-2-mini-sq-20",
+      "ttl": 0,
+      "unloadTimeout": 150,
+      "capabilities": {
+        "context": 32768,
+        "in": [
+          "text",
+          "image"
+        ],
+        "out": [
+          "text"
+        ]
+      }
     }
   },
   "routing": {
@@ -900,7 +920,8 @@
               "qwen3.8-flash-next-ud-iq3-xxs-0216-p2",
               "qwen3.8-flash-next-ud-iq4-xs-0216-p2",
               "hy4-flash-sq-128",
-              "hy4-flash-sq-96"
+              "hy4-flash-sq-96",
+              "inkling-2-mini-sq-20"
             ]
           }
         }

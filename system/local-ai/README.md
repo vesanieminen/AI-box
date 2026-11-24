@@ -917,3 +917,10 @@ fallback with DFly2 and vision as `hy4-flash-sq-96` on port 5845. Its pinned
 89.58 GB pack shares SQ-128's Engram, vision and tokenizer assets. Acquisition
 and live validation status are recorded in the installation instructions.
 SQ-128 remains the main Hy4 option.
+
+## Inkling 2 Mini SQ-20
+
+[Inkling 2 Mini on Strata 0.2.21](strata-inkling.md) prepares SQ-20 with
+vision in the exclusive GPU group as `inkling-2-mini-sq-20`. Its loopback
+backend is port 5846. On activation, the LAN chat UI and monitor use
+`http://192.168.0.181:8000/upstream/inkling-2-mini-sq-20/`.

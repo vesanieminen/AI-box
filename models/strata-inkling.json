@@ -1,0 +1,32 @@
+{
+  "repo": "strata-engine/Inkling-2-Mini-Strata",
+  "revision": "04996a1e2c45009b6a04f2af126cb6bdb2ba3587",
+  "required_mount": "/mnt/data",
+  "reserve_free_fraction": 0.2,
+  "order": [
+    {
+      "model": "inkling-2-mini-sq-20",
+      "directory": "/mnt/data/models/strata-inkling",
+      "files": [
+        {
+          "name": "Inkling-2-Mini-SQ-20.strata",
+          "bytes": 19346685952,
+          "sha256": "0bbfd52344f0dd4779a7807b5f73554a812f24c035e6877b63cd0d499f7e1b97",
+          "url": "https://huggingface.co/strata-engine/Inkling-2-Mini-Strata/resolve/04996a1e2c45009b6a04f2af126cb6bdb2ba3587/Inkling-2-Mini-SQ-20.strata"
+        },
+        {
+          "name": "Inkling-2-Mini-Vision.strata",
+          "bytes": 636526592,
+          "sha256": "6589eff47f9c20bc3a032faa3d449f10bf4f04a84cc6b2ee8a44d51d2b6fc677",
+          "url": "https://huggingface.co/strata-engine/Inkling-2-Mini-Strata/resolve/04996a1e2c45009b6a04f2af126cb6bdb2ba3587/Inkling-2-Mini-Vision.strata"
+        },
+        {
+          "name": "tokenizer.json",
+          "bytes": 26178678,
+          "sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+          "url": "https://huggingface.co/strata-engine/Inkling-2-Mini-Strata/resolve/04996a1e2c45009b6a04f2af126cb6bdb2ba3587/tokenizer.json"
+        }
+      ]
+    }
+  ]
+}
