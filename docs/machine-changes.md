@@ -400,6 +400,11 @@ submissions received HTTP 503 during draining. Docker stopped before chat
 loaded, and the successful image history and PNG survived a restart.
 All 36 suspend/lifecycle tests and Compose/selector validation passed.
 
+The same ComfyUI container discovers the manually downloaded YuE2 3B INT8
+ConvRot music checkpoint. The checksum and checkpoint listing through
+llama-swap passed verification. Music generation remains unverified.
+[Pinned source and restore command](../models/README.md#yue2-music-generation).
+
 The installed suspend guard checks queued/running image jobs and recent
 completion timestamps. An idle ComfyUI browser does not prevent suspend.
 Compose validation and all 28 guard regression tests pass. Container build,

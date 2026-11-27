@@ -4,6 +4,32 @@
 components and pinned download command. Its on-demand Docker runtime and
 restoration are documented in [ComfyUI](../system/comfyui/README.md).
 
+## YuE2 music generation
+
+The YuE2 3B INT8 ConvRot checkpoint is installed under
+`~/.local/share/comfyui/models/checkpoints`. It is 3,960,938,800 bytes.
+The command below uses the pinned revision of the
+[Comfy-Org checkpoint](https://huggingface.co/Comfy-Org/YuE2/blob/2f76ca75e6ee094169de899cc7fc99d6887e2196/checkpoints/yue2_3b_int8_convrot.safetensors).
+
+```bash
+(
+  checkpoint_dir="$HOME/.local/share/comfyui/models/checkpoints"
+  checkpoint=yue2_3b_int8_convrot.safetensors
+  mkdir -p "$checkpoint_dir" && cd "$checkpoint_dir" &&
+    curl --fail --location --continue-at - --output "$checkpoint.part" \
+      "https://huggingface.co/Comfy-Org/YuE2/resolve/2f76ca75e6ee094169de899cc7fc99d6887e2196/checkpoints/$checkpoint" &&
+    printf '%s  %s\n' 96fe199377309001ed8cd26a944baeee8cc31a20ba7c36d1d3c0a7e1f4149db6 "$checkpoint.part" |
+      sha256sum --check &&
+    mv "$checkpoint.part" "$checkpoint"
+)
+```
+
+The installed file matches the published SHA-256. ComfyUI lists it through
+llama-swap at `/comfyui/api/models/checkpoints`. Music generation remains
+unverified.
+
+## Other installed model assets
+
 [Current catalog: exact sizes, locations and shared assets](catalog.md) records
 the installed inventory measured on 2026-10-25, including DeepSeek and all
 companion models.
