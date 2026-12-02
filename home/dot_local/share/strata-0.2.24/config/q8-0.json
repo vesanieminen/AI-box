@@ -1,0 +1,63 @@
+{
+  "exe": "/home/vesanieminen/.local/share/strata-0.2.24/engine/0.1.72-linux-x86_64-cuda-cuda13/strata",
+  "args": [
+    "--pack",
+    "/mnt/data/models/strata-unsloth/packs/q8-0",
+    "--native",
+    "/mnt/data/models/strata-unsloth/Q8_0/Qwen3.8-Flash-Next-Q8_0-00001-of-00006.gguf",
+    "--ple-gguf",
+    "/mnt/data/models/strata-unsloth/Q8_0/Qwen3.8-Flash-Next-Q8_0-00003-of-00006.gguf",
+    "--expert-profile",
+    "/home/vesanieminen/.local/share/strata-0.2.24/terminal/data/expert-profile.bin",
+    "--expert-cache",
+    "auto",
+    "--prefill",
+    "auto",
+    "--spec",
+    "4",
+    "--mtp",
+    "/home/vesanieminen/.local/share/strata/mtp/rt",
+    "--max-context",
+    "262144",
+    "--kv",
+    "int8",
+    "--vision",
+    "--vram-reserve-mib",
+    "768",
+    "--conversation-cache-mib",
+    "0",
+    "--pcie-frac",
+    "0.35",
+    "--spec-min-p",
+    "0.70",
+    "--ple-io",
+    "ram",
+    "--vram-reserve-later-mib",
+    "1204",
+    "--resident-budget-gib",
+    "64"
+  ],
+  "cwd": "/home/vesanieminen/.local/share/strata-0.2.24/terminal",
+  "tokenizer": "/mnt/data/models/strata-unsloth/packs/q8-0/tokenizer",
+  "model_name": "qwen3.8-flash-next-q8-0-0224",
+  "log": "/home/vesanieminen/.local/share/strata-0.2.24/runtime/q8-0-engine.log",
+  "lib_dirs": [
+    "/home/vesanieminen/.local/share/strata-0.2.24/engine/0.1.72-linux-x86_64-cuda-cuda13"
+  ],
+  "port": 5853,
+  "gpu": [
+    0,
+    1
+  ],
+  "gpus_asked": true,
+  "layer_split": "auto",
+  "host": "127.0.0.1",
+  "vision": {
+    "exe": "/home/vesanieminen/.local/share/strata-0.2.24/engine/0.1.72-linux-x86_64-cuda-cuda13/strata-vision",
+    "mmproj": "/home/vesanieminen/.local/share/strata/models/mmproj-Qwen3.8-Flash-Next-BF16.gguf",
+    "model": "/mnt/data/models/strata-unsloth/Q8_0/Qwen3.8-Flash-Next-Q8_0-00001-of-00006.gguf",
+    "gpu": true,
+    "max_tokens": 1024
+  },
+  "env": {}
+}

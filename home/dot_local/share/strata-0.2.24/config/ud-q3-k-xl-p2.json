@@ -1,0 +1,65 @@
+{
+  "exe": "/home/vesanieminen/.local/share/strata-0.2.24/engine/0.1.72-linux-x86_64-cuda-cuda13/strata",
+  "args": [
+    "--pack",
+    "/mnt/data/models/strata-unsloth/packs/ud-q3-k-xl",
+    "--native",
+    "/mnt/data/models/strata-unsloth/UD-Q3_K_XL/Qwen3.8-Flash-Next-UD-Q3_K_XL-00001-of-00004.gguf",
+    "--ple-gguf",
+    "/mnt/data/models/strata-unsloth/UD-Q3_K_XL/Qwen3.8-Flash-Next-UD-Q3_K_XL-00004-of-00004.gguf",
+    "--expert-profile",
+    "/home/vesanieminen/.local/share/strata-0.2.24/terminal/data/expert-profile.bin",
+    "--expert-cache",
+    "auto",
+    "--prefill",
+    "auto",
+    "--spec",
+    "4",
+    "--mtp",
+    "/home/vesanieminen/.local/share/strata/mtp/rt",
+    "--max-context",
+    "262144",
+    "--kv",
+    "int8",
+    "--vision",
+    "--vram-reserve-mib",
+    "700",
+    "--conversation-cache-mib",
+    "0",
+    "--pcie-frac",
+    "0.35",
+    "--spec-min-p",
+    "0.70",
+    "--ple-io",
+    "ram",
+    "--vram-reserve-later-mib",
+    "1136"
+  ],
+  "cwd": "/home/vesanieminen/.local/share/strata-0.2.24/terminal",
+  "tokenizer": "/mnt/data/models/strata-unsloth/packs/ud-q3-k-xl/tokenizer",
+  "model_name": "qwen3.8-flash-next-ud-q3-k-xl-0224-p2",
+  "log": "/home/vesanieminen/.local/share/strata-0.2.24/runtime/ud-q3-k-xl-p2-engine.log",
+  "lib_dirs": [
+    "/home/vesanieminen/.local/share/strata-0.2.24/engine/0.1.72-linux-x86_64-cuda-cuda13"
+  ],
+  "port": 5862,
+  "gpu": [
+    0,
+    1
+  ],
+  "gpus_asked": true,
+  "layer_split": "auto",
+  "host": "127.0.0.1",
+  "vision": {
+    "exe": "/home/vesanieminen/.local/share/strata-0.2.24/engine/0.1.72-linux-x86_64-cuda-cuda13/strata-vision",
+    "mmproj": "/home/vesanieminen/.local/share/strata/models/mmproj-Qwen3.8-Flash-Next-BF16.gguf",
+    "model": "/mnt/data/models/strata-unsloth/UD-Q3_K_XL/Qwen3.8-Flash-Next-UD-Q3_K_XL-00001-of-00004.gguf",
+    "gpu": true,
+    "max_tokens": 1024
+  },
+  "env": {
+    "STRATA_HC_Q8": "1",
+    "STRATA_ROUTE_TAIL_SKIP": "0"
+  },
+  "parallel": 2
+}

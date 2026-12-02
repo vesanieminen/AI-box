@@ -561,6 +561,16 @@ with LAN UI/monitor through llama-swap and backend connections covered by the
 suspend guard. No packages are added; SQ-128 stays the main Hy4 option.
 [Restore, provenance and validation status](../system/local-ai/strata-hy4-sq96.md).
 
+## Strata 0.2.24 Qwen3.8 Flash Next
+
+Strata Terminal 0.2.24 and CUDA 13 engine 0.1.72 serve ten local Flash Next
+quantizations through llama-swap, including the verified Swift 1.5 IQ3_S
+weights. Six of the quantizations also have two-request profiles. The sixteen
+routes use loopback ports 5851–5866 and join the AI-aware suspend guard. The
+LAN UI and monitor are available through port 8000. The boot service, 0.2.8
+preload and vLLM default profile are retained.
+[Restore, route IDs and verification](../system/local-ai/strata-0.2.24.md).
+
 ## Inkling 2 Mini SQ-20
 
 Strata Terminal 0.2.21, CUDA 13 Inkling engine 0.1.67, SQ-20 and Vision
