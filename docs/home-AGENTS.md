@@ -14,7 +14,8 @@ For changes to this user's machine configuration, use the dotfiles repository at
 - Record system-wide changes as configuration templates in `system/`,
   with instructions and validation. Record manual actions in `docs/machine-changes.md`.
 - Keep secrets, authentication state, caches, logs, and generated files out of Git.
-- Do not publish or push the repository unless the user requests it.
+- Push completed, validated dotfiles commits to the configured GitHub origin.
+  Keep unfinished or unvalidated work local.
 
 These instructions apply to machine configuration work. Application repositories
 should continue to follow their own development instructions.

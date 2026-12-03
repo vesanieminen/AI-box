@@ -22,8 +22,9 @@ Live configuration lives under HOME; chezmoi source files live under `home/`
 5. Record deliberate package additions/removals according to `packages/README.md`.
    Record system changes as configuration templates in `system/`; document
    manual actions in `docs/machine-changes.md`.
-6. Stage specific files for this task and commit locally after validation.
-   Do not stage unrelated changes or push without a user request.
+6. Stage only this task's files and commit after validation. Push completed,
+   validated commits to the configured GitHub origin. Keep unfinished or
+   unvalidated work local.
 
 Keep credentials, private keys, tokens, browser profiles, history, caches, logs,
 generated theme output, and authentication directories out of Git. Document

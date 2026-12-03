@@ -36,9 +36,15 @@ tracking `origin/main`. Clone it on a fresh machine with:
 git clone https://github.com/vesanieminen/AI-box.git ~/Projects/dotfiles
 ```
 
-Publishing is an explicit step; local commits do not automatically push. A fine-grained token for an
-existing repository needs Contents read/write permission to push. Provision
-credentials again on a fresh installation; they are never restored from Git.
+Push completed, validated commits to `origin`. This checkout uses the GitHub
+CLI's existing login through a repository-local credential helper:
+
+```bash
+git -C ~/Projects/dotfiles config --local credential.https://github.com.helper   '!/usr/bin/gh auth git-credential'
+```
+
+A fine-grained token for an existing repository needs Contents read/write
+permission to push. Provision credentials again on a fresh installation.
 
 References: [GitHub CLI authentication](https://cli.github.com/manual/gh_auth_login),
 [Git credential setup](https://cli.github.com/manual/gh_auth_setup-git).
