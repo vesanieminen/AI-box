@@ -86,9 +86,7 @@ median.
 ## Load and expert memory
 
 Load time is the duration of a successful llama-swap readiness request when
-switching models. The short smoke test read a 28-token arithmetic prompt and
-generated four tokens. Sustained decode is measured in the 512-token trials
-above.
+switching models.
 
 The memory columns describe expert storage. The RAM arena and VRAM cache can
 hold copies of the same experts. Total memory use also includes the embedding
@@ -97,23 +95,29 @@ the remaining expert tier from the prefill plan.
 
 ### Single-request profiles
 
-| Quantization | Load | Short prompt read | Short decode (tok/s) | RAM experts (GiB) | VRAM expert cache (GiB) | SSD expert tier (GiB) |
+Prompt read and decode are medians from the three December 3 runs with
+approximately 1,024 input tokens and 512 output tokens each. Prompt-read
+time is Strata's prefill duration. Load and expert-memory figures are from
+the December 2 readiness checks.
+
+| Quantization | Load | 1K prompt read (s) | 1K decode (tok/s) | RAM experts (GiB) | VRAM expert cache (GiB) | SSD expert tier (GiB) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| IQ3_S | 52 s | 189 ms | 35.6 | 46.8 | 33.0 | — |
-| Swift 1.5 IQ3_S | 54 s | 194 ms | 36.9 | 46.8 | 33.0 | — |
-| UD-IQ3_XXS | 51 s | 180 ms | 39.0 | 46.8 | 31.9 | — |
-| UD-Q3_K_XL | 44 s | 241 ms | 29.6 | 52.3 | 31.8 | — |
-| UD-IQ4_XS | 64 s | 249 ms | 27.3 | 55.4 | 31.5 | — |
-| UD-IQ4_XS v3.1 | 63 s | 250 ms | 27.3 | 56.2 | 31.8 | — |
-| UD-Q4_K_XL | 67 s | 364 ms | 18.7 | 71.7 | 31.2 | — |
-| UD-Q5_K_XL | 90 s | 2.26 s | 0.3 | 57.0 | 31.5 | 9.6 |
-| UD-Q6_K_XL | 89 s | 13.89 s | 0.9 | 57.2 | 31.5 | 19.6 |
-| Q8_0 | 92 s | 6.26 s | 0.5 | 56.6 | 31.3 | 38.1 |
+| IQ3_S | 52 s | 0.664 | 143.5 | 46.8 | 33.0 | — |
+| Swift 1.5 IQ3_S | 54 s | 0.714 | 137.3 | 46.8 | 33.0 | — |
+| UD-IQ3_XXS | 51 s | 0.664 | 150.6 | 46.8 | 31.9 | — |
+| UD-Q3_K_XL | 44 s | 0.796 | 141.2 | 52.3 | 31.8 | — |
+| UD-IQ4_XS | 64 s | 0.905 | 131.5 | 55.4 | 31.5 | — |
+| UD-IQ4_XS v3.1 | 63 s | 0.972 | 130.5 | 56.2 | 31.8 | — |
+| UD-Q4_K_XL | 67 s | 1.382 | 103.7 | 71.7 | 31.2 | — |
+| UD-Q5_K_XL | 90 s | 19.762 | 22.9 | 57.0 | 31.5 | 9.6 |
+| UD-Q6_K_XL | 89 s | 30.060 | 11.7 | 57.2 | 31.5 | 19.6 |
+| Q8_0 | 92 s | 38.166 | 9.2 | 56.6 | 31.3 | 38.1 |
 
 ### Parallel 2 profiles
 
 All six profiles load the full expert arena in RAM. The two slots use VRAM
-that would otherwise be available for the expert cache.
+that would otherwise be available for the expert cache. The short smoke test
+read a 28-token arithmetic prompt and generated four tokens on one request.
 
 | Quantization | Load | Short prompt read | Short decode (tok/s) | RAM experts (GiB) | VRAM expert cache (GiB) |
 | --- | ---: | ---: | ---: | ---: | ---: |
