@@ -408,6 +408,11 @@ under `~/.local/share/comfyui-0.47.0`. The two-GPU Qwen app, the legacy
 ComfyUI queues participate in automatic suspend detection.
 [Restore commands and app link](../system/comfyui/README.md#comfyui-0470).
 
+The Pixal3D and TRELLIS.2 image-to-3D template uses seven local weights
+in the shared ComfyUI model directory. Download sources, pinned revisions,
+checksums and restore commands are in the
+[3D model inventory](../models/comfyui-3d.md).
+
 The same ComfyUI container discovers the manually downloaded YuE2 3B INT8
 ConvRot music checkpoint. The checksum and checkpoint listing through
 llama-swap passed verification. Music generation remains unverified.

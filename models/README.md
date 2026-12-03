@@ -4,6 +4,9 @@
 components and pinned download command. Its on-demand Docker runtime and
 restoration are documented in [ComfyUI](../system/comfyui/README.md).
 
+[Pixal3D and TRELLIS.2](comfyui-3d.md) records the local image-to-3D
+workflow weights, pinned sources, checksums and restore commands.
+
 ## YuE2 music generation
 
 The YuE2 3B INT8 ConvRot checkpoint is installed under

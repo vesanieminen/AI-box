@@ -14,7 +14,7 @@ it excludes serial numbers, machine identifiers and package inventories.
 | GPU links | Each reports x8 negotiated width and Gen4 capability; GPU-to-GPU topology is PHB, through the PCIe host bridge, with no NVLink link reported |
 | NVIDIA driver | 610.57.04 |
 | Storage | 2 × Samsung SSD 970 EVO Plus 2TB NVMe SSD |
-| Model storage | Qwen and DeepSeek assets under HOME reside on encrypted Btrfs on nvme0n1; the other SSD is mounted at /mnt/data |
+| Model storage | ComfyUI weights under `~/.local/share/comfyui/models` are on the encrypted system SSD mounted at `/home`. The separate data SSD mounts at `/mnt/data` and holds selected Strata assets. |
 | Kernel at verification | 7.2.5-3-omarchy |
 
 PCIe generation drops to Gen1 when idle; verify negotiated generation while
