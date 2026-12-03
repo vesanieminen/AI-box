@@ -98,7 +98,11 @@ reported engine 0.1.72 and a configured context of 262144 tokens. All six
 Parallel 2 profiles reported two serving slots and decoded overlapping
 512-output-token requests in separate slots.
 
+[Benchmarks for all sixteen profiles](../../docs/benchmarks/strata-qwen-flash-next.md)
+cover solo decode at 1K and 8K input, a 32K Q4_K_XL comparison, overlapping
+requests, load times, and expert memory use.
+
 The upstream engine's standalone `--help` command crashes while printing
-usage. Full-context load, sustained throughput and a fresh boot remain
+usage. Full-context load, extended load testing and a fresh boot remain
 unverified. Validation results are outside Git at
 `~/.cache/strata-0.2.24/validation.json`.

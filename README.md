@@ -85,6 +85,12 @@ unvalidated work local.
 GitHub CLI installation and separate PAT provisioning are documented in
 [GitHub access](docs/github.md). Credentials stay outside this repository.
 
+## AI benchmarks
+
+[Qwen3.8 Flash Next on dual RTX 3090s](docs/benchmarks/strata-qwen-flash-next.md)
+covers all sixteen Strata 0.2.24 profiles, with load times, expert memory use,
+time to first token, and solo and concurrent throughput.
+
 ## AI box restoration
 
 The optional [ComfyUI image-generation container](system/comfyui/README.md)
