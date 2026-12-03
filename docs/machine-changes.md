@@ -413,6 +413,11 @@ in the shared ComfyUI model directory. Download sources, pinned revisions,
 checksums and restore commands are in the
 [3D model inventory](../models/comfyui-3d.md).
 
+The local LTX 2.3 text-to-video and image-to-video templates use five
+assets in the shared ComfyUI model directory. See the
+[LTX 2.3 model inventory](../models/comfyui-ltx-2.3.md) for pinned
+sources, checksums, and restore commands.
+
 The same ComfyUI container discovers the manually downloaded YuE2 3B INT8
 ConvRot music checkpoint. The checksum and checkpoint listing through
 llama-swap passed verification. Music generation remains unverified.
