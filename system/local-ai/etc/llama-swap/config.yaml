@@ -367,6 +367,20 @@
       "unloadTimeout": 86400,
       "unlisted": true
     },
+    "comfyui-v047": {
+      "name": "Qwen Image 2.1 BF16 (ComfyUI 0.47.0)",
+      "description": "Two RTX 3090s with the Qwen sequence-parallel workflow and queue-safe GPU switching",
+      "cmd": "/usr/bin/python3 /usr/local/libexec/comfyui-lifecycle.py start --v047",
+      "cmdStop": "/usr/bin/python3 /usr/local/libexec/comfyui-lifecycle.py stop --v047",
+      "proxy": "http://127.0.0.1:8189",
+      "checkEndpoint": "/local-ai/queue-state",
+      "ttl": 0,
+      "unloadTimeout": 86400,
+      "unlisted": true,
+      "compat": {
+        "ignoreWebsockets": true
+      }
+    },
     "qwen3.8-flash-next-iq3-s-028": {
       "name": "Qwen3.8 Flash Next IQ3_S Strata 0.2.8 (256K, Vision)",
       "description": "Strata Terminal 0.2.8 / engine 0.1.54, two RTX 3090 GPUs, MTP4, 262144-token context, GPU vision",
@@ -1300,6 +1314,7 @@
               "qwen3.8-flash-next-iq3-s-027",
               "deepseek-v4.1-flash-iq2-xs-027",
               "comfyui_auto",
+              "comfyui-v047",
               "qwen3.8-flash-next-iq3-s-028",
               "deepseek-v4.1-flash-iq2-xs-028",
               "qwen3.8-flash-next-iq3-s-0211",
@@ -1354,6 +1369,7 @@
   "upstream": {
     "ignorePaths": [
       ".*\\.(js|json|css|png|gif|jpg|jpeg|ico|txt)$",
+      "^/api/jobs$",
       "^/metrics$"
     ]
   }

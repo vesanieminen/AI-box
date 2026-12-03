@@ -13,8 +13,10 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 python3-venv \
     && rm -rf /var/lib/apt/lists/*
 
-# ComfyUI v0.43.0, commit 426f5eea52a7ece1dd599fff4cb6cd1f352ddd24.
-ADD --checksum=sha256:8a496a7d82bd343cafdb2b867857fe8c5140e3cd9ec5cf46c6277ccb7466f202 https://github.com/Comfy-Org/ComfyUI/archive/refs/tags/v0.43.0.tar.gz /tmp/comfyui.tar.gz
+# The default pins ComfyUI v0.43.0. The v0.47.0 Compose file pins its own archive.
+ARG COMFYUI_VERSION=0.43.0
+ARG COMFYUI_SHA256=8a496a7d82bd343cafdb2b867857fe8c5140e3cd9ec5cf46c6277ccb7466f202
+ADD --checksum=sha256:${COMFYUI_SHA256} https://github.com/Comfy-Org/ComfyUI/archive/refs/tags/v${COMFYUI_VERSION}.tar.gz /tmp/comfyui.tar.gz
 RUN mkdir /opt/comfyui \
     && tar -xzf /tmp/comfyui.tar.gz --strip-components=1 -C /opt/comfyui \
     && python -m venv --system-site-packages /opt/comfyui-venv \

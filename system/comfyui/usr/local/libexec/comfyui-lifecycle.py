@@ -19,20 +19,20 @@ def idle(state):
             and all(state[key] == 0 for key in ('admitting', 'saving', 'running', 'pending')))
 
 
-def running():
+def running(container=CONTAINER):
     result = subprocess.run(
-        ['/usr/bin/docker', 'inspect', '--format', '{{.State.Running}}', CONTAINER],
+        ['/usr/bin/docker', 'inspect', '--format', '{{.State.Running}}', container],
         text=True, capture_output=True, check=True, timeout=10)
     return result.stdout.strip() == 'true'
 
 
-def stop(runtime=RUNTIME, url=URL):
+def stop(runtime=RUNTIME, url=URL, container=CONTAINER):
     (runtime / 'draining').touch()
     quiet_since = None
     last_log = 0
     while True:
         try:
-            if not running():
+            if not running(container):
                 return
             with urlopen(url, timeout=5) as response:
                 state = json.load(response)
@@ -40,7 +40,7 @@ def stop(runtime=RUNTIME, url=URL):
                 if quiet_since is None:
                     quiet_since = time.monotonic()
                 if time.monotonic() - quiet_since >= 5:
-                    subprocess.run(['/usr/bin/docker', 'stop', '--time', '60', CONTAINER],
+                    subprocess.run(['/usr/bin/docker', 'stop', '--time', '60', container],
                                    check=True, timeout=90)
                     return
             else:
@@ -59,12 +59,19 @@ def stop(runtime=RUNTIME, url=URL):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('start', 'stop'))
+    parser.add_argument('--v047', action='store_true', help='Use the ComfyUI 0.47.0 container')
     args = parser.parse_args()
-    if args.action == 'start':
-        RUNTIME.joinpath('draining').unlink(missing_ok=True)
-        os.execv('/usr/bin/docker', ['docker', 'start', '--attach', CONTAINER])
+    if args.v047:
+        container = 'qwen-image-comfyui-v047'
+        runtime = RUNTIME.parent.with_name('comfyui-0.47.0') / 'runtime'
+        url = 'http://127.0.0.1:8189/local-ai/queue-state'
     else:
-        stop()
+        container, runtime, url = CONTAINER, RUNTIME, URL
+    if args.action == 'start':
+        runtime.joinpath('draining').unlink(missing_ok=True)
+        os.execv('/usr/bin/docker', ['docker', 'start', '--attach', container])
+    else:
+        stop(runtime, url, container)
 
 
 if __name__ == '__main__':

@@ -28,6 +28,46 @@ only the retained queue guard and pinned Qwen sequence-parallel loader are
 whitelisted. The Pi can keep hosting LiteLLM/Open WebUI while GPU execution
 stays on this AI box.
 
+## ComfyUI 0.47.0
+
+Open the [0.47.0 two-GPU Qwen Image app](http://192.168.0.181:8000/upstream/comfyui-v047/?template=qwen-image-2.1-2gpu.app&source=local_ai_queue_guard).
+Its `comfyui-v047` route uses the same exclusive llama-swap GPU group as the
+0.43.0 route and chat backends. The loopback backend is on port 8189. Both RTX
+3090s are available, and the linked app uses the Qwen sequence-parallel workflow
+with devices 0 and 1. The existing [0.43.0 app](http://192.168.0.181:8000/comfyui/)
+remains available as the rollback option.
+
+The containers share the model weights and pinned custom nodes. The 0.47.0
+container mounts the weights read-only and keeps its output, workflows, cache,
+and queue history under `~/.local/share/comfyui-0.47.0`. The suspend guard checks
+both versions for active work and recent jobs.
+
+Verified on 2026-12-03 through the LAN route with a matching browser Origin.
+The page, JavaScript, CSS, two-GPU workflow template, and WebSocket loaded.
+The 1024-square, 25-step BF16 benchmark took 35.470 s cold and 12.031 / 12.065 s
+warm with reused prompt conditioning. Both 3090s reached 100% utilization.
+The suspend guard detected the running image job, and a YuE2 test also rendered
+audio. An open WebSocket permits switching backends in an isolated test with
+the installed selector binary. Polling jobs on the inactive 0.47.0 live route
+left the boot chat model selected.
+
+After restoring the base ComfyUI setup below, provision 0.47.0 from this directory:
+
+```bash
+mkdir -p "$HOME/.local/share/comfyui-0.47.0"/{cache,input,output,runtime,temp,user/default/workflows}
+cp queue_guard/example_workflows/qwen-image-2.1-2gpu.app.json "$HOME/.local/share/comfyui-0.47.0/user/default/workflows/"
+sudo docker compose -f compose.v047.yaml build
+sudo docker compose -f compose.v047.yaml create
+sudo install -Dm755 usr/local/libexec/comfyui-lifecycle.py /usr/local/libexec/comfyui-lifecycle.py
+sudo install -Dm755 ../local-ai/usr/local/libexec/ollama-idle-suspend.py /usr/local/libexec/ollama-idle-suspend.py
+sudo install -Dm644 ../local-ai/etc/llama-swap/config.yaml /etc/llama-swap/config.yaml
+sudo llama-swap -config /etc/llama-swap/config.yaml -validate
+sudo systemctl restart ollama-idle-suspend.service llama-swap.service
+```
+
+The benchmark script accepts `--route /upstream/comfyui-v047` to target the newer
+container. Store its results in `~/.local/share/comfyui-0.47.0/runtime`.
+
 ## Restore
 
 Docker and NVIDIA Container Toolkit use the existing

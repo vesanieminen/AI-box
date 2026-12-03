@@ -21,16 +21,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('workflow', type=Path)
     parser.add_argument('--url', default='http://127.0.0.1:8000')
+    parser.add_argument('--route', default='/comfyui', help='llama-swap route for ComfyUI')
     parser.add_argument('--label', required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--warm-runs', type=int, default=3)
     args = parser.parse_args()
+    route = args.route.rstrip('/')
     workflow = json.loads(args.workflow.read_text())
     result = {'label': args.label, 'workflow': workflow, 'runs': []}
     # Restart through llama-swap to distinguish model-load time from warm runs.
     api(args.url, '/api/models/unload', {})
     startup = time.monotonic()
-    api(args.url, '/comfyui/local-ai/queue-state')
+    api(args.url, route + '/local-ai/queue-state')
     result['container_start_seconds'] = time.monotonic() - startup
     for index in range(args.warm_runs + 1):
         prompt = json.loads(json.dumps(workflow))
@@ -56,11 +58,11 @@ def main():
         sampler.start()
         started = time.monotonic()
         try:
-            submitted = api(args.url, '/comfyui/prompt', {'prompt': prompt})
+            submitted = api(args.url, route + '/prompt', {'prompt': prompt})
             job = submitted['prompt_id']
             deadline = time.monotonic() + 600
             while True:
-                history = api(args.url, '/comfyui/history/' + job)
+                history = api(args.url, route + '/history/' + job)
                 if job in history:
                     entry = history[job]
                     break

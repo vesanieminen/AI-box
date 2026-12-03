@@ -400,6 +400,14 @@ submissions received HTTP 503 during draining. Docker stopped before chat
 loaded, and the successful image history and PNG survived a restart.
 All 36 suspend/lifecycle tests and Compose/selector validation passed.
 
+ComfyUI 0.47.0 is also available on the LAN at
+`http://192.168.0.181:8000/upstream/comfyui-v047/`. It shares the existing
+model weights through a read-only mount and uses separate application data
+under `~/.local/share/comfyui-0.47.0`. The two-GPU Qwen app, the legacy
+0.43.0 route, and chat share the llama-swap exclusive GPU group. Both
+ComfyUI queues participate in automatic suspend detection.
+[Restore commands and app link](../system/comfyui/README.md#comfyui-0470).
+
 The same ComfyUI container discovers the manually downloaded YuE2 3B INT8
 ConvRot music checkpoint. The checksum and checkpoint listing through
 llama-swap passed verification. Music generation remains unverified.

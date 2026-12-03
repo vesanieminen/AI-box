@@ -1,0 +1,16 @@
+name: local-image-v047
+services:
+  comfyui:
+    extends:
+      file: compose.yaml
+      service: comfyui
+    image: local-ai/comfyui:0.47.0-cu130
+    build:
+      args:
+        COMFYUI_VERSION: "0.47.0"
+        COMFYUI_SHA256: 4c72dd254efdb3c831c17401662b54937c079aef6021fa13260093cdfd0401a9
+    container_name: qwen-image-comfyui-v047
+    ports: !override ["127.0.0.1:8189:8188"]
+    volumes:
+      - /home/vesanieminen/.local/share/comfyui-0.47.0:/data
+      - /home/vesanieminen/.local/share/comfyui/models:/data/models:ro

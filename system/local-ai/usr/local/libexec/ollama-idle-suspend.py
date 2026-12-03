@@ -85,9 +85,9 @@ def recent_maya_request():
     return float(activity['last_request_at'] or 0)
 
 
-def recent_comfy_request():
+def recent_comfy_backend(port):
     try:
-        with urlopen('http://127.0.0.1:8188/queue', timeout=5) as response:
+        with urlopen(f'http://127.0.0.1:{port}/queue', timeout=5) as response:
             queue = json.load(response)
     except URLError as error:
         if isinstance(error.reason, ConnectionRefusedError):
@@ -95,11 +95,15 @@ def recent_comfy_request():
         raise
     if queue['queue_running'] or queue['queue_pending']:
         return time.time()
-    with urlopen('http://127.0.0.1:8188/history?max_items=1', timeout=5) as response:
+    with urlopen(f'http://127.0.0.1:{port}/history?max_items=1', timeout=5) as response:
         history = json.load(response)
     return max((message[1]['timestamp'] / 1000
                 for job in history.values() for message in job['status']['messages']),
                default=0.0)
+
+
+def recent_comfy_request():
+    return max(recent_comfy_backend(port) for port in (8188, 8189))
 
 
 def swap_busy():
