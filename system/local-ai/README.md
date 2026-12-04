@@ -1021,3 +1021,35 @@ completed a short text request, vLLM reported a 56,344-token shared GPU KV
 pool, and LAN-proxied metrics returned HTTP 200 with a browser Origin header.
 Loaded VRAM use was 21,712 MiB on GPU 0 and 21,720 MiB on GPU 1. Long-prompt
 behavior and throughput remain untested.
+
+## Qwen4 35B-A3B Tech2wild W4A16 on vLLM
+
+The `qwen4-35b-a3b-vllm-w4a16` route serves text at up to 262,144 tokens per
+request with four scheduler slots and a shared BF16 KV cache. The checkpoint
+uses INT4 routed experts and Qwen's FP8 n-gram table, which vLLM keeps in host
+RAM. The digest-pinned Qwen4 image uses tensor parallelism across both RTX 3090s,
+NCCL P2P disabled, and one-token MTP. The loopback backend on port 5869 joins
+the exclusive GPU group, and the suspend guard monitors that port.
+
+Download the [pinned Tech2wild checkpoint](https://huggingface.co/Tech2wild/Qwen4-35B-A3B-W4A16-FP8PLE/tree/ee8dacf40c7a45f43a4ede1843499e99cbfb09b1).
+
+```bash
+hf download Tech2wild/Qwen4-35B-A3B-W4A16-FP8PLE --revision ee8dacf40c7a45f43a4ede1843499e99cbfb09b1 --local-dir /mnt/data/models/qwen4-35b-a3b/vllm-w4a16-fp8ple
+```
+
+With the route unloaded, restore from the dotfiles repository root.
+
+```bash
+sudo docker compose -f system/local-ai/compose.yaml create --force-recreate qwen4-35b-a3b-vllm-w4a16
+llama-swap -config system/local-ai/etc/llama-swap/config.yaml -validate
+sudo install -Dm644 system/local-ai/etc/llama-swap/config.yaml /etc/llama-swap/config.yaml
+sudo install -Dm755 system/local-ai/usr/local/libexec/ollama-idle-suspend.py /usr/local/libexec/ollama-idle-suspend.py
+sudo systemctl kill --kill-whom=main --signal=HUP llama-swap.service
+sudo systemctl restart ollama-idle-suspend.service
+```
+
+The checkpoint passed SHA-256 verification. vLLM reported a 623,862-token
+shared KV pool. A short arithmetic request passed and four overlapping requests
+each generated 144 tokens at 472 tokens/s combined, including request overhead.
+The model retrieved a passphrase from a 259,998-token prompt in 32.8 seconds.
+LAN-proxied metrics returned HTTP 200 with a browser Origin header.

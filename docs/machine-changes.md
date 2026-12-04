@@ -618,3 +618,9 @@ verified it through llama-swap. [Restore and verification](../system/local-ai/RE
 Created the dual-GPU vLLM container and added its 48K FP8-KV route to the
 exclusive GPU group. Reloaded llama-swap and added the backend port to the
 suspend guard. [Restore and verification](../system/local-ai/README.md#qwen4-35b-a3b-official-fp8-on-vllm).
+
+## Qwen4 35B-A3B Tech2wild W4A16 on vLLM
+
+Added the 256K BF16-KV route to the exclusive GPU group and suspend guard.
+Verified four overlapping requests and LAN-proxied metrics.
+[Restore and verification](../system/local-ai/README.md#qwen4-35b-a3b-tech2wild-w4a16-on-vllm).
