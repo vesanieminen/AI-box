@@ -984,3 +984,37 @@ The live API completed a short text request, the backend confirmed the
 524,288-token slot, and LAN-proxied metrics returned HTTP 200 with a browser
 Origin header. Loaded VRAM use was 22,052 MiB on GPU 0 and 21,172 MiB on GPU 1.
 A prompt near the full context remains untested.
+
+## Qwen4 35B-A3B official FP8 on vLLM
+
+The `qwen4-35b-a3b-vllm-fp8` route serves text with a 49,152-token request
+limit, FP8 KV cache and one-token MTP. It uses both RTX 3090s with tensor
+parallelism, NCCL GPU peer access disabled, and up to four scheduler slots
+sharing the KV pool. The n-gram table stays in host RAM. The digest-pinned
+Qwen4 vLLM image uses Marlin for FP8 weights on Ampere. llama-swap controls
+the loopback backend on port 5868 in the exclusive GPU group, and the suspend
+guard monitors the backend port.
+
+Download the [official FP8 checkpoint](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/tree/4d35041fcd017a5608bd83bb65388757919d029c)
+at revision `4d35041fcd017a5608bd83bb65388757919d029c`.
+
+```bash
+hf download Qwen/Qwen4-35B-A3B-FP8 --revision 4d35041fcd017a5608bd83bb65388757919d029c --local-dir /mnt/data/models/qwen4-35b-a3b/vllm-fp8
+```
+
+With the route unloaded, restore from the dotfiles repository root.
+
+```bash
+sudo docker compose -f system/local-ai/compose.yaml create --force-recreate qwen4-35b-a3b-vllm-fp8
+llama-swap -config system/local-ai/etc/llama-swap/config.yaml -validate
+sudo install -Dm644 system/local-ai/etc/llama-swap/config.yaml /etc/llama-swap/config.yaml
+sudo install -Dm755 system/local-ai/usr/local/libexec/ollama-idle-suspend.py /usr/local/libexec/ollama-idle-suspend.py
+sudo systemctl kill --kill-whom=main --signal=HUP llama-swap.service
+sudo systemctl restart ollama-idle-suspend.service
+```
+
+The downloaded checkpoint passed SHA-256 verification. The live route
+completed a short text request, vLLM reported a 56,344-token shared GPU KV
+pool, and LAN-proxied metrics returned HTTP 200 with a browser Origin header.
+Loaded VRAM use was 21,712 MiB on GPU 0 and 21,720 MiB on GPU 1. Long-prompt
+behavior and throughput remain untested.
