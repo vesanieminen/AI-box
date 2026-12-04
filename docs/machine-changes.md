@@ -605,3 +605,9 @@ source is present under `~/Projects/inkling2-mini-3090-recipe`. The new
 live selector and idle guard include the 64-stream HyperQwen batch profiles
 on one and two GPUs. The containers and pinned model assets are provisioned.
 Live checks and remaining verification are recorded with the recipes.
+
+## Qwen4 35B-A3B Q6 XL
+
+Created the CUDA llama.cpp container and added its 512K FP16 route to the
+exclusive GPU group. Reloaded llama-swap and added the backend port to the
+suspend guard. [Restore and verification](../system/local-ai/README.md#qwen4-35b-a3b-q6-xl).
