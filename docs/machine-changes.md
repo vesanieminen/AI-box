@@ -627,5 +627,6 @@ Verified four overlapping requests and LAN-proxied metrics.
 
 Added the 256K DFlash2 profile using the pinned RadixArk drafter and read-only
 Qwen4 vLLM overlay. Verified draft acceptance, four concurrent coding requests,
-a near-limit prompt and LAN-proxied metrics.
+a near-limit prompt, LAN-proxied metrics, and Prefill and Decode rates for
+both streaming and non-streaming requests.
 [DFlash2 restore and verification](../system/local-ai/README.md#dflash2-profile).

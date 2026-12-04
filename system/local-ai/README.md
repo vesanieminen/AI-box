@@ -526,8 +526,8 @@ model runs at a time, shared by all LAN clients.
 
 ### Timing metrics
 
-All vLLM profiles enable `--enable-per-request-metrics` and
-`--enable-force-include-usage`. Streaming responses therefore include final
+The vLLM profiles with Activity timing enable `--enable-per-request-metrics`
+and `--enable-force-include-usage`. Streaming responses therefore include final
 usage and timing data even when the client omits `stream_options.include_usage`.
 Clients should still set `stream_options.include_usage: true`; the llama-swap
 playground already does so. These flags are part of the recorded Compose
@@ -1062,6 +1062,8 @@ come from the separate RadixArk DFlash2 checkpoint. The profile uses the
 Tech2wild Qwen4 hidden-state tap patch with the digest-pinned vLLM image,
 NCCL P2P disabled, and the n-gram table in host RAM. The text route joins the
 exclusive GPU group and uses loopback port 5871, which the suspend guard monitors.
+The Rust frontend includes per-request timing and final streaming usage for
+llama-swap's Prefill and Decode columns.
 
 After restoring the Tech2wild target, download the
 [pinned drafter](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/tree/cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7)

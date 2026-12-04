@@ -939,7 +939,9 @@
         "--reasoning-parser",
         "qwen4",
         "--speculative-config",
-        "{\"method\":\"dflash\",\"model\":\"/models/qwen4-dflash2\",\"num_speculative_tokens\":7}"
+        "{\"method\":\"dflash\",\"model\":\"/models/qwen4-dflash2\",\"num_speculative_tokens\":7}",
+        "--enable-per-request-metrics",
+        "--enable-force-include-usage"
       ],
       "volumes": [
         {
