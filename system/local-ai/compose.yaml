@@ -975,6 +975,8 @@
       "command": [
         "--model",
         "/models/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+        "--mmproj",
+        "/models/mmproj-BF16.gguf",
         "--ple",
         "/models/Qwen4-35B-A3B-engram-Q8_0.gguf_file",
         "--alias",

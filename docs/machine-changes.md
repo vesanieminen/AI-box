@@ -610,7 +610,8 @@ Live checks and remaining verification are recorded with the recipes.
 
 Created the CUDA llama.cpp container and added its 512K FP16 route to the
 exclusive GPU group. Reloaded llama-swap and added the backend port to the
-suspend guard. [Restore and verification](../system/local-ai/README.md#qwen4-35b-a3b-q6-xl).
+suspend guard. Enabled image input with the pinned BF16 vision projector and
+verified it through llama-swap. [Restore and verification](../system/local-ai/README.md#qwen4-35b-a3b-q6-xl).
 
 ## Qwen4 35B-A3B official FP8 on vLLM
 

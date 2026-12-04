@@ -946,12 +946,13 @@ the recipe verification for results and outstanding checks.
 
 The on-demand `qwen4-35b-a3b-q6-xl` route uses the digest-pinned llama.cpp
 `b12973` CUDA image in the exclusive GPU group. Both RTX 3090s share the model
-by layer. The Q8 n-gram lookup table stays resident in host RAM. The text route
+by layer. The Q8 n-gram lookup table stays resident in host RAM. The route
 has one slot, a 524,288-token context, FP16 K/V cache and Flash Attention.
+The BF16 vision projector enables image input.
 Llama-swap fronts the loopback backend on port 5867, which the suspend guard
 also monitors.
 
-Download the two SHA-256-verified assets from the pinned
+Download the three SHA-256-verified assets from the pinned
 [Unsloth revision](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/85a51187d937d87d799be9a10fa30732ee31432c).
 
 ```bash
@@ -962,9 +963,11 @@ curl -fL -C - -o "$model_dir/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf" \
   "$source_url/UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf"
 curl -fL -C - -o "$model_dir/Qwen4-35B-A3B-engram-Q8_0.gguf_file" \
   "$source_url/engram/Qwen4-35B-A3B-engram-Q8_0.gguf_file"
+curl -fL -C - -o "$model_dir/mmproj-BF16.gguf" "$source_url/mmproj-BF16.gguf"
 (cd "$model_dir" && sha256sum --check <<'CHECKSUMS'
 078773c03d4bbedf5461189204de507bb064c3b6e4cfab6b5b3a24a6d53e7b8d  Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf
 0d6fdae2bf06db3dc0275cc307f147b2b4f74d0c1406f22713a6ee45ce4e31ec  Qwen4-35B-A3B-engram-Q8_0.gguf_file
+db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e  mmproj-BF16.gguf
 CHECKSUMS
 )
 ```
@@ -980,10 +983,10 @@ sudo systemctl kill --kill-whom=main --signal=HUP llama-swap.service
 sudo systemctl restart ollama-idle-suspend.service
 ```
 
-The live API completed a short text request, the backend confirmed the
-524,288-token slot, and LAN-proxied metrics returned HTTP 200 with a browser
-Origin header. Loaded VRAM use was 22,052 MiB on GPU 0 and 21,172 MiB on GPU 1.
-A prompt near the full context remains untested.
+The live API completed text and image requests. The vision test identified a
+solid red PNG, and the backend reported vision enabled with a 524,288-token
+slot. With the projector loaded, VRAM use was 23,218 MiB on GPU 0 and 21,178 MiB
+on GPU 1. A prompt near the full context remains untested.
 
 ## Qwen4 35B-A3B official FP8 on vLLM
 
