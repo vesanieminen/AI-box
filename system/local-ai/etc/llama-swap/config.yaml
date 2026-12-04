@@ -215,6 +215,27 @@
         ]
       }
     },
+    "qwen4-35b-a3b-vllm-w4a16-dflash2": {
+      "name": "Qwen4 35B-A3B Tech2wild W4A16 vLLM (256K, DFlash2)",
+      "description": "Tech2wild INT4 experts, host FP8 n-gram table, BF16 KV cache, four slots, and the RadixArk DFlash2 drafter.",
+      "cmd": "/usr/bin/docker start --attach qwen4-35b-a3b-vllm-w4a16-dflash2-swap",
+      "cmdStop": "/usr/bin/docker stop --time 60 qwen4-35b-a3b-vllm-w4a16-dflash2-swap",
+      "proxy": "http://127.0.0.1:5871",
+      "checkEndpoint": "/health",
+      "useModelName": "qwen4-35b-a3b-vllm-w4a16-dflash2",
+      "ttl": 0,
+      "unloadTimeout": 90,
+      "concurrencyLimit": 4,
+      "capabilities": {
+        "context": 262144,
+        "in": [
+          "text"
+        ],
+        "out": [
+          "text"
+        ]
+      }
+    },
     "qwen4-35b-a3b-vllm-w4a16": {
       "name": "Qwen4 35B-A3B Tech2wild W4A16 vLLM (256K)",
       "description": "Tech2wild INT4 experts, host FP8 n-gram table, BF16 KV cache, four slots, and one-token MTP on both RTX 3090s.",
@@ -1373,6 +1394,7 @@
               "qwen4-35b-a3b-q6-xl",
               "qwen4-35b-a3b-vllm-fp8",
               "qwen4-35b-a3b-vllm-w4a16",
+              "qwen4-35b-a3b-vllm-w4a16-dflash2",
               "glm-5.3-flash-maya-s24",
               "qwen3.8-flash-next-iq3-s-beta",
               "qwen3.8-flash-next-iq3-s-0242",

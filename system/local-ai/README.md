@@ -1053,3 +1053,53 @@ shared KV pool. A short arithmetic request passed and four overlapping requests
 each generated 144 tokens at 472 tokens/s combined, including request overhead.
 The model retrieved a passphrase from a 259,998-token prompt in 32.8 seconds.
 LAN-proxied metrics returned HTTP 200 with a browser Origin header.
+
+### DFlash2 profile
+
+The `qwen4-35b-a3b-vllm-w4a16-dflash2` route uses the same Tech2wild target,
+BF16 KV, 262,144-token context and four scheduler slots. Seven draft tokens
+come from the separate RadixArk DFlash2 checkpoint. The profile uses the
+Tech2wild Qwen4 hidden-state tap patch with the digest-pinned vLLM image,
+NCCL P2P disabled, and the n-gram table in host RAM. The text route joins the
+exclusive GPU group and uses loopback port 5871, which the suspend guard monitors.
+
+After restoring the Tech2wild target, download the
+[pinned drafter](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/tree/cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7)
+and prepare the read-only overlay from the
+[pinned Tech2wild recipe](https://github.com/tonyd2wild/Qwen4-35B-A3B-RTX3090/tree/f096eabd229052461170fb5c08299ec042713146).
+
+```bash
+draft_dir=/mnt/data/models/qwen4-35b-a3b/radixark-dflash2
+hf download RadixArk/Qwen4-35B-A3B-Dflash2 --revision cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7 \
+  --local-dir "$draft_dir" --include config.json model.safetensors
+(cd "$draft_dir" && sha256sum --check <<'CHECKSUMS'
+50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d  model.safetensors
+CHECKSUMS
+)
+recipe_dir=$(mktemp -d)
+git clone https://github.com/tonyd2wild/Qwen4-35B-A3B-RTX3090.git "$recipe_dir"
+git -C "$recipe_dir" checkout --detach f096eabd229052461170fb5c08299ec042713146
+overlay="$HOME/.local/share/vllm/overlays/qwen4-dflash2-f096eabd"
+sudo env OUT="$recipe_dir/build" bash "$recipe_dir/patches/apply_dflash2_patch.sh"
+mkdir -p "$overlay"
+cp -R "$recipe_dir/build/patched/vllm" "$overlay/"
+(cd "$overlay" && sha256sum --check <<'CHECKSUMS'
+fd15b646f527be29798ac3fcebd1f05607a39af1ae552f9222423d6d039b1e69  vllm/models/qwen4_exp/nvidia/model.py
+568db3b2feab89b9b27b3aa29dd0742afb01959082cf1f07c15034226c1b8032  vllm/model_executor/models/config.py
+CHECKSUMS
+)
+sudo docker compose -f system/local-ai/compose.yaml create --force-recreate qwen4-35b-a3b-vllm-w4a16-dflash2
+llama-swap -config system/local-ai/etc/llama-swap/config.yaml -validate
+sudo install -Dm644 system/local-ai/etc/llama-swap/config.yaml /etc/llama-swap/config.yaml
+sudo install -Dm755 system/local-ai/usr/local/libexec/ollama-idle-suspend.py /usr/local/libexec/ollama-idle-suspend.py
+sudo systemctl kill --kill-whom=main --signal=HUP llama-swap.service
+sudo systemctl restart ollama-idle-suspend.service
+```
+
+The drafter's SHA-256 and both patched file hashes matched the pins. vLLM
+reported a 559,177-token shared GPU KV pool and accepted 758 of 1,960 proposed
+tokens during the short tests. Four overlapping 256-token coding requests
+completed at 633 tokens/s combined, compared with 596 tokens/s using MTP on
+the same prompts. The model retrieved a passphrase from a 259,998-token
+prompt in 30.5 seconds. LAN-proxied metrics returned HTTP 200 with a browser
+Origin header.

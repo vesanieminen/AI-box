@@ -624,3 +624,8 @@ suspend guard. [Restore and verification](../system/local-ai/README.md#qwen4-35b
 Added the 256K BF16-KV route to the exclusive GPU group and suspend guard.
 Verified four overlapping requests and LAN-proxied metrics.
 [Restore and verification](../system/local-ai/README.md#qwen4-35b-a3b-tech2wild-w4a16-on-vllm).
+
+Added the 256K DFlash2 profile using the pinned RadixArk drafter and read-only
+Qwen4 vLLM overlay. Verified draft acceptance, four concurrent coding requests,
+a near-limit prompt and LAN-proxied metrics.
+[DFlash2 restore and verification](../system/local-ai/README.md#dflash2-profile).
