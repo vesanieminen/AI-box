@@ -950,7 +950,8 @@ by layer. The Q8 n-gram lookup table stays resident in host RAM. The route
 has one slot, a 524,288-token context, FP16 K/V cache and Flash Attention.
 The BF16 vision projector enables image input.
 Llama-swap fronts the loopback backend on port 5867, which the suspend guard
-also monitors.
+also monitors. Llama-swap admits up to four Q6 XL requests. The single
+llama.cpp slot serves one at a time and queues the others.
 
 Download the three SHA-256-verified assets from the pinned
 [Unsloth revision](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/85a51187d937d87d799be9a10fa30732ee31432c).
@@ -987,6 +988,8 @@ The live API completed text and image requests. The vision test identified a
 solid red PNG, and the backend reported vision enabled with a 524,288-token
 slot. With the projector loaded, VRAM use was 23,218 MiB on GPU 0 and 21,178 MiB
 on GPU 1. A prompt near the full context remains untested.
+Four simultaneous LAN requests returned HTTP 200. The backend processed one
+and deferred three at peak.
 
 ## Qwen4 35B-A3B official FP8 on vLLM
 

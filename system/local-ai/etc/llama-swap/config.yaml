@@ -370,7 +370,7 @@
       "useModelName": "qwen4-35b-a3b-q6-xl",
       "ttl": 0,
       "unloadTimeout": 90,
-      "concurrencyLimit": 1,
+      "concurrencyLimit": 4,
       "capabilities": {
         "context": 524288,
         "in": [
