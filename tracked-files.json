@@ -85,11 +85,11 @@
   },
   ".local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Linux/01_Default_Textured_1536.json": {
     "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Linux/01_Default_Textured_1536.json",
-    "sha256": "62f4372740af62435c2c65e11c9873442b40585fad6da369daa7e7374a5402bb"
+    "sha256": "1a3b95c22c9ce336fe16134d4a0f746439a74aa0d2eba2f9e03026ee058651ff"
   },
   ".local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Linux/01_Default_Textured_512.json": {
     "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Linux/01_Default_Textured_512.json",
-    "sha256": "a3031846786c6b0758c5e0026c9d062cc9cb88bd97ca29243a5af78302f6e0f0"
+    "sha256": "584ba4624ba2119a9395d0aa7040b9dbad2d74952583231d68704840e3a9fd62"
   },
   ".local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Linux/02_Max_Detail_Geometry.json": {
     "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Linux/02_Max_Detail_Geometry.json",
@@ -101,7 +101,7 @@
   },
   ".local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Linux/04_Low_Poly_Textured_512.json": {
     "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Linux/04_Low_Poly_Textured_512.json",
-    "sha256": "8aa59f26b7ef2db97c810265e2a25abaa805f8bdb03893286db5abea0f99deff"
+    "sha256": "152f53b4f2f6f796741ea80ecaf5909a63df91eb5350ed95324292cee010e1a7"
   },
   ".local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Linux/05_Low_VRAM_512_Geometry.json": {
     "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Linux/05_Low_VRAM_512_Geometry.json",

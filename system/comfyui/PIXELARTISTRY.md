@@ -8,15 +8,11 @@ The upstream MIT license is captured with the workflows.
 
 ## Linux workflows
 
-- **01 Default Textured 1536** runs the native 512 → 1024 → 1536
-  refinement cascade and bakes the TRELLIS.2 texture onto the refined
-  mesh. It starts with the included sample. For your own subject, load
-  your original image for TRELLIS.2 and a matching clay render or the
-  same image for Direct3D-V3.
-- **01 Default Textured 512** makes a coarse mesh from a source image, refines
-  it with the native Direct3D-V3 512 checkpoint, and bakes TRELLIS.2 colors
-  onto the refined mesh. Use the same image in both image loaders to get
-  started, or supply an aligned clay image in the refinement loader.
+- **01 Default Textured 1536** builds a VecShape coarse mesh, runs the
+  native 512 → 1024 → 1536 refinement cascade, then uses solid remeshing
+  and a 300,000-triangle decimation target before baking with UltraTex.
+- **01 Default Textured 512** uses the same repair, 300,000-triangle
+  target and UltraTex bake with a single native 512 refinement stage.
 - **02 Max Detail Geometry** feeds the raw TRELLIS.2 mesh into the single
   1536 refinement stage. Use an aligned clay image for maximum surface
   detail. This version uses native CFG and exports geometry.
@@ -24,8 +20,9 @@ The upstream MIT license is captured with the workflows.
   the front view. Set the image and mask nodes for each available view to
   **Always** and upload an aligned image. The default sample runs with
   the front view.
-- **04 Low Poly Textured 512** caps the refined geometry at 20,000
-  triangles before unwrapping it and baking the TRELLIS.2 texture.
+- **04 Low Poly Textured 512** uses VecShape and native 512 refinement,
+  then uses solid remeshing and a 20,000-triangle decimation target
+  before unwrapping and baking with UltraTex.
 - **05 Low VRAM 512 Geometry** uses the smaller refinement stage and exports
   the geometry as a GLB.
 - **06 Your Mesh** refines an existing mesh at 1536. The supplied OBJ and
@@ -40,21 +37,30 @@ The upstream MIT license is captured with the workflows.
   [Qwen Image 2.1 Edit installation](../../models/qwen-image-2.1-edit.md).
   The viking sample passed on the Direct3D-V3 preview.
 
-The native workflows combine the upstream graphs with
-[ComfyUI's Direct3D-V3 preview](https://github.com/Comfy-Org/ComfyUI/pull/18144)
-at `59789a7f786c4dcee4926556472810861aee3c90`. TRELLIS.2 supplies the coarse
-mesh, ComfyUI's solid remesh handles mesh cleanup, and the textured workflow
-uses TRELLIS.2 color and ComfyUI's native baker.
+The two default textured presets and the low-poly preset require the
+[VecShape and UltraTex overlay](vecshape/README.md). Put your original
+image in **Source color image for geometry and texture**. Put the aligned
+clay render in **Matching clay render or source image**, or use the same
+source image in both loaders. These graphs export GLBs with an embedded
+UltraTex color texture under
+`~/.local/share/comfyui-direct3d-v3/output/3d/UltraTex/`.
 
-The included viking sample passed the 512-stage workflows, the 1536
-Max Detail workflow and the full 512 → 1024 → 1536 textured cascade
-through the LAN frontend. The matched OBJ and normal map passed the 1536
-Your Mesh workflow. Native multiview conditioning also passed with three additional
-normal-map views from the sample’s coarse mesh. The low-poly export has
-19,983 triangles. The textured GLB contains UVs and embedded base-color and
-metallic-roughness textures. The preview saves GLBs under
-`~/.local/share/comfyui-direct3d-v3/output/3d/PixelArtistry/` and clay images
-under `~/.local/share/comfyui-direct3d-v3/output/clay/`.
+The native workflows use
+[ComfyUI's Direct3D-V3 preview](https://github.com/Comfy-Org/ComfyUI/pull/18144)
+at `59789a7f786c4dcee4926556472810861aee3c90`. The two default textured
+presets passed on the bundled viking sample through the LAN frontend.
+Both exports had zero open boundary edges. The 512 export had 298,012
+triangles and eight non-manifold edges. The 1536 export had 297,978
+triangles and eleven non-manifold edges. The low-poly dinosaur test
+exported 19,992 triangles, zero open boundary edges, and zero non-manifold
+edges. These checks weld coincident positions across UV seams.
+
+The viking sample also passed the Max Detail and Low VRAM geometry
+presets. The matched OBJ and normal map passed the 1536 Your Mesh workflow.
+Native multiview conditioning passed with three additional normal-map
+views from the sample's coarse mesh. The geometry presets export to
+`~/.local/share/comfyui-direct3d-v3/output/3d/PixelArtistry/` and the
+clay workflows export to `~/.local/share/comfyui-direct3d-v3/output/clay/`.
 
 ## Restore
 

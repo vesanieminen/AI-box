@@ -660,9 +660,11 @@ with Prompt Enhancer enabled on both routes.
 
 ## UltraTex and VecShape in the Direct3D-V3 preview
 
-Installed the headless UltraTex and VecShape container on the existing
-Direct3D-V3 LAN route and verified workflow execution on one RTX 3090.
-UltraTex retextured the repaired dinosaur mesh with zero open boundary
-edges. The bundled viking sample passed the full VecShape, Direct3D-V3
-1536 refinement and UltraTex bake. Both examples exported textured GLBs.
+The headless UltraTex and VecShape container runs on the Direct3D-V3
+LAN route on one RTX 3090. The Linux default textured and low-poly
+presets run VecShape, native refinement, solid remesh, decimation and
+UltraTex. Both defaults passed with the bundled viking sample. The
+low-poly dinosaur passed at 19,992 triangles without open boundary or
+non-manifold edges. The texture-only workflow also passed on the
+existing repaired mesh.
 [Setup, model sources and restore commands](../system/comfyui/vecshape/README.md).
