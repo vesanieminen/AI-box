@@ -1,4 +1,8 @@
-# Qwen3.8 Flash Next benchmarks
+# Strata benchmarks on dual RTX 3090s
+
+[Qwen3.8 Flash Next](#qwen38-flash-next) · [Qwen4 35B-A3B Q4 XL](#qwen4-35b-a3b-q4-xl-parallel-serving)
+
+## Qwen3.8 Flash Next
 
 Measured on **2 × RTX 3090 24 GiB**, a **Ryzen 7 5800X**, and **128 GB RAM** on
 December 2–3, 2026. All routes ran through llama-swap with **Strata 0.2.24**,
@@ -148,3 +152,24 @@ median.
   INT8 KV cache, MTP4, GPU vision enabled, and RAM-locked per-layer embeddings.
   The text tests covered up to 32K input tokens. Full 256K occupancy,
   extended load, and comparative answer quality remain unmeasured.
+
+## Qwen4 35B-A3B Q4 XL parallel serving
+
+Measured on December 5, 2026 on the same dual RTX 3090 system. The Unsloth
+UD-Q4_K_XL profiles ran through llama-swap on Strata 0.2.26 with CUDA 13 engine
+0.1.74, INT8 KV, pipelined concurrency, and MTP with up to two draft tokens.
+Both profiles reported all 10,240 expert slots in VRAM. See the [Qwen4 route
+and restore guide](../../system/local-ai/strata-0.2.26.md).
+
+| Profile | Configured context per slot | Peak concurrent decoding | Output tokens per request | Combined output (tok/s) |
+| --- | ---: | ---: | ---: | ---: |
+| Parallel 2 | 524,288 | 2 | 480 | 262.9 |
+| Parallel 4 | 524,288 | 4 | 480 | 379.5 |
+
+Each profile ran one burst of simultaneous streaming requests for programming
+tips, with one language per request, temperature zero, and thinking disabled.
+Combined throughput is total output tokens divided by elapsed time from
+releasing the requests together to receiving the last completed response.
+That interval includes prompt processing. Strata monitor metrics confirmed
+that all configured slots decoded concurrently. Concurrent requests near the
+context limit remain untested.

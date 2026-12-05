@@ -90,6 +90,8 @@ GitHub CLI installation and separate PAT provisioning are documented in
 [Qwen3.8 Flash Next on dual RTX 3090s](docs/benchmarks/strata-qwen-flash-next.md)
 covers all sixteen Strata 0.2.24 profiles, with load times, expert memory use,
 time to first token, and solo and concurrent throughput.
+[Qwen4 35B-A3B Q4 XL on Strata 0.2.26](docs/benchmarks/strata-qwen-flash-next.md#qwen4-35b-a3b-q4-xl-parallel-serving)
+covers two- and four-stream throughput.
 
 ## AI box restoration
 
