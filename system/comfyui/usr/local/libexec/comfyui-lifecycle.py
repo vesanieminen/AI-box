@@ -59,12 +59,18 @@ def stop(runtime=RUNTIME, url=URL, container=CONTAINER):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('start', 'stop'))
-    parser.add_argument('--v047', action='store_true', help='Use the ComfyUI 0.47.0 container')
+    variants = parser.add_mutually_exclusive_group()
+    variants.add_argument('--v047', action='store_true', help='Use the ComfyUI 0.47.0 container')
+    variants.add_argument('--direct3d-v3', action='store_true', help='Use the Direct3D-V3 container')
     args = parser.parse_args()
     if args.v047:
         container = 'qwen-image-comfyui-v047'
         runtime = RUNTIME.parent.with_name('comfyui-0.47.0') / 'runtime'
         url = 'http://127.0.0.1:8189/local-ai/queue-state'
+    elif args.direct3d_v3:
+        container = 'comfyui-direct3d-v3'
+        runtime = RUNTIME.parent.with_name(container) / 'runtime'
+        url = 'http://127.0.0.1:8190/local-ai/queue-state'
     else:
         container, runtime, url = CONTAINER, RUNTIME, URL
     if args.action == 'start':

@@ -1,0 +1,7 @@
+[
+  ["vae/flux2-vae.safetensors","https://huggingface.co/Comfy-Org/flux2-klein-9B/resolve/1138ce884c8e977cdacacbe779784fec4426bb3f/split_files/vae/flux2-vae.safetensors","868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3"],
+  ["text_encoders/Qwen3-8B-Q6_K.gguf","https://huggingface.co/unsloth/Qwen3-8B-GGUF/resolve/a6adef130ffb23ddaf1a62fec9dced968c9bc482/Qwen3-8B-Q6_K.gguf","0eaec718fdeab0f429dfa0ec481c090388811f5e63785ddb582292f4ef3c3827"],
+  ["loras/ultratex_flux2.safetensors","https://www.modelscope.ai/models/Yibo-Zhang/UltraTex/resolve/02f9f4d33221d50519e659d5de47a6b048ad26b9/flux2/lora/dit_lora.safetensors","3b1915177a81bc2ab43f501355bf39113df0128e6cbc6fedf8b8621d5e06a01c"],
+  ["ultratex/ultratex_flux2_decoder.pt","https://www.modelscope.ai/models/Yibo-Zhang/UltraTex/resolve/02f9f4d33221d50519e659d5de47a6b048ad26b9/flux2/decoder.pt","981dc4c52481687c6da4e6211617615a2b2bcc33456e1953ee6c5478aa00025b"],
+  ["diffusion_models/flux-2-klein-base-9b-Q4_0.gguf","https://huggingface.co/unsloth/FLUX.2-klein-base-9B-GGUF/resolve/62ede6c5d20015b63112603ae59b556ca75f5bc9/flux-2-klein-base-9b-Q4_0.gguf","02d4c2b55b5a6d4aca65eafd0f0eabe8c1e3837391042b6879be04eb99c7e116"]
+]

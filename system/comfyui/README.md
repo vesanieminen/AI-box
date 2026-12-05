@@ -68,6 +68,58 @@ sudo systemctl restart ollama-idle-suspend.service llama-swap.service
 The benchmark script accepts `--route /upstream/comfyui-v047` to target the newer
 container. Store its results in `~/.local/share/comfyui-0.47.0/runtime`.
 
+## Direct3D-V3 preview
+
+The [Direct3D-V3 route](http://192.168.0.181:8000/upstream/comfyui-direct3d-v3/)
+uses the native preview from [ComfyUI PR #18144](https://github.com/Comfy-Org/ComfyUI/pull/18144)
+at commit `59789a7f786c4dcee4926556472810861aee3c90`. The container uses GPU
+0 and the exclusive llama-swap group. The browser route starts it on demand
+and proxies the loopback backend on port 8190. The queue guard drains jobs
+before a GPU handover, and the suspend service checks the same backend.
+
+The [512-stage workflow](workflows/direct3d-v3-512.json) adapts the PR example
+to the authors' public FP32 checkpoint. It takes an aligned coarse mesh and
+front normal map, uses the installed BiRefNet for the foreground mask, and
+saves its output as a GLB in `~/.local/share/comfyui-direct3d-v3/output/3d`.
+The 1024 and 1536 stages are omitted from this sample. The preview has
+passed LAN browser and GPU inference tests. The active deployment adds
+[VecShape and UltraTex](vecshape/README.md), with both a full textured
+cascade and a texture-only workflow available in the workflow browser.
+
+After restoring the base ComfyUI setup, run the following from this directory.
+The model files are kept in the shared read-only library, and the matching
+sample and workflow are kept with the preview's own application data.
+
+```bash
+trial_data="$HOME/.local/share/comfyui-direct3d-v3"
+model_root="$HOME/.local/share/comfyui/models"
+mkdir -p "$trial_data"/{cache,input/3d,output,runtime,temp,user/default/workflows}
+mkdir -p "$model_root"/{diffusion_models,clip_vision}
+cp workflows/direct3d-v3-512.json "$trial_data/user/default/workflows/"
+sample_source=https://raw.githubusercontent.com/DreamTechAI/Direct3D-V3/d18f498943257c430258dca739fa99824a43fb5a/assets
+curl -fL "$sample_source/coarse_meshes/6.obj" -o "$trial_data/input/3d/direct3d_6.obj"
+curl -fL "$sample_source/input_imgs/6_normal.png" -o "$trial_data/input/direct3d_6_normal.png"
+(
+  set -e
+  cd "$model_root"
+  curl -fL --retry 4 -C - 'https://huggingface.co/wushuang98/Direct3D-V3/resolve/eb07ea6f671a7424d365b41ca0119cb981c158b3/shape_transformers_512/model.safetensors?download=true' -o diffusion_models/direct3d_v3_512_fp32.safetensors.part
+  curl -fL --retry 4 -C - 'https://huggingface.co/VAST-AI/TripoSplat/resolve/56a96e603204ec410c4da60c13ea4fa09a2169a9/clip_vision/dino_v3_vit_h.safetensors?download=true' -o clip_vision/dino_v3_vit_h.safetensors.part
+  sha256sum --check <<'EOF'
+31d5817c6b714eb986c2be8c8fec459d4ac3895f0a700d4b7681190ac43059b0  diffusion_models/direct3d_v3_512_fp32.safetensors.part
+a29ef35101a16966972a0d50732a6f3a608ff7cfffb2afa9bbe9007cb842cc53  clip_vision/dino_v3_vit_h.safetensors.part
+EOF
+  mv diffusion_models/direct3d_v3_512_fp32.safetensors{.part,}
+  mv clip_vision/dino_v3_vit_h.safetensors{.part,}
+)
+sudo docker compose -f compose.direct3d-v3.yaml build
+sudo docker compose -f compose.direct3d-v3.yaml create
+sudo install -Dm755 usr/local/libexec/comfyui-lifecycle.py /usr/local/libexec/comfyui-lifecycle.py
+sudo install -Dm755 ../local-ai/usr/local/libexec/ollama-idle-suspend.py /usr/local/libexec/ollama-idle-suspend.py
+sudo install -Dm644 ../local-ai/etc/llama-swap/config.yaml /etc/llama-swap/config.yaml
+sudo llama-swap -config /etc/llama-swap/config.yaml -validate
+sudo systemctl restart ollama-idle-suspend.service llama-swap.service
+```
+
 ## Restore
 
 Docker and NVIDIA Container Toolkit use the existing

@@ -147,6 +147,14 @@
     "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Originals/PixelArtistry_Direct3D_07_Clay_Image.json",
     "sha256": "4364ab124e86bc2450d760afe0ce3b48d208dd8d3142000275187118b59b47e4"
   },
+  ".local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/UltraTex/00_UltraTex_Retexture.json": {
+    "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/UltraTex/00_UltraTex_Retexture.json",
+    "sha256": "ebd3cbbdae91d3760f6b479157bdc7f964e8f75c97b7e7cb0bdb924590ae5832"
+  },
+  ".local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/UltraTex/01_VecShape_Direct3D_UltraTex_1536.json": {
+    "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/UltraTex/01_VecShape_Direct3D_UltraTex_1536.json",
+    "sha256": "18385834f5047e600b5bc5f6d2b18e3b558e1ec45035b584dd6cd78dec0a07a6"
+  },
   ".local/share/comfyui-direct3d-v3/user/default/workflows/Qwen Image 2.1 Edit.json": {
     "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/Qwen Image 2.1 Edit.json",
     "sha256": "c2d60cd5bbffc94a4226d0c54291ac321179642a8721ca1211824d56cca9c219"

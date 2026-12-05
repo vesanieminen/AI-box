@@ -1,0 +1,19 @@
+name: local-image-direct3d-v3
+services:
+  comfyui:
+    extends:
+      file: compose.yaml
+      service: comfyui
+    image: local-ai/comfyui:direct3d-v3-59789a7-cu130
+    build:
+      args:
+        COMFYUI_REF: 59789a7f786c4dcee4926556472810861aee3c90
+        COMFYUI_SHA256: 7f2453e65242c7cab3bdecaa16dff5dda89754a7b408a4480d6e1382c8fcc6fc
+    container_name: comfyui-direct3d-v3
+    devices: !override ["nvidia.com/gpu=0"]
+    command: ["--base-directory", "/data", "--listen", "0.0.0.0", "--port", "8188", "--cuda-device", "0", "--reserve-vram", "1.0", "--offline", "--disable-all-custom-nodes", "--whitelist-custom-nodes", "local_ai_queue_guard"]
+    ports: !override ["127.0.0.1:8190:8188"]
+    volumes: !override
+      - /home/vesanieminen/.local/share/comfyui-direct3d-v3:/data
+      - /home/vesanieminen/.local/share/comfyui/models:/data/models:ro
+      - /home/vesanieminen/Projects/dotfiles/system/comfyui/queue_guard:/data/custom_nodes/local_ai_queue_guard:ro

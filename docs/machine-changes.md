@@ -657,3 +657,12 @@ the official image-edit workflow in ComfyUI 0.47.0 and the Direct3D-V3
 preview. Verified all three published checksums and LAN workflow runs
 with Prompt Enhancer enabled on both routes.
 [Model sources and restoration](../models/qwen-image-2.1-edit.md).
+
+## UltraTex and VecShape in the Direct3D-V3 preview
+
+Installed the headless UltraTex and VecShape container on the existing
+Direct3D-V3 LAN route and verified workflow execution on one RTX 3090.
+UltraTex retextured the repaired dinosaur mesh with zero open boundary
+edges. The bundled viking sample passed the full VecShape, Direct3D-V3
+1536 refinement and UltraTex bake. Both examples exported textured GLBs.
+[Setup, model sources and restore commands](../system/comfyui/vecshape/README.md).

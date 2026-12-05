@@ -103,7 +103,7 @@ def recent_comfy_backend(port):
 
 
 def recent_comfy_request():
-    return max(recent_comfy_backend(port) for port in (8188, 8189))
+    return max(recent_comfy_backend(port) for port in (8188, 8189, 8190))
 
 
 def swap_busy():

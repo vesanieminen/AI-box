@@ -547,6 +547,20 @@
         "ignoreWebsockets": true
       }
     },
+    "comfyui-direct3d-v3": {
+      "name": "Direct3D-V3 mesh refinement (ComfyUI)",
+      "description": "Native Direct3D-V3 preview on one RTX 3090 with queue-safe GPU switching",
+      "cmd": "/usr/bin/python3 /usr/local/libexec/comfyui-lifecycle.py start --direct3d-v3",
+      "cmdStop": "/usr/bin/python3 /usr/local/libexec/comfyui-lifecycle.py stop --direct3d-v3",
+      "proxy": "http://127.0.0.1:8190",
+      "checkEndpoint": "/local-ai/queue-state",
+      "ttl": 0,
+      "unloadTimeout": 86400,
+      "unlisted": true,
+      "compat": {
+        "ignoreWebsockets": true
+      }
+    },
     "qwen3.8-flash-next-iq3-s-028": {
       "name": "Qwen3.8 Flash Next IQ3_S Strata 0.2.8 (256K, Vision)",
       "description": "Strata Terminal 0.2.8 / engine 0.1.54, two RTX 3090 GPUs, MTP4, 262144-token context, GPU vision",
@@ -1489,6 +1503,7 @@
               "deepseek-v4.1-flash-iq2-xs-027",
               "comfyui_auto",
               "comfyui-v047",
+              "comfyui-direct3d-v3",
               "qwen3.8-flash-next-iq3-s-028",
               "deepseek-v4.1-flash-iq2-xs-028",
               "qwen3.8-flash-next-iq3-s-0211",

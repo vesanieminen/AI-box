@@ -15,8 +15,9 @@ RUN apt-get update \
 
 # The default pins ComfyUI v0.43.0. The v0.47.0 Compose file pins its own archive.
 ARG COMFYUI_VERSION=0.43.0
+ARG COMFYUI_REF=refs/tags/v${COMFYUI_VERSION}
 ARG COMFYUI_SHA256=8a496a7d82bd343cafdb2b867857fe8c5140e3cd9ec5cf46c6277ccb7466f202
-ADD --checksum=sha256:${COMFYUI_SHA256} https://github.com/Comfy-Org/ComfyUI/archive/refs/tags/v${COMFYUI_VERSION}.tar.gz /tmp/comfyui.tar.gz
+ADD --checksum=sha256:${COMFYUI_SHA256} https://github.com/Comfy-Org/ComfyUI/archive/${COMFYUI_REF}.tar.gz /tmp/comfyui.tar.gz
 RUN mkdir /opt/comfyui \
     && tar -xzf /tmp/comfyui.tar.gz --strip-components=1 -C /opt/comfyui \
     && python -m venv --system-site-packages /opt/comfyui-venv \
