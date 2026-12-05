@@ -4,6 +4,9 @@
 components and pinned download command. Its on-demand Docker runtime and
 restoration are documented in [ComfyUI](../system/comfyui/README.md).
 
+[Qwen Image 2.1 Edit](qwen-image-2.1-edit.md) records the INT8 editing
+checkpoints, optional prompt enhancer, and official ComfyUI workflow.
+
 [Pixal3D and TRELLIS.2](comfyui-3d.md) records the local image-to-3D
 workflow weights, pinned sources, checksums and restore commands.
 

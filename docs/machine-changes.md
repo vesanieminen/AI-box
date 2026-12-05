@@ -649,3 +649,10 @@ Added the seven original PixelArtistry workflow files and native Linux
 adaptations to the Direct3D-V3 workflow browser. Verified the bundled
 sample through the LAN frontend, including a textured GLB and the clay
 image helper. [Workflow and restore details](../system/comfyui/PIXELARTISTRY.md).
+
+## Qwen Image 2.1 Edit in ComfyUI
+
+Installed the three INT8 ConvRot weights in the shared model library and
+the official image-edit workflow in ComfyUI 0.47.0. Verified all three
+published checksums and a LAN workflow run with Prompt Enhancer enabled.
+[Model sources and restoration](../models/qwen-image-2.1-edit.md).

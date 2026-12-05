@@ -75,6 +75,10 @@
     "source": "dot_local/bin/local-ai-lan-proxy.py",
     "sha256": "0b23bc23e641b565d2d218b4402be1c1b4173846dd7c47cdddca0f309d4c6591"
   },
+  ".local/share/comfyui-0.47.0/user/default/workflows/Qwen Image 2.1 Edit.json": {
+    "source": "dot_local/share/comfyui-0.47.0/user/default/workflows/Qwen Image 2.1 Edit.json",
+    "sha256": "c2d60cd5bbffc94a4226d0c54291ac321179642a8721ca1211824d56cca9c219"
+  },
   ".local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/LICENSE": {
     "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/LICENSE",
     "sha256": "d2009a4b2088d16793e172429e623924ef2941d8e3db1f17dbf831982bb34fbc"
