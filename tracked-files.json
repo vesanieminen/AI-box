@@ -75,6 +75,50 @@
     "source": "dot_local/bin/local-ai-lan-proxy.py",
     "sha256": "0b23bc23e641b565d2d218b4402be1c1b4173846dd7c47cdddca0f309d4c6591"
   },
+  ".local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/LICENSE": {
+    "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/LICENSE",
+    "sha256": "d2009a4b2088d16793e172429e623924ef2941d8e3db1f17dbf831982bb34fbc"
+  },
+  ".local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Linux/01_Default_Textured_512.json": {
+    "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Linux/01_Default_Textured_512.json",
+    "sha256": "a3031846786c6b0758c5e0026c9d062cc9cb88bd97ca29243a5af78302f6e0f0"
+  },
+  ".local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Linux/05_Low_VRAM_512_Geometry.json": {
+    "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Linux/05_Low_VRAM_512_Geometry.json",
+    "sha256": "5594ec476847e8da641eb0df563aa084bf8167b772672043f2d178fe4a717a5e"
+  },
+  ".local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Linux/07_Clay_Image.json": {
+    "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Linux/07_Clay_Image.json",
+    "sha256": "e8a9c13040659e0b04ac84dddbde107256b625ecff1466cd704c64c55d880e0e"
+  },
+  ".local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Originals/PixelArtistry_Direct3D_01_Default.json": {
+    "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Originals/PixelArtistry_Direct3D_01_Default.json",
+    "sha256": "30fb59422fd1f6009b1d7d69747c3ed8a979751cac181187162ec037e1d7e331"
+  },
+  ".local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Originals/PixelArtistry_Direct3D_02_Max_Detail.json": {
+    "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Originals/PixelArtistry_Direct3D_02_Max_Detail.json",
+    "sha256": "5b412254c792c52beb3b2689afec5fd31d6e90526d51237358c4dfdc28b4631d"
+  },
+  ".local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Originals/PixelArtistry_Direct3D_03_Multiview.json": {
+    "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Originals/PixelArtistry_Direct3D_03_Multiview.json",
+    "sha256": "4f2ea1439bfd069ce79d7890012273d6aec38b51b9b82b120018abb84e8e3d07"
+  },
+  ".local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Originals/PixelArtistry_Direct3D_04_Low_Poly.json": {
+    "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Originals/PixelArtistry_Direct3D_04_Low_Poly.json",
+    "sha256": "033994b186d21cdbe86dd5f2f8e7f0fbff617d4427e29f6d763da3db67c42fda"
+  },
+  ".local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Originals/PixelArtistry_Direct3D_05_Low_VRAM.json": {
+    "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Originals/PixelArtistry_Direct3D_05_Low_VRAM.json",
+    "sha256": "39ac9bb36088c31d49b8bd462df1ca876f50152c4e5161d7dfbcd2080c3864b9"
+  },
+  ".local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Originals/PixelArtistry_Direct3D_06_Your_Mesh.json": {
+    "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Originals/PixelArtistry_Direct3D_06_Your_Mesh.json",
+    "sha256": "aff2fcff31b6018c515d11bb581905d57befe4ab96e6466395db17fb27757c78"
+  },
+  ".local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Originals/PixelArtistry_Direct3D_07_Clay_Image.json": {
+    "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Originals/PixelArtistry_Direct3D_07_Clay_Image.json",
+    "sha256": "4364ab124e86bc2450d760afe0ce3b48d208dd8d3142000275187118b59b47e4"
+  },
   ".local/share/ollama/Qwen38-3090.Modelfile": {
     "source": "dot_local/share/ollama/Qwen38-3090.Modelfile",
     "sha256": "d8c7cf6846cae2eb5e0d5b85b141a08c18f85591fa6b7044d8d072b641bb693f"

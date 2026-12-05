@@ -642,3 +642,10 @@ The Strata Parallel 2 and Parallel 4 profiles are registered with 512K per
 slot. Both passed concurrent decode, vision, LAN UI and monitor checks.
 
 [Q8 XL restore and verification](../system/local-ai/README.md#qwen4-35b-a3b-q8-xl)
+
+## PixelArtistry workflows in ComfyUI
+
+Added the seven original PixelArtistry workflow files and native Linux
+adaptations to the Direct3D-V3 workflow browser. Verified the bundled
+sample through the LAN frontend, including a textured GLB and the clay
+image helper. [Workflow and restore details](../system/comfyui/PIXELARTISTRY.md).
