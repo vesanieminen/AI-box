@@ -67,7 +67,7 @@ run the template as shipped.
     fi
   done <<'CHECKSUM'
 d888e9396587a3fd4ad500bbf5988fed0f7ba60ffa71628c29fced78bece3ac6  portrait_model_denim.png
-f2816db769d92a8c22117a3a1f91d5f0066b9413426e3153d081a6ef3d04417a  clothing_light_blue_denim_shirt.png
+5f8d348aa0079922743e53ab687ba5661c57696d373a0113cc61dae9a36761a3  clothing_light_blue_denim_shirt.png
 CHECKSUM
 )
 ```
