@@ -143,6 +143,10 @@
     "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Originals/PixelArtistry_Direct3D_07_Clay_Image.json",
     "sha256": "4364ab124e86bc2450d760afe0ce3b48d208dd8d3142000275187118b59b47e4"
   },
+  ".local/share/comfyui-direct3d-v3/user/default/workflows/Qwen Image 2.1 Edit.json": {
+    "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/Qwen Image 2.1 Edit.json",
+    "sha256": "c2d60cd5bbffc94a4226d0c54291ac321179642a8721ca1211824d56cca9c219"
+  },
   ".local/share/ollama/Qwen38-3090.Modelfile": {
     "source": "dot_local/share/ollama/Qwen38-3090.Modelfile",
     "sha256": "d8c7cf6846cae2eb5e0d5b85b141a08c18f85591fa6b7044d8d072b641bb693f"

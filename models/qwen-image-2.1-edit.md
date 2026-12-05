@@ -1,6 +1,7 @@
 # Qwen Image 2.1 Edit in ComfyUI
 
-Open [ComfyUI 0.47.0](http://192.168.0.181:8000/upstream/comfyui-v047/)
+Open [ComfyUI 0.47.0](http://192.168.0.181:8000/upstream/comfyui-v047/) or the
+[Direct3D-V3 preview](http://192.168.0.181:8000/upstream/comfyui-direct3d-v3/)
 and select **Workflows → Qwen Image 2.1 Edit**. The official template uses
 the INT8 ConvRot diffusion model and Qwen3-VL text encoder. Its optional
 **Prompt Enhancer** uses the Qwen 3.5 image-edit encoder. It reuses the
@@ -51,6 +52,7 @@ run the template as shipped.
 ```bash
 (
   set -e
+  # Use comfyui-direct3d-v3 here for the Direct3D-V3 preview.
   input_dir="$HOME/.local/share/comfyui-0.47.0/input"
   source_url='https://raw.githubusercontent.com/Comfy-Org/workflow_templates/332f91f2ffd7a22f69fe3fd253d3c9244e905d83/input'
   mkdir -p "$input_dir"
@@ -75,3 +77,6 @@ CHECKSUM
 ComfyUI 0.47.0 listed all three INT8 files and the existing VAE through
 the LAN route. The bundled two-image example completed in 47 seconds with
 Prompt Enhancer enabled and wrote an 896 × 1152 PNG.
+The same sample passed on the Direct3D-V3 preview in 55 seconds on one
+RTX 3090, also with Prompt Enhancer enabled. Both routes use the same
+shared weights.

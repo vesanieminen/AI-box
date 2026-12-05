@@ -653,6 +653,7 @@ image helper. [Workflow and restore details](../system/comfyui/PIXELARTISTRY.md)
 ## Qwen Image 2.1 Edit in ComfyUI
 
 Installed the three INT8 ConvRot weights in the shared model library and
-the official image-edit workflow in ComfyUI 0.47.0. Verified all three
-published checksums and a LAN workflow run with Prompt Enhancer enabled.
+the official image-edit workflow in ComfyUI 0.47.0 and the Direct3D-V3
+preview. Verified all three published checksums and LAN workflow runs
+with Prompt Enhancer enabled on both routes.
 [Model sources and restoration](../models/qwen-image-2.1-edit.md).
