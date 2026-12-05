@@ -9,6 +9,19 @@ Monitor tab use
 The backend binds to loopback port 5870 and joins the exclusive GPU group
 and the suspend guard.
 
+The Parallel 2 and Parallel 4 profiles reuse the same checkpoint, vision
+projector, and MTP weights. Each slot has a 524,288-token context with INT8 KV.
+Both profiles enable Strata's pipelined concurrency and use the exclusive GPU
+group and suspend guard.
+
+| llama-swap selector ID | Slots | Backend port |
+|---|---:|---:|
+| `qwen4-35b-a3b-q4-xl-strata-0226-p2` | 2 | 5873 |
+| `qwen4-35b-a3b-q4-xl-strata-0226-p4` | 4 | 5874 |
+
+Both profiles expose the web UI and Monitor at
+`http://192.168.0.181:8000/upstream/<selector-id>/`.
+
 ## Restore
 
 Restore the two Strata packages in [the release manifest](strata-0.2.26.json)
@@ -63,7 +76,7 @@ PY
 )
 ```
 
-Apply the captured profile with Chezmoi and restore the llama-swap
+Apply the captured profiles with Chezmoi and restore the llama-swap
 configuration and suspend guard from the
 [local AI instructions](README.md#qwen4-35b-a3b-q8-xl).
 
@@ -81,3 +94,11 @@ with a browser Origin header. One request with 9,972 prompt tokens and
 240 generated tokens reported 5,543 prompt tokens/s and 215 decode tokens/s.
 MTP accepted 99 of 120 draft tokens during that request. A prompt near the
 configured context limit remains untested.
+
+Both parallel profiles reported their configured slot counts, active MTP, and
+all 10,240 expert slots in VRAM. A timed burst of 480 output tokens per request
+reached 263 tokens/s combined on Parallel 2 and 380 tokens/s on Parallel 4.
+Monitor metrics showed every slot decoding concurrently. Each profile passed
+image identification and served its LAN UI, all 17 static assets, and monitor
+metrics with a browser Origin header. The suspend guard detected traffic on
+both backend ports. Concurrent requests near the context limit remain untested.

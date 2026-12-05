@@ -638,4 +638,7 @@ exclusive GPU group and suspend guard. Verified text and image requests on
 Strata, including its LAN UI, assets and monitor, and verified image input on
 Q8 XL. [Strata restore and verification](../system/local-ai/strata-0.2.26.md)
 
+The Strata Parallel 2 and Parallel 4 profiles are registered with 512K per
+slot. Both passed concurrent decode, vision, LAN UI and monitor checks.
+
 [Q8 XL restore and verification](../system/local-ai/README.md#qwen4-35b-a3b-q8-xl)

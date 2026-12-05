@@ -239,6 +239,14 @@
     "source": "dot_local/share/strata-0.2.24/config/ud-q6-k-xl.json",
     "sha256": "a5a32878f37fd20de2e6a725147a88d96ca8ce099b4f91fdf60d6c88addd752c"
   },
+  ".local/share/strata-0.2.26/config/qwen4-q4-xl-p2.json": {
+    "source": "dot_local/share/strata-0.2.26/config/qwen4-q4-xl-p2.json",
+    "sha256": "ace83809106da8ddae933571173a062ca8c1815e2d4d3f1f7660cde039138d53"
+  },
+  ".local/share/strata-0.2.26/config/qwen4-q4-xl-p4.json": {
+    "source": "dot_local/share/strata-0.2.26/config/qwen4-q4-xl-p4.json",
+    "sha256": "ef155ef024c34777da71fc8f56915f5ffdf1add68501c4455b9cb786ea3bdd93"
+  },
   ".local/share/strata-0.2.26/config/qwen4-q4-xl.json": {
     "source": "dot_local/share/strata-0.2.26/config/qwen4-q4-xl.json",
     "sha256": "42a13bef4c44e5f2e9e151ffa5bc16afe04b4d39486db26dfe8ce8337dd4934d"

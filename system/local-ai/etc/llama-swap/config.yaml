@@ -278,6 +278,46 @@
         ]
       }
     },
+    "qwen4-35b-a3b-q4-xl-strata-0226-p2": {
+      "name": "Qwen4 35B-A3B Q4 XL Strata 0.2.26 (Parallel 2, 512K)",
+      "description": "2 concurrent slots with INT8 KV cache, on both RTX 3090s, with MTP and vision.",
+      "cmd": "/usr/bin/prlimit --memlock=unlimited -- /usr/bin/setpriv --reuid=vesanieminen --regid=vesanieminen --init-groups --reset-env /home/vesanieminen/.local/share/strata-0.2.26/terminal/python/bin/python3 -u /home/vesanieminen/.local/share/strata-0.2.26/terminal/serve/server.py --engine strata --config /home/vesanieminen/.local/share/strata-0.2.26/config/qwen4-q4-xl-p2.json --host 127.0.0.1 --port 5873",
+      "proxy": "http://127.0.0.1:5873",
+      "checkEndpoint": "/health",
+      "useModelName": "qwen4-35b-a3b-ud-q4_k_xl",
+      "ttl": 0,
+      "unloadTimeout": 150,
+      "capabilities": {
+        "context": 524288,
+        "in": [
+          "text",
+          "image"
+        ],
+        "out": [
+          "text"
+        ]
+      }
+    },
+    "qwen4-35b-a3b-q4-xl-strata-0226-p4": {
+      "name": "Qwen4 35B-A3B Q4 XL Strata 0.2.26 (Parallel 4, 512K)",
+      "description": "4 concurrent slots with INT8 KV cache, on both RTX 3090s, with MTP and vision.",
+      "cmd": "/usr/bin/prlimit --memlock=unlimited -- /usr/bin/setpriv --reuid=vesanieminen --regid=vesanieminen --init-groups --reset-env /home/vesanieminen/.local/share/strata-0.2.26/terminal/python/bin/python3 -u /home/vesanieminen/.local/share/strata-0.2.26/terminal/serve/server.py --engine strata --config /home/vesanieminen/.local/share/strata-0.2.26/config/qwen4-q4-xl-p4.json --host 127.0.0.1 --port 5874",
+      "proxy": "http://127.0.0.1:5874",
+      "checkEndpoint": "/health",
+      "useModelName": "qwen4-35b-a3b-ud-q4_k_xl",
+      "ttl": 0,
+      "unloadTimeout": 150,
+      "capabilities": {
+        "context": 524288,
+        "in": [
+          "text",
+          "image"
+        ],
+        "out": [
+          "text"
+        ]
+      }
+    },
     "qwen4-35b-a3b-q4-xl-strata-0226": {
       "name": "Qwen4 35B-A3B Q4 XL Strata 0.2.26 (512K)",
       "description": "Unsloth UD-Q4_K_XL on Strata's Qwen4 CUDA engine across both RTX 3090s, with INT8 KV cache.",
@@ -1436,6 +1476,8 @@
               "qwen4-35b-a3b-q6-xl",
               "qwen4-35b-a3b-q8-xl",
               "qwen4-35b-a3b-q4-xl-strata-0226",
+              "qwen4-35b-a3b-q4-xl-strata-0226-p2",
+              "qwen4-35b-a3b-q4-xl-strata-0226-p4",
               "qwen4-35b-a3b-vllm-fp8",
               "qwen4-35b-a3b-vllm-w4a16",
               "qwen4-35b-a3b-vllm-w4a16-dflash2",

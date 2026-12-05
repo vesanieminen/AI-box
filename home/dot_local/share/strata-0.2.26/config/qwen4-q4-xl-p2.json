@@ -1,0 +1,66 @@
+{
+  "exe": "/home/vesanieminen/.local/share/strata-0.2.26/engine/0.1.74-linux-x86_64-cuda-cuda13/strata",
+  "args": [
+    "--pack",
+    "/mnt/data/models/qwen4-35b-a3b/strata-0.2.26-q4-xl/pack",
+    "--native",
+    "/mnt/data/models/qwen4-35b-a3b/strata-0.2.26-q4-xl/trunk40.gguf",
+    "--native-dense-gguf",
+    "/mnt/data/models/qwen4-35b-a3b/strata-0.2.26-q4-xl/trunk40.gguf",
+    "--ple-gguf",
+    "/mnt/data/models/qwen4-35b-a3b/strata-0.2.26-q4-xl/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+    "--expert-profile",
+    "/mnt/data/models/qwen4-35b-a3b/strata-0.2.26-q4-xl/expert-profile-40x256.bin",
+    "--expert-cache",
+    "auto",
+    "--prefill",
+    "4096",
+    "--vram-reserve-mib",
+    "512",
+    "--kv",
+    "int8",
+    "--vision",
+    "--spec",
+    "2",
+    "--max-context",
+    "524288",
+    "--kv-resident",
+    "32768"
+  ],
+  "cwd": "/home/vesanieminen/.local/share/strata-0.2.26/terminal",
+  "lib_dirs": [
+    "/home/vesanieminen/.local/share/strata-0.2.26/engine/0.1.74-linux-x86_64-cuda-cuda13"
+  ],
+  "tokenizer": "/mnt/data/models/qwen4-35b-a3b/strata-0.2.26-q4-xl/pack/tokenizer",
+  "model_name": "qwen4-35b-a3b-ud-q4_k_xl",
+  "arch": "qwen4exp_q4_lite",
+  "host": "127.0.0.1",
+  "port": 5873,
+  "log": "/home/vesanieminen/.local/share/strata-0.2.26/runtime/q4-xl-p2-engine.log",
+  "gpu": [
+    0,
+    1
+  ],
+  "gpus_asked": true,
+  "layer_split": "auto",
+  "drafting": "off",
+  "effort": "off",
+  "thinking": "off",
+  "open_browser": false,
+  "env": {
+    "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+    "STRATA_PIPED_CONCURRENT": "1"
+  },
+  "vision": {
+    "exe": "/home/vesanieminen/.local/share/strata-0.2.26/engine/0.1.74-linux-x86_64-cuda-cuda13/strata-vision",
+    "mmproj": "/mnt/data/models/qwen4-35b-a3b/gguf/mmproj-BF16.gguf",
+    "model": "/mnt/data/models/qwen4-35b-a3b/strata-0.2.26-q4-xl/trunk40.gguf",
+    "gpu": false,
+    "max_tokens": 1024,
+    "threads": 8
+  },
+  "qwen4_mtp": "/mnt/data/models/qwen4-35b-a3b/strata-0.2.26-q4-xl/mtp-rt",
+  "qwen4_mtp_mode": "auto",
+  "qwen4_mtp_spec": 2,
+  "parallel": 2
+}
