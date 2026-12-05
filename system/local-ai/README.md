@@ -1105,3 +1105,39 @@ completed at 633 tokens/s combined, compared with 596 tokens/s using MTP on
 the same prompts. The model retrieved a passphrase from a 259,998-token
 prompt in 30.5 seconds. LAN-proxied metrics returned HTTP 200 with a browser
 Origin header.
+
+## Qwen4 35B-A3B Q8 XL
+
+The `qwen4-35b-a3b-q8-xl` route uses the pinned llama.cpp CUDA image on both
+RTX 3090s, a 131,072-token context with FP16 KV, and the BF16 vision projector.
+The Q8 n-gram lookup table resides in host RAM and is shared with Q6 XL on
+disk. The exclusive GPU group and suspend guard cover loopback port 5872.
+
+Restore the Q8 XL main shard from the
+[pinned Unsloth release](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/85a51187d937d87d799be9a10fa30732ee31432c/UD-Q8_K_XL).
+Reuse the projector and Q8 n-gram assets from the Q6 XL instructions.
+
+```bash
+model_dir=/mnt/data/models/qwen4-35b-a3b/gguf
+name=Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf
+source_url=https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/85a51187d937d87d799be9a10fa30732ee31432c
+mkdir -p "$model_dir"
+curl -fL -C - -o "$model_dir/$name" "$source_url/UD-Q8_K_XL/$name"
+(cd "$model_dir" && sha256sum --check <<'CHECKSUMS'
+fd55f4db710a8b485d1cbc9fdf251e3e66291c23b97c7215cd97f327687fa9c7  Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf
+CHECKSUMS
+)
+sudo docker compose -f system/local-ai/compose.yaml create --force-recreate qwen4-35b-a3b-q8-xl
+llama-swap -config system/local-ai/etc/llama-swap/config.yaml -validate
+sudo install -Dm644 system/local-ai/etc/llama-swap/config.yaml /etc/llama-swap/config.yaml
+sudo install -Dm755 system/local-ai/usr/local/libexec/ollama-idle-suspend.py /usr/local/libexec/ollama-idle-suspend.py
+sudo systemctl kill --kill-whom=main --signal=HUP llama-swap.service
+sudo systemctl restart ollama-idle-suspend.service
+```
+
+The live LAN API identified a red image, and the backend reported vision
+enabled and a 131,072-token context. A prompt near the context limit remains
+untested.
+
+[Qwen4 Q4 XL on Strata 0.2.26](strata-0.2.26.md) documents the separate
+native Strata route and its LAN UI.

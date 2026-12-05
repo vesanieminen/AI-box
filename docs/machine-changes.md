@@ -630,3 +630,12 @@ Qwen4 vLLM overlay. Verified draft acceptance, four concurrent coding requests,
 a near-limit prompt, LAN-proxied metrics, and Prefill and Decode rates for
 both streaming and non-streaming requests.
 [DFlash2 restore and verification](../system/local-ai/README.md#dflash2-profile).
+
+## Qwen4 35B-A3B Q4 XL and Q8 XL
+
+Registered the Strata 0.2.26 Q4 XL and llama.cpp Q8 XL profiles in the
+exclusive GPU group and suspend guard. Verified text and image requests on
+Strata, including its LAN UI, assets and monitor, and verified image input on
+Q8 XL. [Strata restore and verification](../system/local-ai/strata-0.2.26.md)
+
+[Q8 XL restore and verification](../system/local-ai/README.md#qwen4-35b-a3b-q8-xl)

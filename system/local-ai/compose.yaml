@@ -1145,6 +1145,70 @@
         "${AI_HOME:-/home/vesanieminen}/.local/share/vllm/cache/huggingface:/cache/huggingface"
       ]
     },
+    "qwen4-35b-a3b-q8-xl": {
+      "image": "ghcr.io/ggml-org/llama.cpp@sha256:aeea46f3c9140f5d63c15a17a3386499980b60ad993b683a562a48417b037085",
+      "container_name": "qwen4-35b-a3b-q8-xl-swap",
+      "user": "1000:1000",
+      "init": true,
+      "network_mode": "host",
+      "devices": [
+        "nvidia.com/gpu=all"
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "restart": "no",
+      "command": [
+        "--model",
+        "/models/Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf",
+        "--mmproj",
+        "/models/mmproj-BF16.gguf",
+        "--ple",
+        "/models/Qwen4-35B-A3B-engram-Q8_0.gguf_file",
+        "--alias",
+        "qwen4-35b-a3b-q8-xl",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "5872",
+        "--n-gpu-layers",
+        "all",
+        "--split-mode",
+        "layer",
+        "--tensor-split",
+        "1,1",
+        "--override-tensor",
+        "per_layer_token_embd=CPU",
+        "--lazy-mode",
+        "off",
+        "--ctx-size",
+        "131072",
+        "--parallel",
+        "1",
+        "--cache-type-k",
+        "f16",
+        "--cache-type-v",
+        "f16",
+        "--flash-attn",
+        "on",
+        "--jinja",
+        "--metrics"
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/mnt/data/models/qwen4-35b-a3b/gguf",
+          "target": "/models",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ]
+    },
     "qwen4-35b-a3b-q6-xl": {
       "image": "ghcr.io/ggml-org/llama.cpp@sha256:aeea46f3c9140f5d63c15a17a3386499980b60ad993b683a562a48417b037085",
       "container_name": "qwen4-35b-a3b-q6-xl-swap",
