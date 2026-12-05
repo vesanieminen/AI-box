@@ -115,6 +115,10 @@
     "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Linux/07_Clay_Image.json",
     "sha256": "e8a9c13040659e0b04ac84dddbde107256b625ecff1466cd704c64c55d880e0e"
   },
+  ".local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Linux/07_Clay_Image_INT8.json": {
+    "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Linux/07_Clay_Image_INT8.json",
+    "sha256": "0c535c95e2a553afc94eb39ab7d8dfbb2040ad0af84309f72a392091f97cadbc"
+  },
   ".local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Originals/PixelArtistry_Direct3D_01_Default.json": {
     "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Originals/PixelArtistry_Direct3D_01_Default.json",
     "sha256": "30fb59422fd1f6009b1d7d69747c3ed8a979751cac181187162ec037e1d7e331"

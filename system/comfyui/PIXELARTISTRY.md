@@ -34,6 +34,11 @@ The upstream MIT license is captured with the workflows.
 - **07 Clay Image** uses the installed BF16 Qwen Image 2.1 weights and the
   author's clay prompt. Upload the source image, run the workflow, and use
   the resulting PNG as the matching clay image in a geometry workflow.
+- **07 Clay Image INT8** uses the Windows workflow’s original Qwen Image
+  2.1 INT8 denoiser and Qwen3-VL INT8 encoder, with the original prompt
+  and sampler. It reuses weights from the
+  [Qwen Image 2.1 Edit installation](../../models/qwen-image-2.1-edit.md).
+  The viking sample passed on the Direct3D-V3 preview.
 
 The native workflows combine the upstream graphs with
 [ComfyUI's Direct3D-V3 preview](https://github.com/Comfy-Org/ComfyUI/pull/18144)
