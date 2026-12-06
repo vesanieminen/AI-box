@@ -82,9 +82,9 @@ to the authors' public FP32 checkpoint. It takes an aligned coarse mesh and
 front normal map, uses the installed BiRefNet for the foreground mask, and
 saves its output as a GLB in `~/.local/share/comfyui-direct3d-v3/output/3d`.
 The 1024 and 1536 stages are omitted from this sample. The preview has
-passed LAN browser and GPU inference tests. The active deployment adds
-[VecShape and UltraTex](vecshape/README.md), with both a full textured
-cascade and a texture-only workflow available in the workflow browser.
+passed LAN browser and GPU inference tests. The active deployment includes
+[VecShape and UltraTex](vecshape/README.md) for textured generation and
+[SkinToken](skintoken/README.md) for automatic rigging of exported GLBs.
 
 After restoring the base ComfyUI setup, run the following from this directory.
 The model files are kept in the shared read-only library, and the matching

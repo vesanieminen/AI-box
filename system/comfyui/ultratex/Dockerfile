@@ -69,3 +69,26 @@ RUN mkdir -p /opt/ultratex-nodes/VecShape-ComfyUI-nodes \
     && rm /tmp/vecshape.tar.gz
 
 USER 1000:1000
+
+FROM vecshape AS skintoken
+
+USER root
+ADD --checksum=sha256:ae02f00c2bf77bd4bebbf2cae567a342f1e278f2196502f2af1ffbfb90c3a550 https://codeload.github.com/Rizzlord/ComfyUI-SkinToken/tar.gz/4a83157322d222b2e8e0f05acc9dff0daae567ce /tmp/skintoken.tar.gz
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libice6 libsm6 libx11-6 libxext6 libxfixes3 libxi6 libxkbcommon0 libxrender1 xz-utils \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /opt/ultratex-nodes/ComfyUI-SkinToken /opt/blender \
+    && tar -xzf /tmp/skintoken.tar.gz --strip-components=1 -C /opt/ultratex-nodes/ComfyUI-SkinToken \
+    && /opt/comfyui-venv/bin/python -m pip install --no-cache-dir 'torch==2.13.0' 'numpy>=2,<3' 'trimesh==4.9.0' 'diffusers==0.37.1' \
+        -r /opt/ultratex-nodes/ComfyUI-SkinToken/requirements.txt \
+    && rm /tmp/skintoken.tar.gz
+
+RUN --mount=type=bind,from=skintoken_blender,source=blender-5.3.0-linux-x64.tar.xz,target=/tmp/blender.tar.xz \
+    printf '%s  %s\n' dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05 /tmp/blender.tar.xz | sha256sum --check \
+    && tar -xJf /tmp/blender.tar.xz --strip-components=1 -C /opt/blender \
+    && /opt/blender/blender --background --factory-startup --version
+
+COPY skintoken_io /opt/ultratex-nodes/local_ai_skintoken_io
+ENV SKINTOKEN_BLENDER_BIN=/opt/blender/blender \
+    SKINTOKEN_FORCE_HEADLESS=1
+USER 1000:1000

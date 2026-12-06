@@ -50,7 +50,7 @@ sudo docker compose -f compose.direct3d-v3.yaml \
   -f compose.direct3d-v3.ultratex.yaml build
 ```
 
-On this machine the [combined VecShape image](../vecshape/README.md) is the
-active deployment. The texture-only workflow was tested from the LAN browser
+The [active SkinToken image](../skintoken/README.md) includes the
+[combined VecShape and UltraTex runtime](../vecshape/README.md). The texture-only workflow was tested from the LAN browser
 on an RTX 3090. The exported GLB has an embedded texture and the same 299,886
 triangles and zero open boundary edges as the repaired input mesh.

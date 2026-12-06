@@ -668,3 +668,11 @@ low-poly dinosaur passed at 19,992 triangles without open boundary or
 non-manifold edges. The texture-only workflow also passed on the
 existing repaired mesh.
 [Setup, model sources and restore commands](../system/comfyui/vecshape/README.md).
+
+## SkinToken automatic rigging in ComfyUI
+
+Added SkinToken and headless Blender 5.3.0 to the Direct3D-V3 preview.
+The dinosaur test exported 57 predicted joints, normalized skin weights,
+and the same 19,992 triangles and embedded color texture. Verified the
+workflow and GLB download through the LAN frontend.
+[Setup and model provenance](../system/comfyui/skintoken/README.md).

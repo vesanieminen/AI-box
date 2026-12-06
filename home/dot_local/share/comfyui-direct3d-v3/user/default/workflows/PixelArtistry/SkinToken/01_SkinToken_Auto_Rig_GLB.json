@@ -1,0 +1,342 @@
+{
+  "last_node_id": 4,
+  "last_link_id": 3,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Load3D",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        300,
+        600
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": null
+        },
+        {
+          "name": "mesh_path",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "normal",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "camera_info",
+          "type": "LOAD3D_CAMERA",
+          "links": null
+        },
+        {
+          "name": "recording_video",
+          "type": "VIDEO",
+          "links": null
+        },
+        {
+          "name": "model_3d",
+          "type": "FILE_3D",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "model_3d_info",
+          "type": "LOAD3D_MODEL_INFO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Resource Folder": "",
+        "Node name for S&R": "Load3D",
+        "Camera Config": {
+          "cameraType": "perspective",
+          "fov": 35,
+          "hasCustomUp": false,
+          "state": {
+            "position": {
+              "x": 2.532960772514344,
+              "y": 1.9456093907356258,
+              "z": 2.5369184762239465
+            },
+            "target": {
+              "x": -0.02451455593109131,
+              "y": -0.01933819055557251,
+              "z": -0.020556852221488953
+            },
+            "zoom": 1,
+            "cameraType": "perspective",
+            "quaternion": {
+              "x": -0.22752845777722128,
+              "y": 0.37089677683664624,
+              "z": 0.09424537303715917,
+              "w": 0.8954240288794985
+            },
+            "fov": 35,
+            "aspect": 1,
+            "near": 0.01,
+            "far": 10000,
+            "frustum": {
+              "left": -5,
+              "right": 5,
+              "top": 5,
+              "bottom": -5
+            }
+          }
+        },
+        "Light Config": {
+          "intensity": 3,
+          "hdri": {
+            "enabled": false,
+            "hdriPath": "",
+            "showAsBackground": false,
+            "intensity": 1
+          }
+        },
+        "Scene Config": {
+          "showGrid": true,
+          "backgroundColor": "#282828",
+          "backgroundImage": "",
+          "backgroundRenderMode": "tiled",
+          "models": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "quaternion": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "scale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              }
+            }
+          ]
+        }
+      },
+      "widgets_values": [
+        "none",
+        "upload3dmodel",
+        "uploadExtraResources",
+        "clear",
+        "",
+        1024,
+        1024
+      ],
+      "widgets_values_named": {
+        "model_file": "none",
+        "upload 3d model": "upload3dmodel",
+        "upload extra resources": "uploadExtraResources",
+        "clear": "clear",
+        "image": "",
+        "width": 1024,
+        "height": 1024
+      },
+      "title": "Select a textured GLB"
+    },
+    {
+      "id": 2,
+      "type": "LocalSkinTokenLoadMesh",
+      "pos": [
+        350,
+        60
+      ],
+      "size": [
+        250,
+        58
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_3d",
+          "type": "FILE_3D",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "TRIMESH",
+          "type": "TRIMESH",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LocalSkinTokenLoadMesh"
+      }
+    },
+    {
+      "id": 3,
+      "type": "SkinTokenRigTrimesh",
+      "pos": [
+        650,
+        0
+      ],
+      "size": [
+        350,
+        460
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "trimesh",
+          "type": "TRIMESH",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "trimesh",
+          "type": "TRIMESH",
+          "links": null
+        },
+        {
+          "name": "rigged_path",
+          "type": "STRING",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "asset",
+          "type": "SKINTOKEN_ASSET",
+          "links": null
+        },
+        {
+          "name": "backend",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SkinTokenRigTrimesh"
+      },
+      "widgets_values": [
+        "experiments/articulation_xl_quantization_256_token_4/grpo_1400.ckpt",
+        "auto",
+        true,
+        "3d/SkinToken/rigged",
+        "glb",
+        true,
+        false,
+        4,
+        false,
+        55.0,
+        "Keep model names",
+        5,
+        0.95,
+        1.0,
+        2.0,
+        10
+      ],
+      "widgets_values_named": {
+        "ckpt_name": "experiments/articulation_xl_quantization_256_token_4/grpo_1400.ckpt",
+        "device": "auto",
+        "save_file": true,
+        "filename_prefix": "3d/SkinToken/rigged",
+        "file_format": "glb",
+        "use_transfer": true,
+        "use_postprocess": false,
+        "group_per_vertex": 4,
+        "bottom_center_origin": false,
+        "smooth_angle": 55.0,
+        "skeleton_template": "Keep model names",
+        "top_k": 5,
+        "top_p": 0.95,
+        "temperature": 1.0,
+        "repetition_penalty": 2.0,
+        "num_beams": 10
+      }
+    },
+    {
+      "id": 4,
+      "type": "LocalSkinTokenResult",
+      "pos": [
+        1050,
+        0
+      ],
+      "size": [
+        380,
+        450
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "rigged_path",
+          "type": "STRING",
+          "link": 3
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "LocalSkinTokenResult"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      6,
+      2,
+      0,
+      "FILE_3D"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "TRIMESH"
+    ],
+    [
+      3,
+      3,
+      1,
+      4,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.75,
+      "offset": [
+        100,
+        100
+      ]
+    }
+  },
+  "version": 0.4
+}

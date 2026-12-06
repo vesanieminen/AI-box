@@ -147,6 +147,10 @@
     "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/Originals/PixelArtistry_Direct3D_07_Clay_Image.json",
     "sha256": "4364ab124e86bc2450d760afe0ce3b48d208dd8d3142000275187118b59b47e4"
   },
+  ".local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/SkinToken/01_SkinToken_Auto_Rig_GLB.json": {
+    "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/SkinToken/01_SkinToken_Auto_Rig_GLB.json",
+    "sha256": "20b5908ba48cb74e26f5bb1877faa2993ad9c3e57d3b1da8fffefab107d9fca6"
+  },
   ".local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/UltraTex/00_UltraTex_Retexture.json": {
     "source": "dot_local/share/comfyui-direct3d-v3/user/default/workflows/PixelArtistry/UltraTex/00_UltraTex_Retexture.json",
     "sha256": "ebd3cbbdae91d3760f6b479157bdc7f964e8f75c97b7e7cb0bdb924590ae5832"

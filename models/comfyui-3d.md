@@ -113,5 +113,6 @@ CHECKSUM
 ```
 
 The checkpoints and tokenizer match the published SHA-256 values. The
-remaining Qwen files match their pinned Git blob IDs. ComfyUI node
-installation and textured GLB rigging/export validation are pending.
+remaining Qwen files match their pinned Git blob IDs. The Direct3D-V3
+preview used all seven files to rig and export a textured GLB offline.
+[SkinToken workflow and runtime setup](../system/comfyui/skintoken/README.md).

@@ -1,0 +1,30 @@
+services:
+  comfyui:
+    image: local-ai/comfyui:direct3d-v3-59789a7-skintoken
+    build: !override
+      context: ./ultratex
+      target: skintoken
+      additional_contexts:
+        skintoken_blender: ${SKINTOKEN_BLENDER_CONTEXT:-/home/vesanieminen/.cache/skintoken/blender}
+    command:
+      - --base-directory
+      - /data
+      - --listen
+      - 0.0.0.0
+      - --port
+      - "8188"
+      - --cuda-device
+      - "0"
+      - --reserve-vram
+      - "1.0"
+      - --extra-model-paths-config
+      - /opt/ultratex-extra-model-paths.yaml
+      - --offline
+      - --disable-all-custom-nodes
+      - --whitelist-custom-nodes
+      - local_ai_queue_guard
+      - comfyui_ultratex_modular
+      - ComfyUI-GGUF
+      - VecShape-ComfyUI-nodes
+      - ComfyUI-SkinToken
+      - local_ai_skintoken_io
