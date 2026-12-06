@@ -676,3 +676,11 @@ The dinosaur test exported 57 predicted joints, normalized skin weights,
 and the same 19,992 triangles and embedded color texture. Verified the
 workflow and GLB download through the LAN frontend.
 [Setup and model provenance](../system/comfyui/skintoken/README.md).
+
+## UniMate skeletal animation in ComfyUI
+
+Added UniMate to the Direct3D-V3 preview using the existing GPU queue and
+headless Blender. The saved T-Rex workflow reuses the reviewed joint
+annotation. Verified rig preparation, sampling, Preview 3D, and GLB
+download through the LAN route. The walk clip retained 57 joints,
+19,992 triangles and the embedded texture. [Setup and pinned model sources](../system/comfyui/unimate/README.md).

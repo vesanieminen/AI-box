@@ -83,8 +83,9 @@ front normal map, uses the installed BiRefNet for the foreground mask, and
 saves its output as a GLB in `~/.local/share/comfyui-direct3d-v3/output/3d`.
 The 1024 and 1536 stages are omitted from this sample. The preview has
 passed LAN browser and GPU inference tests. The active deployment includes
-[VecShape and UltraTex](vecshape/README.md) for textured generation and
-[SkinToken](skintoken/README.md) for automatic rigging of exported GLBs.
+[VecShape and UltraTex](vecshape/README.md) for textured generation,
+[SkinToken](skintoken/README.md) for automatic rigging, and
+[UniMate](unimate/README.md) for prompt-driven skeletal animation.
 
 After restoring the base ComfyUI setup, run the following from this directory.
 The model files are kept in the shared read-only library, and the matching

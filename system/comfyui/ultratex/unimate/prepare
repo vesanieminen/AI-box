@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+if [ "$#" -lt 2 ] || [ "$1" != -m ] || [ "$2" != data_process.rig_preprocess ]; then
+    echo "Expected -m data_process.rig_preprocess" >&2
+    exit 2
+fi
+shift 2
+exec /opt/blender/blender -b --factory-startup --python-exit-code 1 \
+    -P /opt/unimate-tools/prepare.py -- "$@"

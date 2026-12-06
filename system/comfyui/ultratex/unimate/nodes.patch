@@ -1,0 +1,66 @@
+diff --git i/nodes.py w/nodes.py
+index 58e0426..df2480c 100644
+--- i/nodes.py
++++ w/nodes.py
+@@ -32,0 +33 @@ import os
++import re
+@@ -90,0 +92,11 @@ def _list_rigged_meshes() -> list[str]:
++def _asset_path(value: str, extensions: tuple[str, ...]) -> Path:
++    input_root = Path(folder_paths.get_input_directory()).resolve()
++    output_root = Path(folder_paths.get_output_directory()).resolve()
++    path = (input_root / Path(value)).resolve()
++    if not any(path.is_relative_to(root) for root in (input_root, output_root)):
++        raise ValueError("Select a file under the ComfyUI input or output directory.")
++    if path.suffix.lower() not in extensions or not path.is_file():
++        raise ValueError(f"Expected an existing {', '.join(extensions)} file: {path.name}")
++    return path
++
++
+@@ -187,0 +200,3 @@ class UniMateModelLoader:
++        exp_dir = exp_dir.resolve()
++        if not exp_dir.is_relative_to(_models_dir().resolve()):
++            raise ValueError("Choose a checkpoint run under models/unimate.")
+@@ -260,4 +275 @@ class UniMateMeshLoader:
+-        path = (Path(mesh_path).expanduser() if mesh_path.strip()
+-                else Path(folder_paths.get_input_directory()) / mesh)
+-        if not path.is_file():
+-            raise RuntimeError(f"No such mesh: {path}")
++        path = _asset_path(mesh_path.strip() or mesh, (".glb", ".gltf", ".fbx"))
+@@ -298,0 +311,2 @@ class UniMateMeshPreparation:
++                "annotation": ("STRING", {"default": "",
++                                          "tooltip": "Optional reviewed annotation JSON in input."}),
+@@ -312 +326 @@ class UniMateMeshPreparation:
+-                force_rebuild: bool = False):
++                force_rebuild: bool = False, annotation: str = ""):
+@@ -314,7 +328,10 @@ class UniMateMeshPreparation:
+-        mesh = Path(rigged_mesh).expanduser()
+-        if not mesh.is_file():
+-            raise RuntimeError(f"No such mesh: {mesh}")
+-
+-        asset_name = (name.strip() or mesh.stem)
+-        key = _digest(mesh, extra=f"{asset_name}|{face_right}|{face_left}")
+-        out_dir = Path(folder_paths.get_output_directory()) / "unimate_assets" / f"{asset_name}_{key}"
++        mesh = _asset_path(rigged_mesh, (".glb", ".gltf", ".fbx"))
++        reviewed = _asset_path(annotation.strip(), (".json",)) if annotation.strip() else None
++        asset_name = name.strip() or re.sub(r"[^a-zA-Z0-9_-]", "_", mesh.stem)
++        if not re.fullmatch(r"[a-zA-Z0-9_-]+", asset_name):
++            raise ValueError("Asset name may contain letters, numbers, underscores, and hyphens.")
++        key = _digest(mesh, extra=f"{asset_name}|{face_right}|{face_left}|{_digest(reviewed) if reviewed else ''}")
++        cache_dir = Path(folder_paths.get_output_directory()).resolve() / "unimate_assets"
++        out_dir = cache_dir / f"{asset_name}_{key}"
++        if cache_dir.is_symlink() or out_dir.is_symlink():
++            raise ValueError("The UniMate asset cache directories must not be symlinks.")
+@@ -329,2 +346,6 @@ class UniMateMeshPreparation:
+-                   "--no_review", "--exp_dir", model["exp_dir"], "--overwrite"]
+-            if face_right.strip() and face_left.strip():
++                   "--name", asset_name, "--no_review", "--exp_dir", model["exp_dir"], "--overwrite"]
++            if reviewed:
++                cmd += ["--annotation", str(reviewed)]
++            else:
++                cmd += ["--annotate", "rule"]
++            if not reviewed and face_right.strip() and face_left.strip():
+@@ -487,0 +509,4 @@ class UniMateMeshSampler:
++        from comfy import model_management
++
++        model_management.unload_all_models()
++        model_management.soft_empty_cache()

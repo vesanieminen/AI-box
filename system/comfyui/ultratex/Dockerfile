@@ -92,3 +92,36 @@ COPY skintoken_io /opt/ultratex-nodes/local_ai_skintoken_io
 ENV SKINTOKEN_BLENDER_BIN=/opt/blender/blender \
     SKINTOKEN_FORCE_HEADLESS=1
 USER 1000:1000
+
+FROM skintoken AS unimate
+
+USER root
+ADD --checksum=sha256:a3af19bd30bf9e6b82aebdcd7110d9c560f2c328c380556c7a8e76789f3e220b https://codeload.github.com/visualbruno/ComfyUI-UniMate/tar.gz/a9cb6a433677ddc0ff2d5c46b1074b372f65d964 /tmp/comfyui-unimate.tar.gz
+ADD --checksum=sha256:e4930449a35e2b16e3b5c8186552bc388c8ef0729e30872a41746ff5a9a93d60 https://codeload.github.com/Friedrich-M/UniMate/tar.gz/b78c7807df7cf4231d4e67f8d0ece29c5e11025b /tmp/unimate.tar.gz
+ADD --checksum=sha256:b40a2cc7b4f4e52b4dc7b33452b9e1b41ea4e47a12fa1c6442d0bddb7cfc8a86 https://codeload.github.com/inbar-2344/Motion/tar.gz/ac236251f90e5ca37c444c53ad383fc85de6d833 /tmp/unimate-motion.tar.gz
+
+COPY unimate/nodes.patch /tmp/unimate-nodes.patch
+COPY --chmod=755 unimate/prepare /opt/unimate-tools/prepare
+COPY unimate/prepare.py /opt/unimate-tools/prepare.py
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends patch \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /opt/ultratex-nodes/ComfyUI-UniMate /opt/unimate/Motion \
+    && tar -xzf /tmp/comfyui-unimate.tar.gz --strip-components=1 -C /opt/ultratex-nodes/ComfyUI-UniMate \
+    && tar -xzf /tmp/unimate.tar.gz --strip-components=1 -C /opt/unimate \
+    && tar -xzf /tmp/unimate-motion.tar.gz --strip-components=1 -C /opt/unimate/Motion \
+    && patch -d /opt/ultratex-nodes/ComfyUI-UniMate -p1 < /tmp/unimate-nodes.patch \
+    && /opt/comfyui-venv/bin/python -m pip install --no-cache-dir 'torch==2.13.0' 'transformers==5.24.1' \
+        'accelerate==1.16.0' 'einops==0.8.2' 'imageio==2.38.2' 'loguru==0.8.0' \
+        'matplotlib==3.11.2' 'rich==15.0.0' 'torch-geometric==2.8.1' 'torchdiffeq==0.2.5' 'tyro==1.0.17' \
+    && /opt/comfyui-venv/bin/python -m pip --python /opt/blender/5.3/python/bin/python3.13 install \
+        --no-cache-dir --target /opt/unimate-blender-deps 'imageio==2.38.2' 'loguru==0.8.0' \
+        'matplotlib==3.11.2' 'pillow==13.0.0' 'scipy==1.18.1' 'tqdm==4.70.1' \
+    && rm /tmp/comfyui-unimate.tar.gz /tmp/unimate.tar.gz /tmp/unimate-motion.tar.gz /tmp/unimate-nodes.patch \
+    && PYTHONPATH=/opt/unimate:/opt/unimate/Motion /opt/comfyui-venv/bin/python -m unimate.inference.sample --help \
+    && /opt/unimate-tools/prepare -m data_process.rig_preprocess run --help
+
+ENV UNIMATE_REPO=/opt/unimate \
+    UNIMATE_PYTHON=/opt/unimate-tools/prepare
+USER 1000:1000
