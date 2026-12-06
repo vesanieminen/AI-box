@@ -66,3 +66,52 @@ enabled. See the [official workflow](https://comfy.org/hub/workflows/pixal3d-tre
 Verified all seven installed files against the published sizes and SHA-256
 hashes, and confirmed ComfyUI 0.47.0 lists them in the expected model folders
 through llama-swap. A 3D generation run remains unverified.
+
+## SkinTokens automatic rigging assets
+
+[ComfyUI-SkinToken](https://github.com/Rizzlord/ComfyUI-SkinToken/tree/4a83157322d222b2e8e0f05acc9dff0daae567ce)
+looks for these assets under `~/.local/share/comfyui/models/skintoken`.
+The two SkinTokens checkpoints total 1,618,915,724 bytes. The five Qwen
+configuration and tokenizer files add 15,881,798 bytes. TokenRig loads
+its trained parameters from the SkinTokens checkpoint.
+
+Restore the pinned assets on the host. Existing files are checked and
+partial downloads are resumed. Only verified files go into the final
+paths.
+
+```bash
+(
+  set -euo pipefail
+  skintoken_root="$HOME/.local/share/comfyui/models/skintoken"
+  rig_source="https://huggingface.co/VAST-AI/SkinTokens/resolve/79736cad0fd84de384d5eede659b4ebd24effe33"
+  qwen_source="https://huggingface.co/Qwen/Qwen3-0.6B/resolve/c1899de289a04d12100db370d81485cdf75e47ca"
+
+  while read -r sha256 relative; do
+    destination="$skintoken_root/$relative"
+    mkdir -p "$(dirname "$destination")"
+    if [[ -f "$destination" ]]; then
+      printf '%s  %s\n' "$sha256" "$destination" | sha256sum --check
+      continue
+    fi
+    case "$relative" in
+      Qwen3-0.6B/*) url="$qwen_source/${relative#Qwen3-0.6B/}" ;;
+      *) url="$rig_source/$relative?download=true" ;;
+    esac
+    curl -fL --retry 4 -C - "$url" -o "$destination.part"
+    printf '%s  %s\n' "$sha256" "$destination.part" | sha256sum --check
+    mv -n "$destination.part" "$destination"
+  done <<'CHECKSUM'
+f4e4706a11cfb520cdde65156a0358545e4fbf8f36237aca01ea5e79d5cb5692  experiments/articulation_xl_quantization_256_token_4/grpo_1400.ckpt
+4843f49e58afff88345806b94ca82e6cc9d8def6e7432e2853c677b154de0ed4  experiments/skin_vae_2_10_32768/last.ckpt
+660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd  Qwen3-0.6B/config.json
+8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5  Qwen3-0.6B/merges.txt
+aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4  Qwen3-0.6B/tokenizer.json
+d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101  Qwen3-0.6B/tokenizer_config.json
+ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910  Qwen3-0.6B/vocab.json
+CHECKSUM
+)
+```
+
+The checkpoints and tokenizer match the published SHA-256 values. The
+remaining Qwen files match their pinned Git blob IDs. ComfyUI node
+installation and textured GLB rigging/export validation are pending.
