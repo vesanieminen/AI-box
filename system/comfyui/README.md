@@ -72,8 +72,9 @@ container. Store its results in `~/.local/share/comfyui-0.47.0/runtime`.
 OpenCode discovers the three [game asset skills](../../.agents/skills/) when
 run from this clone. Ask it to use `comfyui-game-asset`,
 `combine-glb-animations`, or `blender-mcp-asset-cleanup`. For example, ask it to
-use `@comfyui-game-asset` to generate a rigged creature with separate idle and
-walk clips.
+use `@comfyui-game-asset` to generate a rigged creature with idle and walk
+clips in one GLB. The generation script's `--combine` flag writes
+`animated.glb` and keeps the separate clips.
 
 To use the skills from other OpenCode projects, run this from the repository root.
 

@@ -5,6 +5,7 @@ import argparse
 import json
 import mimetypes
 import re
+import subprocess
 import sys
 import time
 import uuid
@@ -13,7 +14,9 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
-TEMPLATES = Path(__file__).resolve().parents[1] / "assets"
+SKILL_ROOT = Path(__file__).resolve().parents[1]
+TEMPLATES = SKILL_ROOT / "assets"
+COMBINER = SKILL_ROOT.parent / "combine-glb-animations" / "scripts" / "combine.py"
 DEFAULT_URL = "http://192.168.0.181:8000/upstream/comfyui-direct3d-v3"
 
 
@@ -142,6 +145,8 @@ def arguments():
     clay.add_argument("--skip-clay", action="store_true", help="use the same color image in both mesh inputs")
     parser.add_argument("--animation", action="append", required=True, type=clip_argument,
                         metavar="NAME=PROMPT", help="repeat for separate named clips")
+    parser.add_argument("--combine", action="store_true",
+                        help="also save one animated.glb containing all generated clips")
     parser.add_argument("--output", required=True, type=Path, help="new directory for assets and manifest")
     parser.add_argument("--base-url", default=DEFAULT_URL, help="ComfyUI UI URL, before /api/")
     parser.add_argument("--seed", type=int, default=42)
@@ -162,6 +167,8 @@ def arguments():
 
 
 def run(args):
+    if args.combine and not COMBINER.is_file():
+        raise RuntimeError("--combine needs the combine-glb-animations skill installed alongside this skill")
     directory = args.output.expanduser().resolve()
     directory.mkdir(parents=True, exist_ok=False)
     (directory / "animations").mkdir()
@@ -210,12 +217,23 @@ def run(args):
     stage("SkinToken rig", "rig", {"1": {"model_file": mesh_input},
           "3": {"filename_prefix": f"{artifact_root}/rigged"}}, "4", rigged)
     rig_input = server.upload(rigged, f"3d/{subfolder}", "rigged.glb")
+    clips = []
     for index, (name, prompt) in enumerate(args.animation):
+        clip = directory / "animations" / f"{name}.glb"
         stage(f"UniMate {name}", "animate", {
             "4": {"mesh": rig_input},
             "6": {"prompt": prompt, "seed": args.seed + index, "cfg_scale": args.animation_cfg},
             "7": {"filename_prefix": f"{artifact_root}/animations/{name}"},
-        }, "7", directory / "animations" / f"{name}.glb")
+        }, "7", clip)
+        clips.append(clip)
+    if args.combine:
+        bundled = directory / "animated.glb"
+        log("Combining animation clips")
+        result = subprocess.run([sys.executable, COMBINER, "--output", bundled, *clips], check=False)
+        if result.returncode:
+            raise RuntimeError(f"Could not bundle animations. The individual clips are in {directory / 'animations'}")
+        journal["combined_glb"] = bundled.name
+        write_manifest(directory, journal)
     log(f"Done. Outputs and queue records are in {directory}")
 
 
