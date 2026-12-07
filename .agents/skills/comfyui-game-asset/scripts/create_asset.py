@@ -24,9 +24,10 @@ REFERENCE_FRAMING = (
     "colors, clothing, accessories, and visual style. Use a slightly elevated front three-quarter "
     "view with minimal perspective distortion. Center the character, show its entire silhouette "
     "with a clear margin, and keep limbs, hands, feet, and any tail or wings visible and separated "
-    "where the anatomy allows. Use a relaxed pose suited to the character. Keep the background "
-    "plain and uniform, with soft neutral studio lighting and clearly readable surface detail. "
-    "Omit scenery, pedestals, cast shadows, text, watermarks, and other characters."
+    "where the anatomy allows. Use a relaxed pose suited to the character, soft neutral "
+    "studio lighting, and clearly readable surface detail. Output an RGBA PNG with a fully "
+    "transparent background (alpha 0 outside the character). Omit scenery, pedestals, "
+    "cast shadows, text, watermarks, and other characters."
 )
 
 DEFAULT_ANIMATIONS = (
