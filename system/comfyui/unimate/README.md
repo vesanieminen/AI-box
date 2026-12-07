@@ -2,10 +2,9 @@
 
 Open **Workflows → PixelArtistry → UniMate → 01_UniMate_Animate_Rigged_GLB**.
 In **Select a rigged GLB**, choose a saved input or click **Upload 3D Model**
-to add one. This is the same ComfyUI file picker used by SkinToken. If you
-select a different rig, clear the T-Rex **annotation** and **name** in
-**UniMate Mesh Preparation** first. Enter an action in **UniMate Mesh Sampler**
-and queue the graph. The animated GLB appears in the preview and under
+to add one. This is the same ComfyUI file picker used by SkinToken.
+Enter an action in **UniMate Mesh Sampler** and queue the graph.
+The animated GLB appears in the preview and under
 `output/3d/Animations/`. A single prompt gives a 60-frame clip at 30 fps.
 Use one prompt per line to chain motions.
 
@@ -62,8 +61,10 @@ run and FLAN-T5 files if they are missing.
 )
 ```
 
-The example is prefilled for the local T-Rex. On another machine, select
-your own rigged asset and clear the T-Rex annotation field.
+For the original T-Rex, select `3d/skintoken_trex.glb` and optionally set
+**annotation** to `3d/skintoken_trex.annotation.json` in **UniMate Mesh
+Preparation**. Leave the annotation blank for other characters unless you
+have a reviewed file for that exact skeleton.
 
 ```bash
 preview_compose=(docker compose -f compose.direct3d-v3.yaml

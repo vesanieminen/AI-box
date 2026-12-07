@@ -184,7 +184,7 @@
         }
       },
       "widgets_values": [
-        "3d/skintoken_trex.glb",
+        "none",
         "upload3dmodel",
         "uploadExtraResources",
         "clear",
@@ -193,7 +193,7 @@
         1024
       ],
       "widgets_values_named": {
-        "model_file": "3d/skintoken_trex.glb",
+        "model_file": "none",
         "upload 3d model": "upload3dmodel",
         "upload extra resources": "uploadExtraResources",
         "clear": "clear",
@@ -250,11 +250,11 @@
         "Node name for S&R": "UniMateMeshPreparation"
       },
       "widgets_values": [
-        "trex",
+        "",
         "",
         "",
         false,
-        "3d/skintoken_trex.annotation.json"
+        ""
       ],
       "widgets_values_named": {
         "name": "Rimuru",
