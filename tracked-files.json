@@ -339,6 +339,10 @@
     "source": "dot_local/share/strata-0.2.26/config/qwen4-q4-xl.json",
     "sha256": "42a13bef4c44e5f2e9e151ffa5bc16afe04b4d39486db26dfe8ce8337dd4934d"
   },
+  ".local/share/strata-0.2.28/config/ud-iq3-xxs-1gpu.json": {
+    "source": "dot_local/share/strata-0.2.28/config/ud-iq3-xxs-1gpu.json",
+    "sha256": "10a4193ba01c93aebcfbd193bf3a7f894355452547138643458600c0c3d27e35"
+  },
   ".local/share/strata-0.2.7/config/deepseek-iq2-xs.json": {
     "source": "dot_local/share/strata-0.2.7/config/private_deepseek-iq2-xs.json",
     "sha256": "3b2a547f281b6b7341d301902de368bd0491d4169ae0aa2f3094bf900cc1c7b6"

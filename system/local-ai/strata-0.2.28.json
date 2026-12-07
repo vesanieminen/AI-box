@@ -1,0 +1,23 @@
+{
+  "release": "v0.2.28",
+  "directory": "~/.local/share/strata-0.2.28",
+  "feed_sequence": 149,
+  "signing_key": "5d1bc23abbeffd0d",
+  "packages": [
+    {
+      "name": "strata-control-0.1.75.2-linux-x86_64.tar.gz",
+      "size": 96533474,
+      "digest": "sha256:f642c09664d6fc4fb8cfea597d933537c5cfc0626ac410881b36f1399ae4998b",
+      "browser_download_url": "https://github.com/Niko1221/Strata/releases/download/v0.2.28/strata-control-0.1.75.2-linux-x86_64.tar.gz",
+      "directory": "terminal"
+    },
+    {
+      "name": "strata-engine-0.1.73-linux-x86_64-cuda-cuda13.tar.gz",
+      "size": 612551028,
+      "digest": "sha256:cb26b74a4e62b0f820e600e3dad0d30d33bb69f8de0f2ad3916f9c882cee41a2",
+      "browser_download_url": "https://github.com/Niko1221/Strata/releases/download/v0.2.25/strata-engine-0.1.73-linux-x86_64-cuda-cuda13.tar.gz",
+      "directory": "engine/0.1.73-linux-x86_64-cuda-cuda13",
+      "manifest_sha256": "fd6857cf7c0ae10b184691c043cf2fbc82e4474e9232fd0e5e154340b10344e3"
+    }
+  ]
+}
