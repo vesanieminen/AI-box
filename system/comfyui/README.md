@@ -31,11 +31,10 @@ stays on this AI box.
 ## ComfyUI 0.47.0
 
 Open the [0.47.0 two-GPU Qwen Image app](http://192.168.0.181:8000/upstream/comfyui-v047/?template=qwen-image-2.1-2gpu.app&source=local_ai_queue_guard).
-Its `comfyui-v047` route uses the same exclusive llama-swap GPU group as the
-0.43.0 route and chat backends. The loopback backend is on port 8189. Both RTX
-3090s are available, and the linked app uses the Qwen sequence-parallel workflow
-with devices 0 and 1. The existing [0.43.0 app](http://192.168.0.181:8000/comfyui/)
-remains available as the rollback option.
+The llama-swap matrix runs `comfyui-v047` alone. Its loopback backend is on
+port 8189, and the linked Qwen sequence-parallel workflow uses both RTX 3090s.
+The existing [0.43.0 app](http://192.168.0.181:8000/comfyui/) remains available
+as the rollback option.
 
 The containers share the model weights and pinned custom nodes. The 0.47.0
 container mounts the weights read-only and keeps its output, workflows, cache,
@@ -72,10 +71,12 @@ container. Store its results in `~/.local/share/comfyui-0.47.0/runtime`.
 
 The [Direct3D-V3 route](http://192.168.0.181:8000/upstream/comfyui-direct3d-v3/)
 uses the native preview from [ComfyUI PR #18144](https://github.com/Comfy-Org/ComfyUI/pull/18144)
-at commit `59789a7f786c4dcee4926556472810861aee3c90`. The container uses GPU
-0 and the exclusive llama-swap group. The browser route starts it on demand
-and proxies the loopback backend on port 8190. The queue guard drains jobs
-before a GPU handover, and the suspend service checks the same backend.
+at commit `59789a7f786c4dcee4926556472810861aee3c90`. The container uses
+GPU 0, and llama-swap can keep it loaded with
+[single-GPU Strata 0.2.28 on GPU 1](../local-ai/strata-0.2.28.md). The browser
+route starts it on demand and proxies the loopback backend on port 8190.
+The queue guard drains jobs before a GPU handover, and the suspend service
+checks the same backend.
 
 The [512-stage workflow](workflows/direct3d-v3-512.json) adapts the PR example
 to the authors' public FP32 checkpoint. It takes an aligned coarse mesh and
@@ -294,11 +295,10 @@ showed small pixel differences even with identical seeds.
 
 ## GPU use and suspend
 
-The reserved `comfyui_auto` model belongs to llama-swap's existing exclusive
-GPU group. An image request unloads chat; a chat request drains and stops the
-image container before loading chat. The boot service still preloads its
-selected Strata 0.2.4.2 model. Idle browser WebSockets do not keep the image
-backend active or restart it after a switch.
+The matrix runs `comfyui_auto` alone. An image request unloads chat, and a chat
+request drains and stops the image container before loading chat. The boot
+service preloads Strata 0.2.8 Flash Next IQ3_S. Idle browser WebSockets do not
+keep the image backend active or restart it after a switch.
 
 The lifecycle helper sets a drain marker before shutdown. The local extension
 rejects new prompt submissions with HTTP 503 while draining, counts accepted
@@ -309,7 +309,7 @@ An unavailable queue check or failed history write prevents shutdown. The last
 available after a restart. Generated PNG files remain in `output/`.
 
 ComfyUI has no idle TTL because submissions return before generation finishes.
-It stops when another GPU backend is selected or all models are unloaded:
+It stops when an incompatible GPU backend is selected or all models are unloaded:
 
 ```bash
 curl --fail -X POST http://127.0.0.1:8000/api/models/unload

@@ -585,8 +585,11 @@ The separate Strata 0.2.28 runtime serves the existing UD-IQ3_XXS weights
 on GPU 1 with a 131,072-token text context and 4,096-token prefill chunks.
 Chat, the browser UI, assets and Monitor metrics passed verification through
 llama-swap on LAN port 8000.
-The installed suspend guard covers its backend port. The route uses the
-exclusive GPU group. Concurrent generation with ComfyUI remains untested.
+The installed suspend guard covers its backend port. The llama-swap matrix
+allows this route and GPU 0 `comfyui-direct3d-v3` to coexist. A 49,431-token
+chat request and a 1024×1024 Qwen Image 2.1 INT8 render completed concurrently.
+Both backends stayed loaded, and the test observed at least 23 GiB of available
+system RAM.
 [Pinned packages and restore steps](../system/local-ai/strata-0.2.28.md).
 
 ## Strata 0.2.24 Qwen3.8 Flash Next

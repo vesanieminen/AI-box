@@ -90,8 +90,10 @@ definitions are in `compose.yaml`.
 
 ### Available model IDs
 
-All entries belong to one exclusive GPU group. Switching waits for active
-inference and stops the previous backend before starting another.
+The routing matrix allows the single-GPU Strata 0.2.28 route and
+`comfyui-direct3d-v3` to run together. All other routes run alone.
+Switches that require eviction wait for active inference and stop the
+previous backend before starting another.
 
 | Model ID | Backend | Context limit |
 | --- | --- | --- |
@@ -865,11 +867,14 @@ and remaining full-context/performance checks.
 
 ## ComfyUI GPU switching
 
-The retained selector includes `comfyui_auto` in the exclusive GPU group. Its
-native `/comfyui/` route starts the image container and the local stop helper
+The retained selector runs `comfyui_auto` alone. Its native `/comfyui/`
+route starts the image container and the local stop helper
 drains accepted image jobs before releasing the GPU for chat. Install the
 helper and create the container before applying this selector; see
 [ComfyUI setup and verification status](../comfyui/README.md).
+
+For simultaneous chat and image work, open [single-GPU Strata](strata-0.2.28.md)
+and use the [Direct3D-V3 ComfyUI route](../comfyui/README.md#direct3d-v3-preview).
 
 ## Additional Strata 0.2.8 backends
 

@@ -7,11 +7,11 @@ It targets physical GPU 1, with one request slot, a 131,072-token text context,
 4,096-token prefill chunks, INT8 KV and MTP4.
 
 The selector is `qwen3.8-flash-next-ud-iq3-xxs-0228-1gpu`. Its backend
-listens on loopback port 5875. The installed selector registers it in the existing
-exclusive GPU group, and the suspend guard covers port 5875. The LAN URL
+listens on loopback port 5875, which the suspend guard covers. The
+llama-swap matrix permits this selector to run alongside `comfyui-direct3d-v3`
+on GPU 0. All other routes run alone. The LAN URL
 for the UI and Monitor tab is
 <http://192.168.0.181:8000/upstream/qwen3.8-flash-next-ud-iq3-xxs-0228-1gpu/>.
-Concurrent ComfyUI routing remains outstanding.
 
 ## Restore
 
@@ -66,5 +66,11 @@ The port 5875 socket check and 31 suspend-guard regression tests passed.
 A separate bounded test of the 128K settings read all 130,955 input tokens
 and retrieved three audit codes in 91 seconds. GPU memory peaked at
 23,514 MiB, the test used no swap, and system RAM available stayed above
-65 GiB. The test's PLE pages were reclaimable. With the production PLE table
-locked, a near-limit prompt and concurrent ComfyUI generation remain untested.
+65 GiB. The test's PLE pages were reclaimable.
+
+With the production PLE table locked, a 49,431-token chat request completed
+in 37 seconds and returned the expected audit code while ComfyUI generated a
+1024×1024 Qwen Image 2.1 INT8 PNG on GPU 0. Both routes were still ready
+afterward. Sampled GPU peaks were 15,770 MiB on GPU 0 and 23,514 MiB on GPU 1.
+Available system RAM stayed at or above 23,593 MiB. A simultaneous near-128K
+request and the BF16 or prompt-enhancer image workflows remain untested.
