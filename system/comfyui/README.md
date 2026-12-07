@@ -67,6 +67,25 @@ sudo systemctl restart ollama-idle-suspend.service llama-swap.service
 The benchmark script accepts `--route /upstream/comfyui-v047` to target the newer
 container. Store its results in `~/.local/share/comfyui-0.47.0/runtime`.
 
+## Game asset skills
+
+The [skill sources](skills/) cover running the Linux asset chain in one
+command with separate named clips, combining compatible clips in one GLB,
+and user-directed asset cleanup through Blender MCP. The generation skill
+uses the existing Direct3D-V3 LAN route and its installed models.
+
+Install the skill folders under the Codex skill directory from
+`system/comfyui`.
+
+```bash
+skill_dir="${CODEX_HOME:-$HOME/.codex}/skills"
+mkdir -p "$skill_dir"
+cp -a skills/. "$skill_dir/"
+```
+
+Open a new Codex session to discover the skills. For cleanup, connect the
+Blender MCP add-on in the Blender instance containing the asset.
+
 ## Direct3D-V3 preview
 
 The [Direct3D-V3 route](http://192.168.0.181:8000/upstream/comfyui-direct3d-v3/)

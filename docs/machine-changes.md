@@ -699,3 +699,14 @@ be selected for that rig. Verified preparation, sampling, Preview 3D, and
 GLB download through the LAN route for the T-Rex and the 51-joint
 Brachiosaurus. The T-Rex walk clip retained 57 joints,
 19,992 triangles and the embedded texture. [Setup and pinned model sources](../system/comfyui/unimate/README.md).
+
+## Game asset automation skills
+
+Installed three user-level Codex skills for generating a textured rig and
+separate motion clips through ComfyUI, bundling compatible GLB animations,
+and directing cleanup through Blender MCP. The live generation test ran
+from a text prompt through Qwen, the Linux low-poly workflow, SkinToken and
+two UniMate clips. The resulting 19,998-triangle, 38-joint asset imported
+into Blender with both named actions. A separate local Blender MCP test
+damped a joint in the idle action and kept the other curves and clips.
+[Skill sources and restoration](../system/comfyui/README.md#game-asset-skills).
