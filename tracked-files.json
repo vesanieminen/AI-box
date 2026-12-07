@@ -341,7 +341,7 @@
   },
   ".local/share/strata-0.2.28/config/ud-iq3-xxs-1gpu.json": {
     "source": "dot_local/share/strata-0.2.28/config/ud-iq3-xxs-1gpu.json",
-    "sha256": "10a4193ba01c93aebcfbd193bf3a7f894355452547138643458600c0c3d27e35"
+    "sha256": "bf97a2d609f95ad7b3f2b3ff24d2797884448b8d005241c3c0b47227ade1acc6"
   },
   ".local/share/strata-0.2.7/config/deepseek-iq2-xs.json": {
     "source": "dot_local/share/strata-0.2.7/config/private_deepseek-iq2-xs.json",

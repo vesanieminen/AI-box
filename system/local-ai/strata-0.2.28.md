@@ -3,8 +3,8 @@
 Strata Terminal 0.2.28, Control 0.1.75.2 and Qwen CUDA 13 engine 0.1.73
 are installed side by side under `~/.local/share/strata-0.2.28`. The profile
 reuses the existing [Unsloth UD-IQ3_XXS weights and native pack](strata-unsloth-0211.md).
-It targets physical GPU 1, with one request slot, a 32,768-token text context,
-INT8 KV and MTP4.
+It targets physical GPU 1, with one request slot, a 131,072-token text context,
+4,096-token prefill chunks, INT8 KV and MTP4.
 
 The selector is `qwen3.8-flash-next-ud-iq3-xxs-0228-1gpu`. Its backend
 listens on loopback port 5875. The installed selector registers it in the existing
@@ -59,7 +59,12 @@ live-derived selector configurations pass the installed llama-swap validator.
 
 The installed llama-swap service on LAN port 8000 served the UI, 14 local
 assets, health and Monitor metrics with a matching browser Origin. The engine
-reported 32,768 tokens, locked the PLE table in RAM and answered the arithmetic
-smoke test. NVIDIA process accounting placed Strata on GPU 1 at 23,384 MiB.
+reported 131,072 tokens, locked the PLE table in RAM and answered the arithmetic
+smoke test. NVIDIA process accounting placed Strata on GPU 1 at 23,344 MiB.
 The port 5875 socket check and 31 suspend-guard regression tests passed.
-Concurrent generation and a near-limit prompt remain untested.
+
+A separate bounded test of the 128K settings read all 130,955 input tokens
+and retrieved three audit codes in 91 seconds. GPU memory peaked at
+23,514 MiB, the test used no swap, and system RAM available stayed above
+65 GiB. The test's PLE pages were reclaimable. With the production PLE table
+locked, a near-limit prompt and concurrent ComfyUI generation remain untested.

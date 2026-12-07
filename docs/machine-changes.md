@@ -582,8 +582,9 @@ suspend guard. No packages are added; SQ-128 stays the main Hy4 option.
 ## Strata 0.2.28 single-GPU Flash Next
 
 The separate Strata 0.2.28 runtime serves the existing UD-IQ3_XXS weights
-on GPU 1 with a 32,768-token text context. Chat, the browser UI, assets and
-Monitor metrics passed verification through llama-swap on LAN port 8000.
+on GPU 1 with a 131,072-token text context and 4,096-token prefill chunks.
+Chat, the browser UI, assets and Monitor metrics passed verification through
+llama-swap on LAN port 8000.
 The installed suspend guard covers its backend port. The route uses the
 exclusive GPU group. Concurrent generation with ComfyUI remains untested.
 [Pinned packages and restore steps](../system/local-ai/strata-0.2.28.md).
