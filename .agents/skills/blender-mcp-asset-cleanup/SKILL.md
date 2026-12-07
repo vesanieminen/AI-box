@@ -11,3 +11,5 @@ Use the connected Blender MCP scene inspection and Blender Python tools. Call `g
 2. Inspect the defect where it matters. For mesh defects, check the affected region, UVs and vertex weights. For motion cleanup, inspect the named action and problem frames and identify the bones involved. Compare planted-foot positions in world space for foot sliding. Ensure that loops meet at the seam in the requested root-motion convention.
 3. Use `execute_blender_code` for the targeted edit. For animation fixes, preserve unrelated curves, actions, and the bind pose. For mesh edits on a skinned model, account for UV seams and weight transfer where topology changes. Use a matching rig or retarget transforms before copying incompatible actions.
 4. Save the edited Blender copy when needed for iterative work, then export the requested GLB. Verify the corrected feature at representative frames or views, along with material and texture assignments, joint and clip counts, and any requested triangle budget. Return the output path and identify what was verified.
+
+Use `game-asset-review` if the problem still needs diagnosing or the revised export needs a full review.

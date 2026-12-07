@@ -69,31 +69,9 @@ container. Store its results in `~/.local/share/comfyui-0.47.0/runtime`.
 
 ## Game asset skills
 
-OpenCode discovers the three [game asset skills](../../.agents/skills/) when
-run from this clone. Ask it to use `comfyui-game-asset`,
-`combine-glb-animations`, or `blender-mcp-asset-cleanup`. For example, ask it to
-use `@comfyui-game-asset Create a small moss-covered stone golem` to generate
-a rigged character with seven default clips bundled in `animated.glb`.
-The image stage adds framing and lighting cues for 3D reconstruction.
-Use `--raw-image-prompt` to send an authored image prompt verbatim.
-For a custom set, repeat `--animation NAME=PROMPT` and add `--combine`.
-
-To use the skills from other OpenCode projects, run this from the repository root.
-
-```bash
-skill_dir="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills"
-mkdir -p "$skill_dir"
-cp -a .agents/skills/. "$skill_dir/"
-```
-
-For a separate Codex installation, copy the same folders to
-`${CODEX_HOME:-$HOME/.codex}/skills`.
-
-Generation needs a reachable Direct3D-V3 ComfyUI server with the Linux
-workflow nodes and models installed. Pass `--base-url` to use a different
-server or a forwarded URL. Combining GLBs runs locally. Cleanup needs a
-[Blender MCP connection](../../.agents/skills/blender-mcp-asset-cleanup/references/connection.md)
-to the Blender instance holding the asset.
+Use the [game asset skills guide](../../docs/game-asset-skills.md) to generate,
+bundle, review, and clean up game assets from OpenCode or Codex. It explains
+when to use each skill and how to install the set in another project.
 
 ## Direct3D-V3 preview
 
