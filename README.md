@@ -97,6 +97,9 @@ covers two- and four-stream throughput.
 
 The optional [ComfyUI image-generation container](system/comfyui/README.md)
 runs Qwen-Image-2.1 on demand, with models and outputs outside this repository.
+The [game asset skills](system/comfyui/README.md#game-asset-skills) are
+available in OpenCode from this repository for generation, animation bundling,
+and Blender MCP cleanup.
 
 Start with a fresh Omarchy installation, install `packages/official.txt`, apply
 the user configs, then follow [AI service restoration](system/local-ai/README.md).

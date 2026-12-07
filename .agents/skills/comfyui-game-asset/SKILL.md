@@ -7,8 +7,10 @@ description: Run the AI-box ComfyUI pipeline from a reference image or image pro
 
 Run [create_asset.py](scripts/create_asset.py) from a shell that can access the Direct3D-V3 ComfyUI preview. The runner uses the tested Qwen Image 2.1 BF16 text-to-image graph, PixelArtistry `07_Clay_Image` and `04_Low_Poly_Textured_512`, SkinToken, and UniMate. It submits API jobs to the existing ComfyUI service. The default endpoint is the AI-box LAN route. Pass `--base-url` to use another compatible deployment.
 
+From the directory containing this skill’s `SKILL.md`, run:
+
 ```bash
-python ~/.codex/skills/comfyui-game-asset/scripts/create_asset.py \
+python3 scripts/create_asset.py \
   --image ./creature.png \
   --animation 'idle=An object stands and slowly sways its tail.' \
   --animation 'walk=An object walks in place.' \

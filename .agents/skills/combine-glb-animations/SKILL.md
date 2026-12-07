@@ -7,8 +7,10 @@ description: Combine separate skeletal animation GLBs from one compatible rig in
 
 Run [combine.py](scripts/combine.py) with the clips in the desired order. It retains the mesh, texture, skins and scene of the first file. Supply `--base static.glb` to use a separate compatible base. Single-clip inputs are named from their filenames. Multi-clip inputs keep their clip names, with numeric suffixes for duplicates.
 
+From the directory containing this skill’s `SKILL.md`, run:
+
 ```bash
-python ~/.codex/skills/combine-glb-animations/scripts/combine.py \
+python3 scripts/combine.py \
   --output ./creature-asset/animated.glb \
   ./creature-asset/animations/idle.glb \
   ./creature-asset/animations/walk.glb

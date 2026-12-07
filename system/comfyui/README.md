@@ -69,22 +69,28 @@ container. Store its results in `~/.local/share/comfyui-0.47.0/runtime`.
 
 ## Game asset skills
 
-The [skill sources](skills/) cover running the Linux asset chain in one
-command with separate named clips, combining compatible clips in one GLB,
-and user-directed asset cleanup through Blender MCP. The generation skill
-uses the existing Direct3D-V3 LAN route and its installed models.
+OpenCode discovers the three [game asset skills](../../.agents/skills/) when
+run from this clone. Ask it to use `comfyui-game-asset`,
+`combine-glb-animations`, or `blender-mcp-asset-cleanup`. For example, ask it to
+use `@comfyui-game-asset` to generate a rigged creature with separate idle and
+walk clips.
 
-Install the skill folders under the Codex skill directory from
-`system/comfyui`.
+To use the skills from other OpenCode projects, run this from the repository root.
 
 ```bash
-skill_dir="${CODEX_HOME:-$HOME/.codex}/skills"
+skill_dir="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills"
 mkdir -p "$skill_dir"
-cp -a skills/. "$skill_dir/"
+cp -a .agents/skills/. "$skill_dir/"
 ```
 
-Open a new Codex session to discover the skills. For cleanup, connect the
-Blender MCP add-on in the Blender instance containing the asset.
+For a separate Codex installation, copy the same folders to
+`${CODEX_HOME:-$HOME/.codex}/skills`.
+
+Generation needs a reachable Direct3D-V3 ComfyUI server with the Linux
+workflow nodes and models installed. Pass `--base-url` to use a different
+server or a forwarded URL. Combining GLBs runs locally. Cleanup needs a
+[Blender MCP connection](../../.agents/skills/blender-mcp-asset-cleanup/references/connection.md)
+to the Blender instance holding the asset.
 
 ## Direct3D-V3 preview
 
