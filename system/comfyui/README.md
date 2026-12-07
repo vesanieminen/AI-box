@@ -74,6 +74,8 @@ run from this clone. Ask it to use `comfyui-game-asset`,
 `combine-glb-animations`, or `blender-mcp-asset-cleanup`. For example, ask it to
 use `@comfyui-game-asset Create a small moss-covered stone golem` to generate
 a rigged character with seven default clips bundled in `animated.glb`.
+The image stage adds framing and lighting cues for 3D reconstruction.
+Use `--raw-image-prompt` to send an authored image prompt verbatim.
 For a custom set, repeat `--animation NAME=PROMPT` and add `--combine`.
 
 To use the skills from other OpenCode projects, run this from the repository root.

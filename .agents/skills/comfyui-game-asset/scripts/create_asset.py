@@ -19,6 +19,16 @@ TEMPLATES = SKILL_ROOT / "assets"
 COMBINER = SKILL_ROOT.parent / "combine-glb-animations" / "scripts" / "combine.py"
 DEFAULT_URL = "http://192.168.0.181:8000/upstream/comfyui-direct3d-v3"
 
+REFERENCE_FRAMING = (
+    "Create a single full-body reference for 3D reconstruction. Preserve the character's design, "
+    "colors, clothing, accessories, and visual style. Use a slightly elevated front three-quarter "
+    "view with minimal perspective distortion. Center the character, show its entire silhouette "
+    "with a clear margin, and keep limbs, hands, feet, and any tail or wings visible and separated "
+    "where the anatomy allows. Use a relaxed pose suited to the character. Keep the background "
+    "plain and uniform, with soft neutral studio lighting and clearly readable surface detail. "
+    "Omit scenery, pedestals, cast shadows, text, watermarks, and other characters."
+)
+
 DEFAULT_ANIMATIONS = (
     ("idle", "An object stands in place and breathes gently."),
     ("walk", "An object walks in place."),
@@ -150,6 +160,8 @@ def arguments():
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--image", type=image_argument, help="existing color reference")
     source.add_argument("--image-prompt", help="generate the color reference with the Qwen BF16 graph")
+    parser.add_argument("--raw-image-prompt", action="store_true",
+                        help="send --image-prompt verbatim without adding 3D reference framing")
     clay = parser.add_mutually_exclusive_group()
     clay.add_argument("--clay", type=image_argument, help="existing aligned clay reference")
     clay.add_argument("--skip-clay", action="store_true", help="use the same color image in both mesh inputs")
@@ -179,6 +191,8 @@ def arguments():
         parser.error("choose positive triangles and timeout, and an HTTP(S) ComfyUI URL")
     if args.image_prompt is not None and not args.image_prompt.strip():
         parser.error("image prompt cannot be empty")
+    if args.raw_image_prompt and args.image_prompt is None:
+        parser.error("--raw-image-prompt requires --image-prompt")
     return args
 
 
@@ -192,6 +206,10 @@ def run(args):
     artifact_root = f"3d/{subfolder}"
     journal = {"base_url": args.base_url, "server_job_folder": subfolder,
                "requested_animations": dict(args.animation), "stages": []}
+    if args.image_prompt is not None:
+        journal["image_prompt"] = (
+            args.image_prompt if args.raw_image_prompt else f"{args.image_prompt.strip()}\n\n{REFERENCE_FRAMING}"
+        )
     write_manifest(directory, journal)
     server = Comfy(args.base_url, args.timeout)
     needed = ["low-poly", "rig", "animate"]
@@ -209,7 +227,7 @@ def run(args):
 
     color = args.image or directory / "color.png"
     if args.image is None:
-        stage("Color reference", "color", {"67": {"text": args.image_prompt}, "70": {"seed": args.seed},
+        stage("Color reference", "color", {"67": {"text": journal["image_prompt"]}, "70": {"seed": args.seed},
               "9": {"filename_prefix": f"{subfolder}/color"}}, "9", color)
     color_input = server.upload(color, subfolder, "color" + color.suffix.lower())
 
