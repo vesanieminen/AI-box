@@ -704,8 +704,8 @@ Brachiosaurus. The T-Rex walk clip retained 57 joints,
 
 Installed three user-level Codex skills for generating a textured rig and
 separate motion clips through ComfyUI, bundling compatible GLB animations,
-and directing cleanup through Blender MCP. The generation command can
-write the combined GLB in the same run with `--combine`. The live test ran
+and directing cleanup through Blender MCP. A character prompt defaults to
+seven grounded animations bundled in one GLB. The live test ran
 from a text prompt through Qwen, the Linux low-poly workflow, SkinToken and
 two UniMate clips. The resulting 19,998-triangle, 38-joint asset imported
 into Blender with both named actions. A separate local Blender MCP test

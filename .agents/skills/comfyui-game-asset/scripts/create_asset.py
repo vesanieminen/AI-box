@@ -19,6 +19,16 @@ TEMPLATES = SKILL_ROOT / "assets"
 COMBINER = SKILL_ROOT.parent / "combine-glb-animations" / "scripts" / "combine.py"
 DEFAULT_URL = "http://192.168.0.181:8000/upstream/comfyui-direct3d-v3"
 
+DEFAULT_ANIMATIONS = (
+    ("idle", "An object stands in place and breathes gently."),
+    ("walk", "An object walks in place."),
+    ("run", "An object runs in place."),
+    ("jump", "An object jumps up and lands in place."),
+    ("attack", "An object lunges forward and pulls back."),
+    ("hit", "An object briefly recoils in place."),
+    ("death", "An object collapses to the ground."),
+)
+
 
 def log(message):
     print(message, flush=True)
@@ -143,17 +153,23 @@ def arguments():
     clay = parser.add_mutually_exclusive_group()
     clay.add_argument("--clay", type=image_argument, help="existing aligned clay reference")
     clay.add_argument("--skip-clay", action="store_true", help="use the same color image in both mesh inputs")
-    parser.add_argument("--animation", action="append", required=True, type=clip_argument,
-                        metavar="NAME=PROMPT", help="repeat for separate named clips")
+    parser.add_argument("--animation", action="append", type=clip_argument, metavar="NAME=PROMPT",
+                        help="repeat to replace the default grounded animation set")
     parser.add_argument("--combine", action="store_true",
-                        help="also save one animated.glb containing all generated clips")
-    parser.add_argument("--output", required=True, type=Path, help="new directory for assets and manifest")
+                        help="bundle custom animations in one animated.glb; automatic for the default set")
+    parser.add_argument("--output", type=Path,
+                        help="new output directory; defaults to a unique character-* folder")
     parser.add_argument("--base-url", default=DEFAULT_URL, help="ComfyUI UI URL, before /api/")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--triangles", type=int, default=20000)
     parser.add_argument("--animation-cfg", type=float, default=3.0)
     parser.add_argument("--timeout", type=int, default=1800, help="seconds per queue job")
     args = parser.parse_args()
+    if args.animation is None:
+        args.animation = DEFAULT_ANIMATIONS
+        args.combine = True
+    if args.output is None:
+        args.output = Path(f"character-{uuid.uuid4().hex[:8]}")
     names = [name.casefold() for name, _ in args.animation]
     if len(set(names)) != len(names):
         parser.error("animation names must be distinct")
