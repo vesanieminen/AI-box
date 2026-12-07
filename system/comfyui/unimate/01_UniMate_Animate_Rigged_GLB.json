@@ -8,8 +8,8 @@
       "id": 2,
       "type": "UniMateModelLoader",
       "pos": [
-        -1441.5910409171945,
-        352.1317277116357
+        -1440,
+        540
       ],
       "size": [
         416.67069267840384,
@@ -52,14 +52,14 @@
     },
     {
       "id": 4,
-      "type": "UniMateMeshLoader",
+      "type": "Load3D",
       "pos": [
-        -1382.7739232541833,
-        1.462295196964285
+        -1440,
+        0
       ],
       "size": [
-        346.68569107302926,
-        107.95617977618286
+        400,
+        490
       ],
       "flags": {},
       "order": 1,
@@ -67,31 +67,141 @@
       "inputs": [],
       "outputs": [
         {
-          "name": "rigged_mesh",
+          "name": "image",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": null
+        },
+        {
+          "name": "mesh_path",
           "type": "STRING",
           "links": [
             1
           ]
         },
         {
-          "name": "info",
-          "type": "STRING",
+          "name": "normal",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "camera_info",
+          "type": "LOAD3D_CAMERA",
+          "links": null
+        },
+        {
+          "name": "recording_video",
+          "type": "VIDEO",
+          "links": null
+        },
+        {
+          "name": "model_3d",
+          "type": "FILE_3D",
+          "links": null
+        },
+        {
+          "name": "model_3d_info",
+          "type": "LOAD3D_MODEL_INFO",
           "links": null
         }
       ],
       "properties": {
-        "aux_id": "visualbruno/ComfyUI-UniMate",
-        "ver": "a9cb6a433677ddc0ff2d5c46b1074b372f65d964",
-        "Node name for S&R": "UniMateMeshLoader"
+        "Resource Folder": "",
+        "Node name for S&R": "Load3D",
+        "Camera Config": {
+          "cameraType": "perspective",
+          "fov": 35,
+          "hasCustomUp": false,
+          "state": {
+            "position": {
+              "x": 2.532960772514344,
+              "y": 1.9456093907356258,
+              "z": 2.5369184762239465
+            },
+            "target": {
+              "x": -0.02451455593109131,
+              "y": -0.01933819055557251,
+              "z": -0.020556852221488953
+            },
+            "zoom": 1,
+            "cameraType": "perspective",
+            "quaternion": {
+              "x": -0.22752845777722128,
+              "y": 0.37089677683664624,
+              "z": 0.09424537303715917,
+              "w": 0.8954240288794985
+            },
+            "fov": 35,
+            "aspect": 1,
+            "near": 0.01,
+            "far": 10000,
+            "frustum": {
+              "left": -5,
+              "right": 5,
+              "top": 5,
+              "bottom": -5
+            }
+          }
+        },
+        "Light Config": {
+          "intensity": 3,
+          "hdri": {
+            "enabled": false,
+            "hdriPath": "",
+            "showAsBackground": false,
+            "intensity": 1
+          }
+        },
+        "Scene Config": {
+          "showGrid": true,
+          "backgroundColor": "#282828",
+          "backgroundImage": "",
+          "backgroundRenderMode": "tiled",
+          "models": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "quaternion": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "scale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              }
+            }
+          ]
+        }
       },
       "widgets_values": [
         "3d/skintoken_trex.glb",
-        ""
+        "upload3dmodel",
+        "uploadExtraResources",
+        "clear",
+        "",
+        1024,
+        1024
       ],
       "widgets_values_named": {
-        "mesh": "1790714056873-807175839.glb",
-        "mesh_path": "C:\\Git\\ComfyUI\\output\\Rimuru.glb"
-      }
+        "model_file": "3d/skintoken_trex.glb",
+        "upload 3d model": "upload3dmodel",
+        "upload extra resources": "uploadExtraResources",
+        "clear": "clear",
+        "image": "",
+        "width": 1024,
+        "height": 1024
+      },
+      "title": "Select a rigged GLB"
     },
     {
       "id": 5,
@@ -330,7 +440,7 @@
     [
       1,
       4,
-      0,
+      2,
       5,
       0,
       "STRING"

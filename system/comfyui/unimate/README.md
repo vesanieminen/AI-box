@@ -1,10 +1,13 @@
 # UniMate animation in the Direct3D-V3 preview
 
 Open **Workflows → PixelArtistry → UniMate → 01_UniMate_Animate_Rigged_GLB**.
-Select a rigged GLB from **UniMate Mesh Loader**, enter an action in **UniMate
-Mesh Sampler**, and queue the graph. The exported animated GLB appears in the
-preview and under `output/3d/Animations/`. A single prompt gives a 60-frame
-clip at 30 fps. Use one prompt per line to chain motions.
+In **Select a rigged GLB**, choose a saved input or click **Upload 3D Model**
+to add one. This is the same ComfyUI file picker used by SkinToken. If you
+select a different rig, clear the T-Rex **annotation** and **name** in
+**UniMate Mesh Preparation** first. Enter an action in **UniMate Mesh Sampler**
+and queue the graph. The animated GLB appears in the preview and under
+`output/3d/Animations/`. A single prompt gives a 60-frame clip at 30 fps.
+Use one prompt per line to chain motions.
 
 SkinToken's `rigged_path` can also connect directly to **UniMate Mesh
 Preparation**. Leave **annotation** blank for automatic offline joint

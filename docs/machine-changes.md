@@ -693,7 +693,8 @@ workflow and GLB download through the LAN frontend.
 ## UniMate skeletal animation in ComfyUI
 
 Added UniMate to the Direct3D-V3 preview using the existing GPU queue and
-headless Blender. The saved T-Rex workflow reuses the reviewed joint
-annotation. Verified rig preparation, sampling, Preview 3D, and GLB
-download through the LAN route. The walk clip retained 57 joints,
+headless Blender. The workflow uses the standard Load 3D file picker
+and retains the reviewed T-Rex joint annotation as its example. Verified
+rig preparation, sampling, Preview 3D, and GLB download through the LAN
+route. The walk clip retained 57 joints,
 19,992 triangles and the embedded texture. [Setup and pinned model sources](../system/comfyui/unimate/README.md).
