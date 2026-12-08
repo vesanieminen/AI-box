@@ -3,7 +3,7 @@
 Strata Terminal 0.2.28, Control 0.1.75.2 and Qwen CUDA 13 engine 0.1.73
 are installed side by side under `~/.local/share/strata-0.2.28`. The profile
 reuses the existing [Unsloth UD-IQ3_XXS weights and native pack](strata-unsloth-0211.md).
-It targets physical GPU 1, with one request slot, a 131,072-token text context,
+It targets physical GPU 1, with one request slot, a 262,144-token text context,
 4,096-token prefill chunks, INT8 KV and MTP4.
 
 The selector is `qwen3.8-flash-next-ud-iq3-xxs-0228-1gpu`. Its backend
@@ -59,18 +59,18 @@ live-derived selector configurations pass the installed llama-swap validator.
 
 The installed llama-swap service on LAN port 8000 served the UI, 14 local
 assets, health and Monitor metrics with a matching browser Origin. The engine
-reported 131,072 tokens, locked the PLE table in RAM and answered the arithmetic
-smoke test. NVIDIA process accounting placed Strata on GPU 1 at 23,344 MiB.
+reported 262,144 tokens, locked the PLE table in RAM and answered the arithmetic
+smoke test. NVIDIA process accounting showed Strata using about 23 GiB on GPU 1.
 The port 5875 socket check and 31 suspend-guard regression tests passed.
 
-A separate bounded test of the 128K settings read all 130,955 input tokens
-and retrieved three audit codes in 91 seconds. GPU memory peaked at
-23,514 MiB, the test used no swap, and system RAM available stayed above
-65 GiB. The test's PLE pages were reclaimable.
+With ComfyUI unloaded, a guarded LAN llama-swap request at the 256K
+settings read all 262,032 input tokens and retrieved three audit codes in
+191 seconds. The PLE table was locked in RAM, GPU 1 peaked at 23,516 MiB,
+and system RAM available stayed above 38.5 GiB.
 
-With the production PLE table locked, a 49,431-token chat request completed
+At the earlier 128K cap, with the PLE table locked, a 49,431-token chat request completed
 in 37 seconds and returned the expected audit code while ComfyUI generated a
 1024×1024 Qwen Image 2.1 INT8 PNG on GPU 0. Both routes were still ready
 afterward. Sampled GPU peaks were 15,770 MiB on GPU 0 and 23,514 MiB on GPU 1.
-Available system RAM stayed at or above 23,593 MiB. A simultaneous near-128K
-request and the BF16 or prompt-enhancer image workflows remain untested.
+Available system RAM stayed at or above 23,593 MiB. Simultaneous generation
+at the 256K settings and the BF16 or prompt-enhancer workflows remain untested.
