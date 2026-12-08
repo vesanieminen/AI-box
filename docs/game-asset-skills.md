@@ -34,7 +34,7 @@ For a separate Codex installation, copy the same skill directories to `${CODEX_H
 
 ## Requirements
 
-- **Generation** requires a reachable [Direct3D-V3 ComfyUI server](../system/comfyui/README.md#direct3d-v3-preview) with the workflow nodes and models installed. Use `--base-url` to target a different server. Prompt generation adds 3D framing and requests a transparent background. Use `--raw-image-prompt` to send the prompt verbatim. Repeat `--animation NAME=PROMPT` and add `--combine` for a custom bundled set.
+- **Generation** requires a reachable [Direct3D-V3 ComfyUI server](../system/comfyui/README.md#direct3d-v3-preview) with the workflow nodes and models installed. Use `--base-url` to target a different server. Prompt generation adds 3D framing and requests a transparent background. The default reference pose is neutral, with the head and gaze facing in the same direction as the torso. Use `--raw-image-prompt` to send the prompt verbatim. Repeat `--animation NAME=PROMPT` and add `--combine` for a custom bundled set.
 - The browser GLB caps embedded base-color textures at 1024 × 1024 and uses quality-90 JPEG for opaque materials. Textures that supply transparency use PNG. Run with Pillow installed or pass `--no-web-export` to skip this file.
 - **Bundling** runs locally with Python 3 and the GLBs.
 - **Review** can check GLB metadata with Python 3. Use Blender or the target engine for visual and playback verification. Blender MCP is optional for review.
