@@ -30,7 +30,8 @@
     "--spec-min-p",
     "0.70",
     "--ple-io",
-    "ram"
+    "ram",
+    "--vision"
   ],
   "cwd": "/home/vesanieminen/.local/share/strata-0.2.28/terminal",
   "tokenizer": "/mnt/data/models/strata-unsloth/packs/ud-iq3-xxs/tokenizer",
@@ -49,5 +50,12 @@
     "STRATA_HC_Q8": "1",
     "STRATA_ROUTE_TAIL_SKIP": "0"
   },
-  "drafting": "mtp"
+  "drafting": "mtp",
+  "vision": {
+    "exe": "/home/vesanieminen/.local/share/strata-0.2.28/engine/0.1.73-linux-x86_64-cuda-cuda13/strata-vision",
+    "mmproj": "/home/vesanieminen/.local/share/strata/models/mmproj-Qwen3.8-Flash-Next-BF16.gguf",
+    "model": "/mnt/data/models/strata-unsloth/UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf",
+    "gpu": false,
+    "max_tokens": 1024
+  }
 }

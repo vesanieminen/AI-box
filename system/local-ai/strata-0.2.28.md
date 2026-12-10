@@ -3,8 +3,10 @@
 Strata Terminal 0.2.28, Control 0.1.75.2 and Qwen CUDA 13 engine 0.1.73
 are installed side by side under `~/.local/share/strata-0.2.28`. The profile
 reuses the existing [Unsloth UD-IQ3_XXS weights and native pack](strata-unsloth-0211.md).
-It targets physical GPU 1, with one request slot, a 262,144-token text context,
-4,096-token prefill chunks, INT8 KV and MTP4.
+It targets physical GPU 1, with one request slot, a 262,144-token context,
+4,096-token prefill chunks, INT8 KV and MTP4. The bundled 0.1.73 vision reader
+encodes images on the CPU with a 1,024-token per-image limit. It uses the
+[existing BF16 vision projector](../../models/strata.json).
 
 The selector is `qwen3.8-flash-next-ud-iq3-xxs-0228-1gpu`. Its backend
 listens on loopback port 5875, which the suspend guard covers. The
@@ -15,7 +17,7 @@ for the UI and Monitor tab is
 
 ## Restore
 
-Restore the UD-IQ3_XXS assets and the captured configuration with
+Restore the UD-IQ3_XXS assets, BF16 vision projector and captured configuration with
 the normal dotfiles setup. From the repository root, apply the
 [pinned release manifest](strata-0.2.28.json) to a fresh runtime directory.
 
@@ -62,6 +64,15 @@ assets, health and Monitor metrics with a matching browser Origin. The engine
 reported 262,144 tokens, locked the PLE table in RAM and answered the arithmetic
 smoke test. NVIDIA process accounting showed Strata using about 23 GiB on GPU 1.
 The port 5875 socket check and 31 suspend-guard regression tests passed.
+
+With the CPU vision reader enabled, the installed LAN route served the HTML,
+all 14 local assets and Monitor metrics with a matching browser Origin.
+Both the llama-swap chat API and the upstream Strata chat API correctly
+identified synthetic solid-color images. Strata health reported vision
+enabled and the full 262,144-token limit. A combined image and document
+request read all 261,150 input tokens in 191 seconds, identified the image
+color and retrieved all three audit codes. GPU 1 peaked at 23,518 MiB
+while the ComfyUI route was idle.
 
 With ComfyUI unloaded, a guarded LAN llama-swap request at the 256K
 settings read all 262,032 input tokens and retrieved three audit codes in
