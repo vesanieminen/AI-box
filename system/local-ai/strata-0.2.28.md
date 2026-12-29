@@ -1,7 +1,8 @@
-# Strata 0.2.28 single-GPU Flash Next
+# Strata 0.2.28 single-GPU rollback runtime
 
-Strata Terminal 0.2.28, Control 0.1.75.2 and Qwen CUDA 13 engine 0.1.73
-are installed side by side under `~/.local/share/strata-0.2.28`. The profile
+The active route uses [Strata 0.2.45](strata-0.2.45.md). The retained rollback
+runtime includes Strata Terminal 0.2.28, Control 0.1.75.2 and Qwen CUDA 13
+engine 0.1.73 under `~/.local/share/strata-0.2.28`. The profile
 reuses the existing [Unsloth UD-IQ3_XXS weights and native pack](strata-unsloth-0211.md).
 It targets physical GPU 1, with one request slot, a 262,144-token context,
 4,096-token prefill chunks, INT8 KV and MTP4. The bundled 0.1.73 vision reader
@@ -44,15 +45,13 @@ for package in release["packages"]:
         assert hashlib.sha256(manifest.read_bytes()).hexdigest() == package["manifest_sha256"]
 (base / "runtime").mkdir(exist_ok=True)
 PY
-
-llama-swap -config system/local-ai/etc/llama-swap/config.yaml -validate
-sudo install -m644 system/local-ai/etc/llama-swap/config.yaml /etc/llama-swap/config.yaml
-sudo install -m755 system/local-ai/usr/local/libexec/ollama-idle-suspend.py /usr/local/libexec/ollama-idle-suspend.py
-sudo systemctl kill --kill-whom=main --signal=HUP llama-swap.service
-sudo systemctl restart ollama-idle-suspend.service
 ```
 
-## Verification
+To switch back, point the existing selector's runtime paths and display
+version to 0.2.28 in the llama-swap configuration, validate it with
+`llama-swap -config <config> -validate`, then reload llama-swap.
+
+## 0.2.28 baseline verification
 
 The stable release feed signature (sequence 149), both archive digests, the
 engine manifest signature and all packaged engine hashes passed verification.

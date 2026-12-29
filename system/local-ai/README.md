@@ -90,7 +90,7 @@ definitions are in `compose.yaml`.
 
 ### Available model IDs
 
-The routing matrix allows the single-GPU Strata 0.2.28 route and
+The routing matrix allows the single-GPU Strata 0.2.45 route and
 `comfyui-direct3d-v3` to run together. All other routes run alone.
 Switches that require eviction wait for active inference and stop the
 previous backend before starting another.
@@ -873,7 +873,7 @@ drains accepted image jobs before releasing the GPU for chat. Install the
 helper and create the container before applying this selector; see
 [ComfyUI setup and verification status](../comfyui/README.md).
 
-For simultaneous chat and image work, open [single-GPU Strata](strata-0.2.28.md)
+For simultaneous chat and image work, open [single-GPU Strata](strata-0.2.45.md)
 and use the [Direct3D-V3 ComfyUI route](../comfyui/README.md#direct3d-v3-preview).
 
 ## Additional Strata 0.2.8 backends

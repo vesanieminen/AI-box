@@ -343,6 +343,10 @@
     "source": "dot_local/share/strata-0.2.28/config/ud-iq3-xxs-1gpu.json",
     "sha256": "48150db43b5a8b2cdb1ec09e1d34bc2e3dc7f0c96fd910062f1cc63fbee7935e"
   },
+  ".local/share/strata-0.2.45/config/ud-iq3-xxs-1gpu.json": {
+    "source": "dot_local/share/strata-0.2.45/config/ud-iq3-xxs-1gpu.json",
+    "sha256": "a8fc748031ccab52f0e7041ae94fce9db1059d0347c75a0f00d0263071c08b35"
+  },
   ".local/share/strata-0.2.7/config/deepseek-iq2-xs.json": {
     "source": "dot_local/share/strata-0.2.7/config/private_deepseek-iq2-xs.json",
     "sha256": "3b2a547f281b6b7341d301902de368bd0491d4169ae0aa2f3094bf900cc1c7b6"
