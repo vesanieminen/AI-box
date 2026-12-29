@@ -644,13 +644,14 @@ both streaming and non-streaming requests.
 
 ## Qwen4 35B-A3B Q4 XL and Q8 XL
 
-Registered the Strata 0.2.26 Q4 XL and llama.cpp Q8 XL profiles in the
-exclusive GPU group and suspend guard. Verified text and image requests on
-Strata, including its LAN UI, assets and monitor, and verified image input on
-Q8 XL. [Strata restore and verification](../system/local-ai/strata-0.2.26.md)
-
-The Strata Parallel 2 and Parallel 4 profiles are registered with 512K per
-slot. Both passed concurrent decode, vision, LAN UI and monitor checks.
+Strata 0.2.45 serves Q4 XL across both RTX 3090s in single-request, Parallel 2
+and Parallel 4 profiles, with a reported 512K context per slot. The existing
+model IDs and LAN URLs are stable. All three profiles passed text and image
+inference and served the LAN UI, assets and Monitor metrics with a browser
+Origin header. The parallel profiles used all configured slots concurrently.
+The exclusive GPU group and suspend guard cover these profiles and the
+llama.cpp Q8 XL profile, which also passed image input.
+[Strata restore and verification](../system/local-ai/strata-qwen4-q4-xl.md)
 
 [Q8 XL restore and verification](../system/local-ai/README.md#qwen4-35b-a3b-q8-xl)
 

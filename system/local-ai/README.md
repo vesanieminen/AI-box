@@ -1147,5 +1147,5 @@ The live LAN API identified a red image, and the backend reported vision
 enabled and a 131,072-token context. A prompt near the context limit remains
 untested.
 
-[Qwen4 Q4 XL on Strata 0.2.26](strata-0.2.26.md) documents the separate
-native Strata route and its LAN UI.
+[Qwen4 Q4 XL on Strata 0.2.45](strata-qwen4-q4-xl.md) documents the
+single-request, Parallel 2 and Parallel 4 routes and their LAN UIs.

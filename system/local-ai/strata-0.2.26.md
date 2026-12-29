@@ -1,6 +1,7 @@
-# Qwen4 35B-A3B on Strata 0.2.26
+# Qwen4 35B-A3B on Strata 0.2.26 rollback runtime
 
-The `qwen4-35b-a3b-q4-xl-strata-0226` route uses the CUDA 13 Qwen4 engine
+The active profiles use [Strata 0.2.45](strata-qwen4-q4-xl.md). The retained
+0.2.26 profile for `qwen4-35b-a3b-q4-xl-strata-0226` uses the CUDA 13 Qwen4 engine
 0.1.74, the Unsloth Q4 XL checkpoint, both RTX 3090s, a 524,288-token context
 and INT8 KV cache. The MTP draft layer uses two speculative tokens when the
 engine enables it. The BF16 image projector runs on the CPU. The LAN UI and
@@ -76,11 +77,11 @@ PY
 )
 ```
 
-Apply the captured profiles with Chezmoi and restore the llama-swap
-configuration and suspend guard from the
-[local AI instructions](README.md#qwen4-35b-a3b-q8-xl).
+Apply the captured profiles with Chezmoi. To switch back, point the three
+existing selectors' runtime paths and display versions to 0.2.26 in the
+llama-swap configuration, validate it, and reload llama-swap.
 
-## Verification
+## 0.2.26 baseline verification
 
 The Q4 XL shards and release archives passed checksum verification. The live
 engine reported both GPUs, all 10,240 expert slots in VRAM, INT8 KV with

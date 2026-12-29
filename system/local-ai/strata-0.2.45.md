@@ -11,6 +11,9 @@ The configured model ID is `qwen3.8-flash-next-ud-iq3-xxs-0228-1gpu`.
 The backend port is 5875 on loopback. The existing LAN UI and Monitor URL is
 <http://192.168.0.181:8000/upstream/qwen3.8-flash-next-ud-iq3-xxs-0228-1gpu/>.
 
+The same release installation also includes the [Qwen4 Q4 XL profiles](strata-qwen4-q4-xl.md),
+which use a separate engine from the pinned manifest.
+
 ## Restore
 
 Restore the UD-IQ3_XXS assets, BF16 vision projector and captured configuration with

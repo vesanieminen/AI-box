@@ -343,6 +343,18 @@
     "source": "dot_local/share/strata-0.2.28/config/ud-iq3-xxs-1gpu.json",
     "sha256": "48150db43b5a8b2cdb1ec09e1d34bc2e3dc7f0c96fd910062f1cc63fbee7935e"
   },
+  ".local/share/strata-0.2.45/config/qwen4-q4-xl-p2.json": {
+    "source": "dot_local/share/strata-0.2.45/config/qwen4-q4-xl-p2.json",
+    "sha256": "941e1cf653994d27d66b01112871bfc4b9d41981d0b8097ab6a5307a18f66507"
+  },
+  ".local/share/strata-0.2.45/config/qwen4-q4-xl-p4.json": {
+    "source": "dot_local/share/strata-0.2.45/config/qwen4-q4-xl-p4.json",
+    "sha256": "5c0709138156b3ed03c4ea5ee14fc70ab335b2ded6324125b4bbc93b961134c8"
+  },
+  ".local/share/strata-0.2.45/config/qwen4-q4-xl.json": {
+    "source": "dot_local/share/strata-0.2.45/config/qwen4-q4-xl.json",
+    "sha256": "aeb5cc98422a9b76a755c54611a912aa93a747afb06fcde90edef948eb48e469"
+  },
   ".local/share/strata-0.2.45/config/ud-iq3-xxs-1gpu.json": {
     "source": "dot_local/share/strata-0.2.45/config/ud-iq3-xxs-1gpu.json",
     "sha256": "a8fc748031ccab52f0e7041ae94fce9db1059d0347c75a0f00d0263071c08b35"
