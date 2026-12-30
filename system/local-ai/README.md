@@ -90,7 +90,7 @@ definitions are in `compose.yaml`.
 
 ### Available model IDs
 
-The routing matrix allows the single-GPU Strata 0.2.45 route and
+The routing matrix allows the single-GPU Strata 0.2.46 route and
 `comfyui-direct3d-v3` to run together. All other routes run alone.
 Switches that require eviction wait for active inference and stop the
 previous backend before starting another.
@@ -873,7 +873,7 @@ drains accepted image jobs before releasing the GPU for chat. Install the
 helper and create the container before applying this selector; see
 [ComfyUI setup and verification status](../comfyui/README.md).
 
-For simultaneous chat and image work, open [single-GPU Strata](strata-0.2.45.md)
+For simultaneous chat and image work, open [single-GPU Strata](strata-0.2.46.md)
 and use the [Direct3D-V3 ComfyUI route](../comfyui/README.md#direct3d-v3-preview).
 
 ## Additional Strata 0.2.8 backends
@@ -923,9 +923,9 @@ fallback with DFly2 and vision as `hy4-flash-sq-96` on port 5845. Its pinned
 and live validation status are recorded in the installation instructions.
 SQ-128 remains the main Hy4 option.
 
-## Dual-GPU Qwen3.8 Flash Next on Strata 0.2.45
+## Dual-GPU Qwen3.8 Flash Next on Strata 0.2.46
 
-[The sixteen Flash Next profiles](strata-flash-next-dual-gpu.md) run on CUDA
+[The sixteen Flash Next profiles](strata-0.2.46.md) run on CUDA
 13 engine 0.1.97. They cover IQ3_S, Swift 1.5 IQ3_S and eight local Unsloth
 quantizations, including six Parallel 2 profiles. llama-swap serves their
 LAN UI and Monitor on port 8000.
@@ -1146,5 +1146,5 @@ The live LAN API identified a red image, and the backend reported vision
 enabled and a 131,072-token context. A prompt near the context limit remains
 untested.
 
-[Qwen4 Q4 XL on Strata 0.2.45](strata-qwen4-q4-xl.md) documents the
+[Qwen4 Q4 XL on Strata 0.2.46](strata-0.2.46.md) documents the
 single-request, Parallel 2 and Parallel 4 routes and their LAN UIs.

@@ -579,27 +579,15 @@ with LAN UI/monitor through llama-swap and backend connections covered by the
 suspend guard. No packages are added; SQ-128 stays the main Hy4 option.
 [Restore, provenance and validation status](../system/local-ai/strata-hy4-sq96.md).
 
-## Strata 0.2.45 single-GPU Flash Next
+## Flash Next on Strata 0.2.46
 
-Strata 0.2.45 serves the existing UD-IQ3_XXS weights on GPU 1 with a
-262,144-token context, 4,096-token prefill chunks and CPU vision.
-The existing model ID and LAN URL are stable. llama-swap serves the
-UI, assets and Monitor metrics with a matching browser Origin. Text
-inference and synthetic image recognition passed through the live route.
-The suspend guard covers backend port 5875. The routing matrix permits
-the Strata profile and GPU 0 `comfyui-direct3d-v3` to coexist.
-[Pinned packages and restore steps](../system/local-ai/strata-0.2.45.md).
-
-## Dual-GPU Qwen3.8 Flash Next on Strata 0.2.45
-
-Strata Terminal 0.2.45 and CUDA 13 engine 0.1.97 serve sixteen Flash Next
-profiles across both RTX 3090s, including Swift 1.5 IQ3_S and six Parallel 2
-profiles. The model IDs and LAN URLs are stable. All sixteen passed text and
-image inference and served the LAN UI, assets and Monitor metrics with a
-browser Origin header. Each reported a 262,144-token context and all six
-parallel profiles used both slots concurrently. Backend ports 5851–5866
-are covered by the AI-aware suspend guard.
-[Restore, route IDs and verification](../system/local-ai/strata-flash-next-dual-gpu.md).
+Strata Terminal 0.2.46 and CUDA 13 engine 0.1.97 serve the existing
+single-GPU UD-IQ3_XXS profile and sixteen dual-GPU Flash Next profiles,
+including Swift 1.5 IQ3_S and six Parallel 2 profiles. All report a 256K
+context. The routing matrix permits the single-GPU profile on GPU 1 and
+Direct3D-V3 on GPU 0 to coexist. The suspend guard covers ports 5851–5866
+and 5875.
+[Canonical IDs, restore and verification](../system/local-ai/strata-0.2.46.md).
 
 ## Inkling 2 Mini SQ-20
 
@@ -645,14 +633,11 @@ both streaming and non-streaming requests.
 
 ## Qwen4 35B-A3B Q4 XL and Q8 XL
 
-Strata 0.2.45 serves Q4 XL across both RTX 3090s in single-request, Parallel 2
-and Parallel 4 profiles, with a reported 512K context per slot. The existing
-model IDs and LAN URLs are stable. All three profiles passed text and image
-inference and served the LAN UI, assets and Monitor metrics with a browser
-Origin header. The parallel profiles used all configured slots concurrently.
-The exclusive GPU group and suspend guard cover these profiles and the
-llama.cpp Q8 XL profile, which also passed image input.
-[Strata restore and verification](../system/local-ai/strata-qwen4-q4-xl.md)
+Strata 0.2.46 serves Q4 XL across both RTX 3090s in single-request, Parallel 2
+and Parallel 4 profiles with a reported 512K context per slot. The exclusive
+GPU group and suspend guard cover these profiles and the llama.cpp Q8 XL
+profile, which also passed image input.
+[Canonical IDs, restore and verification](../system/local-ai/strata-0.2.46.md)
 
 [Q8 XL restore and verification](../system/local-ai/README.md#qwen4-35b-a3b-q8-xl)
 

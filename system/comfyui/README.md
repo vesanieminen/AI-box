@@ -79,7 +79,7 @@ The [Direct3D-V3 route](http://192.168.0.181:8000/upstream/comfyui-direct3d-v3/)
 uses the native preview from [ComfyUI PR #18144](https://github.com/Comfy-Org/ComfyUI/pull/18144)
 at commit `59789a7f786c4dcee4926556472810861aee3c90`. The container uses
 GPU 0, and llama-swap can keep it loaded with
-[single-GPU Strata 0.2.45 on GPU 1](../local-ai/strata-0.2.45.md). The browser
+[single-GPU Strata 0.2.46 on GPU 1](../local-ai/strata-0.2.46.md). The browser
 route starts it on demand and proxies the loopback backend on port 8190.
 The queue guard drains jobs before a GPU handover, and the suspend service
 checks the same backend.

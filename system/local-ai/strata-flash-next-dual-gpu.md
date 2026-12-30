@@ -1,5 +1,8 @@
 # Dual-GPU Qwen3.8 Flash Next on Strata 0.2.45
 
+The active profiles and canonical IDs are documented in the
+[Strata 0.2.46 guide](strata-0.2.46.md). This guide records 0.2.45 and its model assets.
+
 Strata Terminal 0.2.45 and the CUDA 13 Qwen engine 0.1.97 serve sixteen
 profiles across both RTX 3090s, using the existing weights, tokenizers,
 projectors and MTP assets. Each profile is configured for 262,144 tokens,

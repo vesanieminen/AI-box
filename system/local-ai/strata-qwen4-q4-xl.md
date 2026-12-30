@@ -1,5 +1,8 @@
 # Qwen4 35B-A3B Q4 XL on Strata 0.2.45
 
+The active profiles and canonical IDs are documented in the
+[Strata 0.2.46 guide](strata-0.2.46.md). This guide records 0.2.45 and its model assets.
+
 The Q4 XL routes use Strata Terminal 0.2.45 and the Qwen4 CUDA 13 engine
 0.1.97. They share the Unsloth Q4 XL GGUF and prepared runtime files with
 the retained [0.2.26 installation](strata-0.2.26.md#restore), and run across

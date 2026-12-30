@@ -1,5 +1,8 @@
 # Strata 0.2.45 single-GPU Flash Next
 
+The active profiles and canonical IDs are documented in the
+[Strata 0.2.46 guide](strata-0.2.46.md). This guide records 0.2.45 and its model assets.
+
 Strata Terminal 0.2.45, Control 0.1.97 and the CUDA 13 engine 0.1.97
 are installed side by side under `~/.local/share/strata-0.2.45`. The profile
 uses the existing [Unsloth UD-IQ3_XXS weights and native pack](strata-unsloth-0211.md)

@@ -1,0 +1,31 @@
+{
+  "release": "v0.2.46",
+  "directory": "~/.local/share/strata-0.2.46",
+  "feed_sequence": 172,
+  "signing_key": "5d1bc23abbeffd0d",
+  "packages": [
+    {
+      "name": "strata-control-0.1.98-linux-x86_64.tar.gz",
+      "size": 97393274,
+      "digest": "sha256:30abf11c5e81b180e527f59200f690856aded0c34424aad38ad275dfe5c04f3e",
+      "browser_download_url": "https://github.com/Niko1221/Strata/releases/download/v0.2.46/strata-control-0.1.98-linux-x86_64.tar.gz",
+      "directory": "terminal"
+    },
+    {
+      "name": "strata-engine-0.1.97-linux-x86_64-cuda-cuda13.tar.gz",
+      "size": 814583192,
+      "digest": "sha256:691f44f108405abf2a4bfeec713cb62475ba2f7abbc8d8a4c4ddabcacb98bdc7",
+      "browser_download_url": "https://github.com/Niko1221/Strata/releases/download/v0.2.45/strata-engine-0.1.97-linux-x86_64-cuda-cuda13.tar.gz",
+      "directory": "engine/0.1.97-linux-x86_64-cuda-cuda13",
+      "manifest_sha256": "fe14aea0d37c2ddcabca4fd7f5dd5d26d0719830bfc40a241ae3a2506727a773"
+    },
+    {
+      "name": "strata-q4-lite-0.1.97-linux-x86_64-cuda-cuda13.tar.gz",
+      "size": 839840232,
+      "digest": "sha256:b05784a8328cbe0921af430a30e5d5912e0f54877ea9f1feff153fc577f57fce",
+      "browser_download_url": "https://github.com/Niko1221/Strata/releases/download/v0.2.45/strata-q4-lite-0.1.97-linux-x86_64-cuda-cuda13.tar.gz",
+      "directory": "engine/q4-lite-0.1.97-linux-x86_64-cuda-cuda13",
+      "manifest_sha256": "b831f67b0835c0a2704263fabf5392556ca01339ac80c08e1a20a207886af584"
+    }
+  ]
+}
