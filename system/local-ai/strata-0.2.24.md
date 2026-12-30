@@ -1,6 +1,7 @@
-# Strata 0.2.24 Qwen3.8 Flash Next
+# Strata 0.2.24 dual-GPU Flash Next rollback runtime
 
-Strata Terminal 0.2.24 and the CUDA 13 Qwen engine 0.1.72 are installed under
+The active profiles use [Strata 0.2.45](strata-flash-next-dual-gpu.md).
+The rollback runtime retains Strata Terminal 0.2.24 and the CUDA 13 Qwen engine 0.1.72 are installed under
 `~/.local/share/strata-0.2.24`. The sixteen profiles reuse locally stored weights,
 tokenizers, projectors and MTP assets. Swift 1.5 uses its own projector and a
 native pack generated from its two shards. Swift's first shard contains its
@@ -74,14 +75,13 @@ STRATA_GGUF_PY="$HOME/.local/share/llama.cpp/source/gguf-py" \
   "$strata_terminal/python/bin/python3" "$strata_terminal/tools/iq_pack.py" \
   --gguf "$swift_dir"/models/IQ3_S/*00001-of-00002.gguf \
   --out "$swift_dir/packs/iq3_s"
-llama-swap -config system/local-ai/etc/llama-swap/config.yaml -validate
-sudo install -m644 system/local-ai/etc/llama-swap/config.yaml /etc/llama-swap/config.yaml
-sudo install -m755 system/local-ai/usr/local/libexec/ollama-idle-suspend.py /usr/local/libexec/ollama-idle-suspend.py
-sudo systemctl kill --kill-whom=main --signal=HUP llama-swap.service
-sudo systemctl restart ollama-idle-suspend.service
 ```
 
-## Verification
+To switch back, point the existing selectors' runtime paths and display
+versions to 0.2.24 in the llama-swap configuration, validate it, and reload
+llama-swap.
+
+## 0.2.24 baseline verification
 
 The stable release feed signature (sequence 140), both archive digests, the
 engine manifest signature and all packaged engine hashes verified. The CLI

@@ -923,13 +923,12 @@ fallback with DFly2 and vision as `hy4-flash-sq-96` on port 5845. Its pinned
 and live validation status are recorded in the installation instructions.
 SQ-128 remains the main Hy4 option.
 
-## Strata 0.2.24 Qwen3.8 Flash Next
+## Dual-GPU Qwen3.8 Flash Next on Strata 0.2.45
 
-[Strata 0.2.24](strata-0.2.24.md) adds sixteen Qwen Flash Next routes with CUDA
-13 engine 0.1.72. They cover the standard IQ3_S, Swift 1.5 IQ3_S and all eight
-local Unsloth quantizations, with Parallel 2 profiles for the six quantizations
-already configured for two requests. LAN UI and monitoring use llama-swap on
-port 8000. The 0.2.8 boot preload and default vLLM profile are retained.
+[The sixteen Flash Next profiles](strata-flash-next-dual-gpu.md) run on CUDA
+13 engine 0.1.97. They cover IQ3_S, Swift 1.5 IQ3_S and eight local Unsloth
+quantizations, including six Parallel 2 profiles. llama-swap serves their
+LAN UI and Monitor on port 8000.
 
 ## Inkling 2 Mini SQ-20
 

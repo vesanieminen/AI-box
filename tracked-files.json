@@ -343,6 +343,18 @@
     "source": "dot_local/share/strata-0.2.28/config/ud-iq3-xxs-1gpu.json",
     "sha256": "48150db43b5a8b2cdb1ec09e1d34bc2e3dc7f0c96fd910062f1cc63fbee7935e"
   },
+  ".local/share/strata-0.2.45/config/iq3-s-p2.json": {
+    "source": "dot_local/share/strata-0.2.45/config/iq3-s-p2.json",
+    "sha256": "f609ab8d1dd8645adf7de9f66093eeaa8c99fce7a07b4af0a1f2aa035085e1a6"
+  },
+  ".local/share/strata-0.2.45/config/iq3-s.json": {
+    "source": "dot_local/share/strata-0.2.45/config/iq3-s.json",
+    "sha256": "b7af66af152031597471490abf2ae58c0d72418f8e271753fab2886ce672adc7"
+  },
+  ".local/share/strata-0.2.45/config/q8-0.json": {
+    "source": "dot_local/share/strata-0.2.45/config/q8-0.json",
+    "sha256": "33719d526ed82f7e76591e914e4a88000504e98f266c8f612955bfd786d8c116"
+  },
   ".local/share/strata-0.2.45/config/qwen4-q4-xl-p2.json": {
     "source": "dot_local/share/strata-0.2.45/config/qwen4-q4-xl-p2.json",
     "sha256": "941e1cf653994d27d66b01112871bfc4b9d41981d0b8097ab6a5307a18f66507"
@@ -355,9 +367,61 @@
     "source": "dot_local/share/strata-0.2.45/config/qwen4-q4-xl.json",
     "sha256": "aeb5cc98422a9b76a755c54611a912aa93a747afb06fcde90edef948eb48e469"
   },
+  ".local/share/strata-0.2.45/config/swift-iq3-s.json": {
+    "source": "dot_local/share/strata-0.2.45/config/swift-iq3-s.json",
+    "sha256": "106436f3c4b5de6295d48d5697f6425ea67ca5c3e1b40c13918c788aeb7570a3"
+  },
   ".local/share/strata-0.2.45/config/ud-iq3-xxs-1gpu.json": {
     "source": "dot_local/share/strata-0.2.45/config/ud-iq3-xxs-1gpu.json",
     "sha256": "a8fc748031ccab52f0e7041ae94fce9db1059d0347c75a0f00d0263071c08b35"
+  },
+  ".local/share/strata-0.2.45/config/ud-iq3-xxs-p2.json": {
+    "source": "dot_local/share/strata-0.2.45/config/ud-iq3-xxs-p2.json",
+    "sha256": "7ac3137e883a7b4624ccb12bd52e037d685d133941fbb9232303da9d636aa640"
+  },
+  ".local/share/strata-0.2.45/config/ud-iq3-xxs.json": {
+    "source": "dot_local/share/strata-0.2.45/config/ud-iq3-xxs.json",
+    "sha256": "8318c7a6966a348602389fc17d111597e098ce2b93c1d1fcd6fc69da8e27bb8a"
+  },
+  ".local/share/strata-0.2.45/config/ud-iq4-xs-p2.json": {
+    "source": "dot_local/share/strata-0.2.45/config/ud-iq4-xs-p2.json",
+    "sha256": "aa1d47263a8e09d8956b40f1b7c7546780133946ee547ce45d94cca62d3a919d"
+  },
+  ".local/share/strata-0.2.45/config/ud-iq4-xs-v31-p2.json": {
+    "source": "dot_local/share/strata-0.2.45/config/ud-iq4-xs-v31-p2.json",
+    "sha256": "de7a403ad0567ccd08ceb94d4ff716097dec5769839d966c945f106990c7535f"
+  },
+  ".local/share/strata-0.2.45/config/ud-iq4-xs-v31.json": {
+    "source": "dot_local/share/strata-0.2.45/config/ud-iq4-xs-v31.json",
+    "sha256": "4cf7b9b9922248baefeb9ca4c4a8dea5e95cccb342581780567209b411ad5647"
+  },
+  ".local/share/strata-0.2.45/config/ud-iq4-xs.json": {
+    "source": "dot_local/share/strata-0.2.45/config/ud-iq4-xs.json",
+    "sha256": "b209a7022935375963c297923099f45711c300b42e620aeed3074b2efeadf65b"
+  },
+  ".local/share/strata-0.2.45/config/ud-q3-k-xl-p2.json": {
+    "source": "dot_local/share/strata-0.2.45/config/ud-q3-k-xl-p2.json",
+    "sha256": "7a3f1269769f8d5e5b89c3d5df3dfffbfa7c4eabdf3d77051b3f8e664b844e5c"
+  },
+  ".local/share/strata-0.2.45/config/ud-q3-k-xl.json": {
+    "source": "dot_local/share/strata-0.2.45/config/ud-q3-k-xl.json",
+    "sha256": "32b1d3ee5bdddf83f0d7e931fdfd230f6edf0d1d3305ca82f2431ca3773ee104"
+  },
+  ".local/share/strata-0.2.45/config/ud-q4-k-xl-p2.json": {
+    "source": "dot_local/share/strata-0.2.45/config/ud-q4-k-xl-p2.json",
+    "sha256": "c6cbda4b5155720e7ffc5fe80a6e719a73d212da4dcb3317be057a1b886cf43a"
+  },
+  ".local/share/strata-0.2.45/config/ud-q4-k-xl.json": {
+    "source": "dot_local/share/strata-0.2.45/config/ud-q4-k-xl.json",
+    "sha256": "a23230349a60944e16eef7409979df6dd5411bc976ad199be577587e3da6487e"
+  },
+  ".local/share/strata-0.2.45/config/ud-q5-k-xl.json": {
+    "source": "dot_local/share/strata-0.2.45/config/ud-q5-k-xl.json",
+    "sha256": "1ac539aea4a5058975d48e0fe092a72809d2d02cf8055f12c057a108ea914298"
+  },
+  ".local/share/strata-0.2.45/config/ud-q6-k-xl.json": {
+    "source": "dot_local/share/strata-0.2.45/config/ud-q6-k-xl.json",
+    "sha256": "9e1a988afc4f90fd8fa136b931022818d48700b85ec898bd53c57fc0a41e9ca7"
   },
   ".local/share/strata-0.2.7/config/deepseek-iq2-xs.json": {
     "source": "dot_local/share/strata-0.2.7/config/private_deepseek-iq2-xs.json",

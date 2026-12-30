@@ -590,15 +590,16 @@ The suspend guard covers backend port 5875. The routing matrix permits
 the Strata profile and GPU 0 `comfyui-direct3d-v3` to coexist.
 [Pinned packages and restore steps](../system/local-ai/strata-0.2.45.md).
 
-## Strata 0.2.24 Qwen3.8 Flash Next
+## Dual-GPU Qwen3.8 Flash Next on Strata 0.2.45
 
-Strata Terminal 0.2.24 and CUDA 13 engine 0.1.72 serve ten local Flash Next
-quantizations through llama-swap, including the verified Swift 1.5 IQ3_S
-weights. Six of the quantizations also have two-request profiles. The sixteen
-routes use loopback ports 5851–5866 and join the AI-aware suspend guard. The
-LAN UI and monitor are available through port 8000. The boot service, 0.2.8
-preload and vLLM default profile are retained.
-[Restore, route IDs and verification](../system/local-ai/strata-0.2.24.md).
+Strata Terminal 0.2.45 and CUDA 13 engine 0.1.97 serve sixteen Flash Next
+profiles across both RTX 3090s, including Swift 1.5 IQ3_S and six Parallel 2
+profiles. The model IDs and LAN URLs are stable. All sixteen passed text and
+image inference and served the LAN UI, assets and Monitor metrics with a
+browser Origin header. Each reported a 262,144-token context and all six
+parallel profiles used both slots concurrently. Backend ports 5851–5866
+are covered by the AI-aware suspend guard.
+[Restore, route IDs and verification](../system/local-ai/strata-flash-next-dual-gpu.md).
 
 ## Inkling 2 Mini SQ-20
 
