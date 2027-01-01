@@ -433,6 +433,8 @@ the shared model library and keeps its workflows and outputs in
 The same workspace serves Qwen Image App Mode, LTX 2.3 video, YuE2 audio,
 and Pixal3D or TRELLIS.2. The migrated presets passed short image, video,
 audio, and 3D runs with only GPU 0 visible to ComfyUI.
+The llama-swap matrix lets ComfyUI run with either single-GPU Flash Next
+UD-IQ3_XXS chat profile on GPU 1, including the two-slot profile.
 [Workspace and restore details](../system/comfyui/README.md#game-assets-on-comfyui-0500).
 
 ## UltraTex and VecShape in the Direct3D-V3 preview

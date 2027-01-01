@@ -84,8 +84,9 @@ definitions are in `compose.yaml`.
 
 ### Available model IDs
 
-The routing matrix allows the single-GPU Strata 0.2.48 route and
-`comfyui_auto` to run together. All other routes run alone.
+The routing matrix allows either single-GPU Flash Next UD-IQ3_XXS chat
+profile to run with `comfyui_auto`. The chat profiles use GPU 1 and
+ComfyUI uses GPU 0. Other routes run alone.
 Switches that require eviction wait for active inference and stop the
 previous backend before starting another.
 
@@ -592,8 +593,11 @@ tool use and general model/vision quality remain unverified.
 The selector serves one [ComfyUI workspace](../comfyui/README.md) at
 `/comfyui/`. The `comfyui_auto` route starts ComfyUI v0.50.0 on GPU 0,
 and the lifecycle helper drains accepted jobs before releasing the GPU.
-For simultaneous chat and ComfyUI work, use
-[single-GPU Strata](strata-0.2.48.md) on GPU 1.
+For simultaneous chat and ComfyUI work, choose
+`qwen3.8-flash-next-ud-iq3-xxs-1gpu` or
+`qwen3.8-flash-next-ud-iq3-xxs-1gpu-p2` in
+[Strata](strata-0.2.48.md). Both use GPU 1. The `-p2` profile serves two
+concurrent requests.
 
 ## Strata 0.2.48
 

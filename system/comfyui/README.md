@@ -321,8 +321,9 @@ showed small pixel differences even with identical seeds.
 
 ## GPU use and suspend
 
-The matrix lets `comfyui_auto` share the machine with single-GPU Strata on
-GPU 1. Switching to an incompatible backend drains and stops ComfyUI before
+The matrix lets `comfyui_auto` share the machine with either Flash Next
+UD-IQ3_XXS single-GPU chat profile on GPU 1. Switching to an incompatible
+backend drains and stops ComfyUI before
 releasing GPU 0. The boot service preloads Strata 0.2.48 Flash Next IQ3_S.
 Idle browser WebSockets allow the selector to switch backends.
 

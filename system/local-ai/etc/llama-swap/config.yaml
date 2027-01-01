@@ -1146,7 +1146,8 @@
       "settings": {
         "matrix": {
           "sets": {
-            "strata-and-comfyui": "qwen3.8-flash-next-ud-iq3-xxs-1gpu & comfyui_auto"
+            "strata-and-comfyui": "qwen3.8-flash-next-ud-iq3-xxs-1gpu & comfyui_auto",
+            "strata-p2-and-comfyui": "qwen3.8-flash-next-ud-iq3-xxs-1gpu-p2 & comfyui_auto"
           }
         }
       }
