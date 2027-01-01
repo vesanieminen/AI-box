@@ -58,13 +58,13 @@ The same workspace lists the migrated presets under **Image**, **Video**,
 | Folder | Saved presets |
 | --- | --- |
 | **Image** | Qwen Image 2.1 Text to Image, Qwen Imagine 2.1, and Qwen Image 2.1 App Mode |
-| **Video** | LTX 2.3 I2V, Context Windows, and Single GPU Encoding and Decode |
+| **Video** | LTX 2.3 I2V and LTX 2.3 I2V – Context Windows |
 | **Audio** | YuE2 Text to Music |
 | **3D** | Pixal3D or TRELLIS.2 Image to Model and Direct3D-V3 512 Mesh Refinement |
 
 Keep the saved JSONs and their referenced input images with your ComfyUI
-data backup. The LTX preset formerly labeled **GPU 1 Encoding and Decode**
-uses `default` for both **Select CLIP Device** and **Select VAE Device**.
+data backup. The migrated **Single GPU Encoding and Decode** preset is in
+`~/.local/share/comfyui-texture-v050/user/default/workflow-archive/Video/`.
 The migrated Direct3D-V3 512 graph uses **Load 3D (Advanced)** and connects
 its `model_3d` output to **Get 3D Components**. The checkpoint is
 `direct3d_v3_512_fp32.safetensors`.
@@ -76,7 +76,7 @@ workspace's `user/default/workflows/Image/` directory.
 
 Validation on one RTX 3090 covered the two Qwen text-to-image presets,
 App Mode, Qwen image edit, an eight-second YuE2 FLAC, both modes of the
-Pixal3D or TRELLIS.2 workflow, and Direct3D-V3 mesh refinement. The three
+Pixal3D or TRELLIS.2 workflow, and Direct3D-V3 mesh refinement. Both active
 LTX presets produced playable 512 × 320 video with audio at 24 fps using
 one-second test settings. Their longer saved settings were kept.
 
