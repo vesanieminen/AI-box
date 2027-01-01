@@ -19,7 +19,7 @@ SKILL_ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = SKILL_ROOT / "assets"
 COMBINER = SKILL_ROOT.parent / "combine-glb-animations" / "scripts" / "combine.py"
 WEB_EXPORTER = COMBINER.with_name("web_export.py")
-DEFAULT_URL = "http://192.168.0.181:8000/upstream/comfyui-direct3d-v3"
+DEFAULT_URL = "http://192.168.0.181:8000/upstream/comfyui-texture-v050"
 
 REFERENCE_FRAMING = (
     "Create a single full-body reference for 3D reconstruction. Preserve the character's design, "

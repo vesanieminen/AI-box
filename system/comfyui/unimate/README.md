@@ -1,6 +1,7 @@
-# UniMate animation in the Direct3D-V3 preview
+# UniMate animation in ComfyUI
 
-Open **Workflows → PixelArtistry → UniMate → 01_UniMate_Animate_Rigged_GLB**.
+In [Game Assets](../README.md#game-assets-on-comfyui-0500), open
+**Workflows → PixelArtistry → UniMate → 01_UniMate_Animate_Rigged_GLB**.
 In **Select a rigged GLB**, choose a saved input or click **Upload 3D Model**
 to add one. This is the same ComfyUI file picker used by SkinToken.
 Enter an action in **UniMate Mesh Sampler** and queue the graph.
@@ -31,12 +32,13 @@ run and FLAN-T5 files if they are missing.
 ```bash
 (
   set -euo pipefail
-  preview="$HOME/.local/share/comfyui-direct3d-v3"
+  # For the older preview, set COMFYUI_GAME_ASSET_DATA to its data directory.
+  data="${COMFYUI_GAME_ASSET_DATA:-$HOME/.local/share/comfyui-texture-v050}"
   run=unimate_uniml3d_f60_v3
   model_revision=174fc755ec248d0c98f27759b7a95648e7f05905
   encoder_revision=7bcac572ce56db69c1ea7c8af255c5d7c9672fc2
   model_dir="$HOME/.local/share/comfyui/models/unimate/$run"
-  encoder="$preview/cache/huggingface/hub/models--google--flan-t5-base"
+  encoder="$data/cache/huggingface/hub/models--google--flan-t5-base"
   mkdir -p "$model_dir/checkpoints" "$encoder/snapshots/$encoder_revision" "$encoder/refs"
   fetch() {
     local url="$1" destination="$2"
@@ -57,7 +59,7 @@ run and FLAN-T5 files if they are missing.
     | sha256sum --check
   printf '%s' "$encoder_revision" > "$encoder/refs/main"
   install -Dm644 unimate/01_UniMate_Animate_Rigged_GLB.json \
-    "$preview/user/default/workflows/PixelArtistry/UniMate/01_UniMate_Animate_Rigged_GLB.json"
+    "$data/user/default/workflows/PixelArtistry/UniMate/01_UniMate_Animate_Rigged_GLB.json"
 )
 ```
 
@@ -65,6 +67,10 @@ For the original T-Rex, select `3d/skintoken_trex.glb` and optionally set
 **annotation** to `3d/skintoken_trex.annotation.json` in **UniMate Mesh
 Preparation**. Leave the annotation blank for other characters unless you
 have a reviewed file for that exact skeleton.
+
+Build and serve the [Game Assets container](../README.md#game-assets-on-comfyui-0500)
+to use UniMate there. To update the older Direct3D-V3 preview instead, run the
+preview Compose stack.
 
 ```bash
 preview_compose=(docker compose -f compose.direct3d-v3.yaml

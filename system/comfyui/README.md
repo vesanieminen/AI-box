@@ -73,49 +73,80 @@ Use the [game asset skills guide](../../docs/game-asset-skills.md) to generate,
 bundle, review, and clean up game assets from OpenCode or Codex. It explains
 when to use each skill and how to install the set in another project.
 
-## Textured models on ComfyUI 0.50.0
+<a id="textured-models-on-comfyui-0500"></a>
 
-Open the [textured model workspace](http://192.168.0.181:8000/upstream/comfyui-texture-v050/).
-Run **PixelArtistry → Linux → 04 Low Poly Textured 512** for generation or
-**PixelArtistry → UltraTex → 00 UltraTex Retexture** to bake a supplied mesh.
-Use the [Direct3D-V3 preview](#direct3d-v3-preview) for SkinToken, UniMate, and
-the bundled game-asset skill.
+## Game Assets on ComfyUI 0.50.0
 
-The texture container uses native Direct3D-V3 and the pinned VecShape,
-UltraTex, and ComfyUI-GGUF releases with EGL. It reads the shared model
-library and keeps its input, output, cache, and queue history in
+Open [Game Assets](http://192.168.0.181:8000/upstream/comfyui-texture-v050/)
+and use these workflows in order.
+
+1. **Qwen Image 2.1 Character** generates the color reference from a prompt.
+2. **PixelArtistry → Linux → 07 Clay Image** makes an aligned gray reference.
+3. **PixelArtistry → Linux → 04 Low Poly Textured 512** takes the clay and
+   color references and exports a textured GLB. Set the triangle target
+   in this graph. **PixelArtistry → UltraTex → 00 UltraTex Retexture**
+   also accepts a mesh you already have.
+4. **PixelArtistry → SkinToken → 01 SkinToken Auto Rig GLB** takes the
+   textured GLB and adds the skeleton and weights.
+5. **PixelArtistry → UniMate → 01 UniMate Animate Rigged GLB** takes the
+   rigged GLB and an action prompt. To bundle multiple clips into one file,
+   use the [game asset skills](../../docs/game-asset-skills.md).
+
+The container uses local Qwen Image 2.1, native Direct3D-V3, VecShape,
+UltraTex with EGL, SkinToken with headless Blender, and UniMate. It reads
+the shared model library and keeps its input, output, cache, and queue history in
 `~/.local/share/comfyui-texture-v050`. Llama-swap runs it on GPU 0 through
-the queue-aware lifecycle. The two-GPU chat profile can start after the
-texture queue drains.
+the queue-aware lifecycle. The separate [two-GPU Qwen Image workspace](#comfyui-0470)
+serves the distributed image-generation preset.
 
-LAN validation on 2027-01-01 covered the page, JavaScript, WebSocket, workflow
-listing, and queue guard with a browser Origin. The Allosaurus low-poly job
-exported an 8,000-triangle GLB with an embedded 2048 × 2048 color texture.
-The suspend guard detected the running job.
+The workflow browser also includes Qwen Image 2.1 Edit and the other
+PixelArtistry Linux presets for high-detail geometry, multiview input,
+and supplied meshes.
+
+The combined v0.50.0 container passed a prompt-to-GLB T-Rex run with local
+color and clay generation, mesh and texture generation, rigging, and seven
+UniMate actions. Blender imported the browser export with 7,998 triangles,
+54 joints, one embedded JPEG texture, and all seven named clips.
 
 Restore the [shared models](PIXELARTISTRY.md#restore), [VecShape weights](vecshape/README.md#models),
-and [UltraTex weights](ultratex/README.md#restore-model-weights). From
-`system/comfyui`, create the new container and seed the two workflows.
+and [UltraTex weights](ultratex/README.md#restore-model-weights). Restore the
+[Qwen Image 2.1 BF16 weights](../../models/qwen-image-2.1.json),
+[SkinToken weights and Blender archive](skintoken/README.md#restore), and
+[UniMate models](unimate/README.md#restore). Use the Game Assets data
+directory for the UniMate encoder cache. Apply the dotfiles to restore the
+workflow sources, then run these commands from `system/comfyui`.
 
 ```bash
 texture_data="$HOME/.local/share/comfyui-texture-v050"
 source_data="$HOME/.local/share/comfyui-direct3d-v3"
-mkdir -p "$texture_data"/{cache,input/3d,output,runtime,temp,user/default/workflows/PixelArtistry/{Linux,UltraTex}}
+workflows="$texture_data/user/default/workflows"
+mkdir -p "$texture_data"/{cache,input/3d,output,runtime,temp}
+mkdir -p "$workflows/PixelArtistry"/{Linux,UltraTex,SkinToken,UniMate}
 cp -n "$source_data/input/viking_wolf_rune_axe.png" "$texture_data/input/"
-cp -n "$source_data/user/default/workflows/PixelArtistry/Linux/04_Low_Poly_Textured_512.json" \
-  "$texture_data/user/default/workflows/PixelArtistry/Linux/"
-cp -n "$source_data/user/default/workflows/PixelArtistry/UltraTex/00_UltraTex_Retexture.json" \
-  "$texture_data/user/default/workflows/PixelArtistry/UltraTex/"
+cp -n "$source_data/input/direct3d_6_normal.png" "$texture_data/input/"
+cp -n "$source_data/input/3d/direct3d_6.obj" "$texture_data/input/3d/"
+source_workflows="$source_data/user/default/workflows"
+cp -n workflows/qwen-image-2.1-character.json "$workflows/Qwen Image 2.1 Character.json"
+cp -n "$source_workflows/Qwen Image 2.1 Edit.json" "$workflows/"
+cp -n "$source_workflows/PixelArtistry/Linux/"*.json "$workflows/PixelArtistry/Linux/"
+cp -n "$source_workflows/PixelArtistry/UltraTex/"*.json "$workflows/PixelArtistry/UltraTex/"
+cp -n "$source_workflows/PixelArtistry/SkinToken/01_SkinToken_Auto_Rig_GLB.json" "$workflows/PixelArtistry/SkinToken/"
+cp -n unimate/01_UniMate_Animate_Rigged_GLB.json "$workflows/PixelArtistry/UniMate/"
 texture_compose=(docker compose --project-name comfyui-texture-v050
   -f compose.direct3d-v3.yaml -f compose.direct3d-v3.ultratex.yaml
-  -f compose.direct3d-v3.vecshape.yaml -f compose.texture-v050.yaml)
+  -f compose.direct3d-v3.unimate.yaml -f compose.texture-v050.yaml)
 sudo "${texture_compose[@]}" build
 sudo "${texture_compose[@]}" create
 ```
 
+For the optional sample in Qwen Image 2.1 Edit, follow
+[the image-edit restore guide](../../models/qwen-image-2.1-edit.md#restore-the-workflow-and-sample-images)
+using the Game Assets input directory.
+
 Install the repository versions of `comfyui-lifecycle.py`,
 `ollama-idle-suspend.py`, and the llama-swap configuration using the
-deployment steps above. Select a mesh before running retexture.
+deployment steps above. When replacing an existing container, drain it
+through llama-swap before running Compose with `create --force-recreate`.
 
 ## Direct3D-V3 preview
 

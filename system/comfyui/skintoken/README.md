@@ -1,11 +1,12 @@
 # SkinToken automatic rigging in ComfyUI
 
-Open **Workflows → PixelArtistry → SkinToken → 01_SkinToken_Auto_Rig_GLB**
-in the Direct3D-V3 preview. Select or upload a textured GLB in **Load 3D**,
+In [Game Assets](../README.md#game-assets-on-comfyui-0500), open
+**Workflows → PixelArtistry → SkinToken → 01_SkinToken_Auto_Rig_GLB**.
+Select or upload a textured GLB in **Load 3D**,
 then run the workflow. **Use Transfer** fits the predicted rig to the
 source mesh and carries its material into the output. The preset keeps
 the predicted joint names and saves a rigged GLB to
-`~/.local/share/comfyui-direct3d-v3/output/3d/SkinToken/`.
+`~/.local/share/comfyui-texture-v050/output/3d/SkinToken/`.
 
 The container uses ComfyUI-SkinToken at
 [`4a83157322d222b2e8e0f05acc9dff0daae567ce`](https://github.com/Rizzlord/ComfyUI-SkinToken/tree/4a83157322d222b2e8e0f05acc9dff0daae567ce)
@@ -15,8 +16,7 @@ saved model to the ComfyUI viewer.
 
 ## Restore
 
-Restore the [Direct3D-V3 preview](../README.md#direct3d-v3-preview), apply
-the dotfiles, and restore the
+Apply the dotfiles and restore the
 [SkinTokens model files](../../../models/comfyui-3d.md#skintokens-automatic-rigging-assets).
 Download the pinned Blender archive before building the image.
 
@@ -37,8 +37,9 @@ Download the pinned Blender archive before building the image.
 )
 ```
 
-From `system/comfyui`, build the combined image and replace the preview
-container. Open the LAN browser route to start it on demand.
+Build and serve the [Game Assets container](../README.md#game-assets-on-comfyui-0500).
+To update the older [Direct3D-V3 preview](../README.md#direct3d-v3-preview)
+instead, use the following Compose stack from `system/comfyui`.
 
 ```bash
 preview_compose=(docker compose -f compose.direct3d-v3.yaml

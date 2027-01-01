@@ -5,7 +5,7 @@ description: Create a new low-poly game character from a single prompt or refere
 
 # Create a game character from one prompt
 
-Use the character prompt as the visual brief. Run [create_asset.py](scripts/create_asset.py) from a shell that can access the Direct3D-V3 ComfyUI preview. A grounded game character gets seven named actions by default: `idle`, `walk`, `run`, `jump`, `attack`, `hit`, and `death`. Walk and run are prompted in place for game-controlled movement.
+Use the character prompt as the visual brief. Run [create_asset.py](scripts/create_asset.py) from a shell that can access the AI box's ComfyUI Game Assets workspace. A grounded game character gets seven named actions by default: `idle`, `walk`, `run`, `jump`, `attack`, `hit`, and `death`. Walk and run are prompted in place for game-controlled movement.
 
 Run with a Python environment that has Pillow installed. From the skill directory:
 

@@ -1,6 +1,6 @@
 services:
   comfyui:
-    image: local-ai/comfyui:texture-v050
+    image: local-ai/comfyui:game-assets-v050
     container_name: comfyui-texture-v050
     build:
       args:

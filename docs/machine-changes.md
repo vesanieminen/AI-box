@@ -442,13 +442,13 @@ preview. Verified all three published checksums and LAN workflow runs
 with Prompt Enhancer enabled on both routes.
 [Model sources and restoration](../models/qwen-image-2.1-edit.md).
 
-## Textured models on ComfyUI 0.50.0
+## Game Assets on ComfyUI 0.50.0
 
-The default workspace for textured static models is the LAN ComfyUI 0.50.0
-texture route. It uses GPU 0 through llama-swap, shares the model library,
-and keeps a separate workflow and output directory. The Direct3D-V3 preview
-also serves the rigging and animation workflows.
-[Texture workspace and restore details](../system/comfyui/README.md#textured-models-on-comfyui-0500).
+The Game Assets workspace runs Qwen Image 2.1, VecShape, Direct3D-V3,
+UltraTex, SkinToken, and UniMate on GPU 0 through llama-swap. It uses
+the shared model library and keeps its workflows and outputs in
+`~/.local/share/comfyui-texture-v050`.
+[Workspace and restore details](../system/comfyui/README.md#game-assets-on-comfyui-0500).
 
 ## UltraTex and VecShape in the Direct3D-V3 preview
 

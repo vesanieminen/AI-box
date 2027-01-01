@@ -1,7 +1,8 @@
 # PixelArtistry workflows in ComfyUI
 
-Use the [ComfyUI 0.50.0 texture workspace](README.md#textured-models-on-comfyui-0500)
-for **04 Low Poly Textured 512** and **00 UltraTex Retexture**.
+Use [Game Assets on ComfyUI 0.50.0](README.md#game-assets-on-comfyui-0500)
+for the Linux workflows, including **04 Low Poly Textured 512** and
+**00 UltraTex Retexture**.
 
 Open [Direct3D-V3 ComfyUI](http://192.168.0.181:8000/upstream/comfyui-direct3d-v3/)
 and select **Workflows → PixelArtistry**. **Originals** contains the seven
@@ -46,12 +47,12 @@ image in **Source color image for geometry and texture**. Put the aligned
 clay render in **Matching clay render or source image**, or use the same
 source image in both loaders. These graphs export GLBs with an embedded
 UltraTex color texture under
-`~/.local/share/comfyui-direct3d-v3/output/3d/UltraTex/`.
+`~/.local/share/comfyui-texture-v050/output/3d/UltraTex/` in Game Assets.
 
-The native workflows use
-[ComfyUI's Direct3D-V3 preview](https://github.com/Comfy-Org/ComfyUI/pull/18144)
-at `59789a7f786c4dcee4926556472810861aee3c90`. The two default textured
-presets passed on the bundled viking sample through the LAN frontend.
+The native workflows use Direct3D-V3 from ComfyUI 0.50.0. The two default
+textured presets passed on the bundled viking sample through the LAN frontend
+of [the earlier preview](https://github.com/Comfy-Org/ComfyUI/pull/18144)
+at `59789a7f786c4dcee4926556472810861aee3c90`.
 Both exports had zero open boundary edges. The 512 export had 298,012
 triangles and eight non-manifold edges. The 1536 export had 297,978
 triangles and eleven non-manifold edges. The low-poly dinosaur test
