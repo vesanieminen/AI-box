@@ -832,50 +832,6 @@
         "context": "./images/vllm-qwen-dflash-w8"
       }
     },
-    "qwen3.8-flash-next-iq3-s": {
-      "image": "local-ai/strata:0.1.44.1",
-      "container_name": "qwen3.8-flash-next-iq3-s-swap",
-      "init": true,
-      "network_mode": "host",
-      "devices": [
-        "nvidia.com/gpu=all"
-      ],
-      "shm_size": "8g",
-      "ulimits": {
-        "memlock": {
-          "soft": -1,
-          "hard": -1
-        }
-      },
-      "cap_drop": [
-        "ALL"
-      ],
-      "security_opt": [
-        "no-new-privileges:true"
-      ],
-      "restart": "no",
-      "environment": {
-        "PYTHONUNBUFFERED": "1"
-      },
-      "entrypoint": [
-        "/opt/strata/.venv/bin/python"
-      ],
-      "command": [
-        "-m",
-        "serve.server",
-        "--engine",
-        "strata",
-        "--config",
-        "/data/config/strata-iq3_s.json",
-        "--host",
-        "127.0.0.1",
-        "--port",
-        "5808"
-      ],
-      "volumes": [
-        "${AI_HOME:-/home/vesanieminen}/.local/share/strata:/data"
-      ]
-    },
     "qwen4-35b-a3b-vllm-w4a16-dflash2": {
       "image": "vllm/vllm-openai@sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286",
       "container_name": "qwen4-35b-a3b-vllm-w4a16-dflash2-swap",

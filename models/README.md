@@ -68,7 +68,7 @@ reuse existing assets when present. No host Hugging Face CLI is needed.
 
 ## Default boot model
 
-`qwen3.8-flash-next-iq3-s-0242`: calibrated Strata 0.2.4.2 Qwen3.8 Flash Next IQ3_S with MTP4 and GPU vision, served by Strata through llama-swap on port 8000 across two RTX 3090 GPUs.
+`qwen3.8-flash-next-iq3-s-2gpu`: Strata 0.2.48 Qwen3.8 Flash Next IQ3_S with MTP4 and GPU vision, served by llama-swap on both RTX 3090s.
 The complete chat models are configured for on-demand switching through vLLM,
 TabbyAPI, SGLang or Strata. The Gemma 26B 8bpw folder contains configuration but no
 weights; the DFlash2 draft is a companion, not a standalone chat model. See [service restoration](../system/local-ai/README.md).
@@ -236,7 +236,7 @@ it does not remove an existing user indicator. No permanent suspend settings cha
 To resume/reacquire with the installed official Terminal's downloader:
 
 ```bash
-cd ~/.local/share/strata-deepseek/terminal
+cd ~/.local/share/strata-0.2.48/terminal
 ./python/bin/python3 - <<'PYTHON'
 from pathlib import Path
 import setup

@@ -1,0 +1,55 @@
+{
+  "release": "v0.2.48",
+  "directory": "~/.local/share/strata-0.2.48",
+  "feed_sequence": 174,
+  "signing_key": "5d1bc23abbeffd0d",
+  "packages": [
+    {
+      "name": "strata-control-0.1.100-linux-x86_64.tar.gz",
+      "size": 97513460,
+      "digest": "sha256:6c1d3e57704e67c0ee0646996bb883c764f1bdb54a37b459924371fb970a90f8",
+      "browser_download_url": "https://github.com/Niko1221/Strata/releases/download/v0.2.48/strata-control-0.1.100-linux-x86_64.tar.gz",
+      "directory": "terminal"
+    },
+    {
+      "name": "strata-engine-0.1.97-linux-x86_64-cuda-cuda13.tar.gz",
+      "size": 814583192,
+      "digest": "sha256:691f44f108405abf2a4bfeec713cb62475ba2f7abbc8d8a4c4ddabcacb98bdc7",
+      "browser_download_url": "https://github.com/Niko1221/Strata/releases/download/v0.2.45/strata-engine-0.1.97-linux-x86_64-cuda-cuda13.tar.gz",
+      "directory": "engine/0.1.97-linux-x86_64-cuda-cuda13",
+      "manifest_sha256": "fe14aea0d37c2ddcabca4fd7f5dd5d26d0719830bfc40a241ae3a2506727a773"
+    },
+    {
+      "name": "strata-q4-lite-0.1.100-linux-x86_64-cuda-cuda13.tar.gz",
+      "size": 734287111,
+      "digest": "sha256:ae8024377b385de0308891b8dd99cb6ee920e7b3ed073f52de86cdcf63a2dcea",
+      "browser_download_url": "https://github.com/Niko1221/Strata/releases/download/v0.2.48/strata-q4-lite-0.1.100-linux-x86_64-cuda-cuda13.tar.gz",
+      "directory": "engine/q4-lite-0.1.100-linux-x86_64-cuda-cuda13",
+      "manifest_sha256": "101e51e4b5b6f21d56a09903e5b3a11395b797a390fff3f5fc9520c7ef2d4624"
+    },
+    {
+      "name": "strata-hy4-0.1.100-linux-x86_64-cuda-cuda13.tar.gz",
+      "size": 808179438,
+      "digest": "sha256:039a7ea355716a3e3f9ce9c2bbc43f29e397fadd824cf678553dd6fd2165f25c",
+      "browser_download_url": "https://github.com/Niko1221/Strata/releases/download/v0.2.48/strata-hy4-0.1.100-linux-x86_64-cuda-cuda13.tar.gz",
+      "directory": "engine/hy4-0.1.100-linux-x86_64-cuda-cuda13",
+      "manifest_sha256": "6f550a6025550c4ff19bdcbdef349c59ce4ee2b74ec16400bf6e7197aea34a6f"
+    },
+    {
+      "name": "strata-inkling-0.1.99-linux-x86_64-cuda-cuda13.tar.gz",
+      "size": 465245715,
+      "digest": "sha256:a5f36799db6dcda98c62075b237f58f30806cada177cf6105fb910be97147b4d",
+      "browser_download_url": "https://github.com/Niko1221/Strata/releases/download/v0.2.47/strata-inkling-0.1.99-linux-x86_64-cuda-cuda13.tar.gz",
+      "directory": "engine/inkling2-0.1.99-linux-x86_64-cuda-cuda13",
+      "manifest_sha256": "efcfae98f779283dc678d986ef0d79a4800d5257a59ef0072ece20307367899a"
+    },
+    {
+      "name": "strata-dsv41-0.1.99-linux-x86_64-cuda-cuda13.tar.gz",
+      "size": 487063243,
+      "digest": "sha256:372a81ff5d70dd5441332de5b1b5fa837db8d62072d5f73e478f0de49671fa16",
+      "browser_download_url": "https://github.com/Niko1221/Strata/releases/download/v0.2.47/strata-dsv41-0.1.99-linux-x86_64-cuda-cuda13.tar.gz",
+      "directory": "engine/dsv41-0.1.99-linux-x86_64-cuda-cuda13",
+      "manifest_sha256": "b31cac03ac6f7cc35a0a99ca8e1c8aa99c201385fc3986284f7a1a3af92b0917"
+    }
+  ]
+}

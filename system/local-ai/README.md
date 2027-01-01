@@ -1,7 +1,7 @@
 # AI box services
 
 Llama-swap serves the LAN API on port 8000 and manages one model at a time
-using the available GPUs. The retained boot unit selects Strata 0.2.8 Qwen3.8 Flash Next IQ3_S with GPU vision.
+using the available GPUs. The retained boot unit selects Strata 0.2.48 Qwen3.8 Flash Next IQ3_S with GPU vision.
 Other models are available on demand through vLLM, TabbyAPI, SGLang or Strata, using
 pinned runtime images and existing local weights. Model switching stops the old container before loading
 another model.
@@ -15,8 +15,7 @@ another model.
    Adjust them for another machine.
 2. Restore model weights from a separate backup or follow `models/README.md`.
    Runtime caches can be recreated.
-3. Build stable Strata, prepare its model assets, build the beta base image, then
-   install Strata 0.2.8 using [the native runtime instructions](strata-0.2.8.md). The boot preload requires that native runtime and its Qwen assets. Then
+3. Restore the [Strata 0.2.48 runtime and model packs](strata-0.2.48.md#restore), then
    create the containers using the declarative Compose file:
 
 ```bash
@@ -48,7 +47,7 @@ sudo systemctl enable --now llama-swap.service ollama-idle-suspend.service lactd
 The root system service needs Docker access to start and stop the containers;
 no user Docker group membership is needed. It regenerates NVIDIA CDI discovery
 and validates llama-swap configuration before starting. Its `ExecStartPost`
-loads Strata 0.2.4.2 Flash Next IQ3_S through llama-swap and waits for the model health endpoint before
+loads Strata 0.2.48 Flash Next IQ3_S through llama-swap and waits for the model health endpoint before
 the system service reports startup complete. Container restart is
 disabled because llama-swap owns the model lifecycle. The former direct vLLM
 boot unit is retained as a disabled alternative; do not start it alongside
@@ -59,15 +58,10 @@ llama-swap. Their system units conflict to prevent simultaneous startup.
 API base URL: `http://192.168.0.181:8000/v1`.
 Browser UI: `http://192.168.0.181:8000/ui/`.
 Strata chat/monitor/settings UI:
-`http://192.168.0.181:8000/upstream/qwen3.8-flash-next-iq3-s/`
+`http://192.168.0.181:8000/upstream/qwen3.8-flash-next-iq3-s-2gpu/`
 (keep the trailing slash). Opening it starts Flash Next through llama-swap if
 needed. Its backend remains on localhost; the existing LAN port 8000 serves
 the UI and its API requests.
-
-The beta UI uses
-`http://192.168.0.181:8000/upstream/qwen3.8-flash-next-iq3-s-beta/`.
-Its API model ID is `qwen3.8-flash-next-iq3-s-beta` at the same `/v1` base URL.
-The beta integration is installed and enabled. The retained system unit selects Strata 0.2.8 at boot.
 
 Select `qwen3.8-27b-int8` or `qwen3.8-27b-int4` in the client model dropdown,
 or send that ID in the request's `model` field. A request starts the selected
@@ -84,24 +78,21 @@ curl http://127.0.0.1:8000/running
 Loading can take several minutes. The readiness timeout is 900 seconds and the
 container stop deadline is 60 seconds. Models stay loaded until a switch,
 manual unload or service stop; there is no automatic model-unload TTL.
-Restarting llama-swap with the retained system unit preloads Strata 0.2.8 Flash Next IQ3_S. No weights are redownloaded during
+Restarting llama-swap with the retained system unit preloads Strata 0.2.48 Flash Next IQ3_S. No weights are redownloaded during
 normal switching. Configuration is in `etc/llama-swap/config.yaml`; container
 definitions are in `compose.yaml`.
 
 ### Available model IDs
 
-The routing matrix allows the single-GPU Strata 0.2.46 route and
+The routing matrix allows the single-GPU Strata 0.2.48 route and
 `comfyui-direct3d-v3` to run together. All other routes run alone.
 Switches that require eviction wait for active inference and stop the
 previous backend before starting another.
 
 | Model ID | Backend | Context limit |
 | --- | --- | --- |
-| `qwen3.8-flash-next-iq3-s` | Strata, IQ3_S, MTP4, GPU vision; on demand | 262144 |
-| `qwen3.8-flash-next-iq3-s-beta` | Strata 0.2.0-beta, IQ3_S, MTP4, GPU vision; on demand | 262144 |
-| `qwen3.8-flash-next-iq3-s-028` | Native Strata 0.2.8, IQ3_S, MTP4, INT8 KV, GPU vision; boot default | 262144 |
-| `qwen3.8-flash-next-iq3-s-0242` | Strata 0.2.4.2, calibrated IQ3_S, MTP4, GPU vision; available on demand | 262144 |
-| `deepseek-v4.1-flash-iq2-xs` | Native Strata DeepSeek engine 0.1.49.2, IST-DAS 2.25 bpw, text/tools; on demand | 262144 |
+| `qwen3.8-flash-next-iq3-s-2gpu` | Strata 0.2.48, IQ3_S, MTP4, GPU vision, boot preload | 262144 |
+| `deepseek-v4.1-flash-iq2-xs` | Strata 0.2.48, IST-DAS 2.25 bpw, text and tools | 262144 |
 | `nemotron-bolt` | llama.cpp CUDA, native IQ2, GPU vision, LiLiCorr DFlash7 | 262144 |
 | `glm-5.3-flash-maya-s24` | Project Maya 1.1.13, IQ2_XXS_S, MTP, GPU vision | 262144 |
 | `qwen3.8-27b-int8` | vLLM, MTP3, TP2 | 262144 |
@@ -155,7 +146,7 @@ model-card recipe: the runtime, 0.975 memory budget and disabled prefix caching.
 The bundled backport supports both W4 and W8 packed draft projection weights.
 
 Select either DFlash2 ID in the llama-swap UI or the client model selector.
-Strata 0.2.8 Flash Next IQ3_S is the retained boot default. Qwen INT8 MTP remains available on its existing vLLM 0.29.0 runtime.
+Strata 0.2.48 Flash Next IQ3_S is the retained boot default. Qwen INT8 MTP remains available on its existing vLLM 0.29.0 runtime.
 The W8 entry returned the expected short response through llama-swap on this
 machine with the desktop stopped. Its KV pool contains 268290 tokens. A
 near-maximum-context capacity test completed: 262080 input tokens plus eight
@@ -188,278 +179,18 @@ weights are reused from local folders and never downloaded on a model switch.
 
 ### Strata Flash Next with vision
 
-`qwen3.8-flash-next-iq3-s` uses the standard ISTA-DASLab IQ3_S quantization,
-Strata v0.1.44.1, automatic splitting across GPUs 0 and 1, four speculative
-MTP tokens, INT8 KV cache and 262144 configured context tokens. GPU vision
-uses the published BF16 projector, a 700 MiB VRAM reserve and 1024 image tokens.
-Model discovery advertises text and image input, text output and `vision: true`.
-Backend port 5808 is localhost only. The container explicitly passes the host
-and port to `serve.server` and uses the installer's retained config in
-`etc/strata/strata-iq3_s.json`. It runs directly without invoking setup during
-model switches. Stable is available on demand; the retained system service
-preloads Strata 0.2.8 and waits for its health endpoint.
-The Strata UI is proxied through the LAN URL above. Its page, JavaScript, CSS,
-status/settings endpoints and a chat request with the LAN browser Origin were
-verified through the machine's LAN address from this host. Remote-browser
-access from 192.168.0.75 is also confirmed by successful page/metrics requests.
-
-The installed image is v0.1.44.1, built from source commit
-`296b59d2f73c8f04a805df29c2fa97655adace78`. Runtime telemetry confirms this
-version with 262144 context, INT8 KV and MTP4. Text, streaming with final
-usage counts and synthetic image-color identification passed through llama-swap.
-The v0.1.43.1 image is retained for rollback. Resident-expert mode and
-asynchronous updates remain off; sustained performance on v0.1.44.1 has not
-yet been benchmarked.
-
-Restore the pinned source and build the official Dockerfile for the RTX 3090:
-
-```bash
-git clone https://github.com/Niko1221/Strata ~/Projects/Strata
-git -C ~/Projects/Strata checkout 296b59d2f73c8f04a805df29c2fa97655adace78
-sudo docker build --build-arg CUDA_ARCHITECTURES=86 -t local-ai/strata:0.1.44.1 ~/Projects/Strata
-mkdir -p ~/.local/share/strata
-sudo docker run --rm --device nvidia.com/gpu=all \
-  -v "$HOME/.local/share/strata:/data" \
-  --entrypoint /bin/bash local-ai/strata:0.1.44.1 -lc '
-set -e
-/opt/strata/.venv/bin/python /opt/strata/setup.py \
-  --setup --yes --family qwen --model IQ3_S --gpus 0,1 \
-  --context 262144 --vision gpu --data-dir /data \
-  --host 127.0.0.1 --port 5808 --no-start
-mkdir -p /data/config
-cp /opt/strata/strata-iq3_s.json /data/config/
-'
-sudo install -Dm644 system/local-ai/etc/strata/strata-iq3_s.json \
-  "$HOME/.local/share/strata/config/strata-iq3_s.json"
-```
-
-The setup downloads missing model assets and generates packs and the MTP draft
-subset. Restoring the existing data directory avoids downloading the weights
-again. Sources, revisions and published shard hashes are in `models/strata.json`.
-No unattended updates are configured: updating requires a deliberate source
-update, image rebuild, settings refresh and container recreation.
-
-Verified with the desktop stopped: loading on both RTX 3090 GPUs, text and
-image requests through llama-swap, and streaming timing statistics in Activity.
-A 111-output-token text test reported 133.8 decode tokens/second and 104.3
-prompt tokens/second; short tests do not predict sustained coding performance.
-The image test read the letters and digits of `VISION-7426` but replaced the
-hyphen with a space. Full-context capacity, long-context quality and operation
-with the desktop running remain unverified. Startup loads about 46.84 GiB of
-experts into system RAM before filling the GPU expert cache; allow several
-minutes when switching to this model.
-
-### Strata 0.2.0-beta alternative
-
-The beta is prepared independently of the on-demand v0.1.44.1 container.
-Its Compose file is `~/.local/share/strata-beta/compose.yaml`, its container is
-`strata-0.2.0-beta`, and its API/UI address is `http://127.0.0.1:5815`.
-It uses both RTX 3090 GPUs, the existing IQ3_S pack and MTP subset, INT8 KV,
-262144 context, MTP4 and GPU vision. Existing model assets are mounted read-only;
-beta logs and runtime state stay in `~/.local/share/strata-beta/runtime`.
-The container runs as UID/GID 1000:1000, matching the owner of its private
-configuration and runtime directories. All Linux capabilities remain dropped.
-The image makes its public application payload readable by this user and checks
-the server's `--help` import and engine/vision executable access as UID 1000
-during the build. The image adjustment is retained in
-`images/strata-beta/runtime-permissions.patch`.
-The beta remains available on demand in llama-swap's exclusive GPU
-group, with a 150-second unload deadline and a 120-second Docker stop grace.
-It has no container restart policy; the enabled llama-swap service owns startup.
-The installed suspend guard includes backend port 5815. The selector and suspend guard match their retained templates, and both services
-are active. The retained boot unit selects the native 0.2.8 runtime.
-
-The official CUDA 13 engine package is version 0.1.45.3, build
-`f6d65cb58+cuda13.0`; its binary prints `strata 0.1.45`.
-The Terminal/server sources are pinned separately to the v0.2.0-beta release
-commit `3d1fb48090e8f2cefc22d7b5845fb7f5b71f33fa`.
-[Runtime provenance and hashes](../../models/strata-beta.json) record both.
-Archive SHA-256, all eight package manifest files, binary dependencies and the
-Compose configuration passed validation. The build context includes all 27
-required Terminal payload, installer and build inputs from the pinned source.
-The Terminal packaging step completed locally with the pinned interpreter,
-hash-locked dependencies and runtime import checks. The beta starts successfully
-as UID 1000 with GPU vision and the model split across both GPUs. Health and
-model discovery confirm 262144 configured context and text/image input. Greedy
-text arithmetic returned `323` for 17 times 19; streaming returned `STREAM_OK`
-with final usage/timings; a synthetic solid-red image was identified as `Red`.
-These short tests validate basic operation, not sustained performance or general
-vision quality. Full-context requests and comparative stable/beta performance
-remain unverified. Docker image inspection still requires administrator access.
-
-The active beta profile uses the earlier inference settings: the pinned expert
-arena, KV fully resident in VRAM, serial decode windows and no parked-conversation
-cache. Model weights, MTP4, INT8 KV, 262144 context, automatic layer splitting,
-GPU vision and the expert-profile bytes match the stable profile apart from
-relocated runtime paths. The nine default sm_86 optimizations remain active.
-GPU power limits remain 350 W each. Requests without sampling settings can behave
-differently: beta selects model-card defaults, whereas stable defaults to greedy.
-Comparisons should explicitly set sampling and thinking on both versions.
-
-Reloading the retained default through llama-swap passed. Live metrics confirm
-`arena_mib=47962`, `kv_resident=0`, `conversation_cache_mib=0` and 16187 GPU
-expert slots. Text arithmetic returned `323` after restoration. The active file
-matches the earlier beta configuration exactly; startup arguments have no
-pipeline, KV-streaming, conversation-cache or mmap overrides.
-
-The active file is `~/.local/share/strata-beta/config/strata-iq3_s-beta.json`.
-The optional tuning preset is retained alongside it as
-`strata-iq3_s-beta-mmap.json`, captured in this repository. It is a complete
-alternative config for the same route and container, not a second running model.
-It keeps the same model/precision/context and adds:
-
-- `--pipeline-windows 2`: overlap decode windows across the two GPUs.
-- `--kv-resident 32768`: keep 32768 KV cells per layer in VRAM and stream the rest
-  from RAM (startup reports 1.55 GiB of pinned host KV).
-- `--conversation-cache-mib 8192`: up to 8 GiB for parked conversations, allocated
-  as needed, with four slots.
-- `--mmap-experts`: read the native GGUF shards through the OS file cache rather
-  than copying every expert into a pinned arena. No extra `experts.bin` is needed.
-
-The reference is
-[geldeki's dual-3090 post](https://x.com/geldeki/status/2112253892121825579),
-with the user explicitly retaining 350 W instead of its 280 W cap.
-The preset passed reload, text, streaming, synthetic vision, KV streaming and
-conversation-cache parking/restoring checks. Available RAM was about 43–45 GiB
-including reclaimable file cache. Its pipeline uses the serial path for requests
-with repetition penalties; default non-thinking sampling has a presence penalty.
-No profile-level penalty override or draft-layer relocation is applied.
-
-Observed llama-swap/Strata timings provide a workload comparison, not a controlled
-benchmark. The earlier beta profile had 82 requests and 96201 generated tokens;
-the optional preset had 117 requests and 152742 generated tokens at the recorded
-snapshot. Generation throughput is total output tokens divided by decode time;
-prefill counts only newly processed tokens, excluding cached tokens:
-
-| Metric | Earlier beta (active) | Optional mmap/pipeline preset |
-| --- | ---: | ---: |
-| Overall generation | 136.3 tok/s | 140.8 tok/s |
-| Overall prefill | 1311.7 tok/s | 879.7 tok/s |
-| Prefill with at least 4K new tokens | 2378.3 tok/s | 1369.5 tok/s |
-| Two uncached approximately 8.4K prompts per profile | 1862.1 tok/s | 1071.2 tok/s |
-
-The retained default favors prompt-processing speed; the optional preset offers
-reclaimable RAM with slightly higher generation throughput in those workloads.
-The measurements do not isolate the cause because all four settings changed
-together. Full-context capacity, full 8 GiB conversation-cache use and controlled
-performance comparisons remain unverified.
-
-To select the optional preset, finish active inference, copy it over the active
-file and reload through llama-swap:
-
-```bash
-cp ~/.local/share/strata-beta/config/strata-iq3_s-beta-mmap.json \
-  ~/.local/share/strata-beta/config/strata-iq3_s-beta.json
-curl --fail -X POST http://127.0.0.1:8000/api/models/unload/qwen3.8-flash-next-iq3-s-beta
-curl --fail --max-time 900 http://127.0.0.1:8000/upstream/qwen3.8-flash-next-iq3-s-beta/health
-```
-
-To restore the retained default, copy its plain captured configuration from this
-repository, then use the same two reload commands:
-
-```bash
-cp ~/Projects/dotfiles/home/dot_local/share/strata-beta/config/private_strata-iq3_s-beta.json \
-  ~/.local/share/strata-beta/config/strata-iq3_s-beta.json
-```
-
-Restore the beta configuration files with Chezmoi, restore the stable model
-assets as above, then prepare the image build context:
-
-```bash
-git clone --depth 1 --branch v0.2.0-beta https://github.com/Niko1221/Strata.git ~/Projects/Strata-0.2.0-beta
-test "$(git -C ~/Projects/Strata-0.2.0-beta rev-parse HEAD)" = 3d1fb48090e8f2cefc22d7b5845fb7f5b71f33fa
-mkdir -p ~/.cache/strata-beta-downloads ~/.local/share/strata-beta/runtime
-curl -fL --retry 3 -o ~/.cache/strata-beta-downloads/strata-engine-0.1.45.3-linux-x86_64-cuda-cuda13.tar.gz \
-  https://github.com/Niko1221/Strata/releases/download/v0.2.0-beta/strata-engine-0.1.45.3-linux-x86_64-cuda-cuda13.tar.gz
-printf '%s  %s\n' 7af23df6ce1e1504554fdde43e7dbb13a68c40223825f6955a8ae5db938a0c18 \
-  "$HOME/.cache/strata-beta-downloads/strata-engine-0.1.45.3-linux-x86_64-cuda-cuda13.tar.gz" | sha256sum -c -
-mkdir -p ~/.local/share/strata-beta/components/engine/0.1.45.3-linux-x86_64-cuda-cuda13
-tar -xzf ~/.cache/strata-beta-downloads/strata-engine-0.1.45.3-linux-x86_64-cuda-cuda13.tar.gz \
-  -C ~/.local/share/strata-beta/components/engine/0.1.45.3-linux-x86_64-cuda-cuda13
-python ~/Projects/Strata-0.2.0-beta/packaging/package_engine.py --verify \
-  ~/.local/share/strata-beta/components/engine/0.1.45.3-linux-x86_64-cuda-cuda13
-~/Projects/Strata-0.2.0-beta/docker/build.sh --flavor cuda \
-  --engine ~/.local/share/strata-beta/components/engine/0.1.45.3-linux-x86_64-cuda-cuda13 \
-  --version 0.2.0-beta --tag local-ai/strata:0.2.0-beta \
-  --ctx ~/.cache/strata-beta-build --ctx-only
-cp ~/Projects/Strata-0.2.0-beta/docs/TERMINAL_LAUNCH.md \
-  ~/.cache/strata-beta-build/terminal-src/docs/TERMINAL_LAUNCH.md
-patch -d ~/.cache/strata-beta-build -p1 \
-  < ~/Projects/dotfiles/system/local-ai/images/strata-beta/runtime-permissions.patch
-sudo docker compose -f ~/.local/share/strata-beta/compose.yaml create --build
-```
-
-The last command builds the image and creates a stopped container; it does not
-load a model. No new host packages are needed. Finish active requests, stop any
-manually started beta, then apply the selector and suspend guard:
-
-```bash
-cd ~/Projects/dotfiles
-sudo docker stop --time 120 strata-0.2.0-beta
-sudo install -Dm644 system/local-ai/etc/llama-swap/config.yaml /etc/llama-swap/config.yaml
-sudo install -Dm755 system/local-ai/usr/local/libexec/ollama-idle-suspend.py /usr/local/libexec/ollama-idle-suspend.py
-sudo install -Dm644 system/local-ai/etc/systemd/system/llama-swap.service /etc/systemd/system/llama-swap.service
-sudo systemctl daemon-reload
-sudo systemctl enable llama-swap.service
-sudo systemctl restart llama-swap.service ollama-idle-suspend.service
-```
-
-Restarting llama-swap with this unit preloads Strata 0.2.8. Select
-`qwen3.8-flash-next-iq3-s-beta` in a client using
-`http://192.168.0.181:8000/v1`, or open the beta UI:
-`http://192.168.0.181:8000/upstream/qwen3.8-flash-next-iq3-s-beta/`.
-Keep the trailing slash. Llama-swap unloads the current model before starting
-beta. Select `qwen3.8-flash-next-iq3-s` to switch back. Do not start containers
-manually while llama-swap manages them. Port 5815 stays localhost only; LAN
-access uses existing port 8000 with no firewall change.
-
-The retained 18-route configuration validates and advertises beta and the new release. Llama-swap
-listens on all interfaces at port 8000; beta loaded through the selector with a healthy LAN endpoint. The beta HTML reached the remote browser at 192.168.0.76. A temporary
-localhost proxy also verified all four linked JS/CSS assets, API chat and a
-UI-path chat with the LAN browser Origin. The installed LAN selector also passed beta HTML, all four linked JS/CSS
-assets and UI-path chat with the LAN browser Origin on the tuned profile.
-
-Keep only the selected Strata model's UI open. An open stable UI can poll its
-`/metrics` endpoint and switch the GPUs back to stable while beta is loading;
-requests for beta assets during that switch return HTTP 409. Close the other
-model's UI before loading or reloading beta. The vLLM profiles and automatic
-suspend policy are retained.
-
-The retained boot unit now selects Strata 0.2.8. Beta remains an on-demand
-alternative; do not keep its model monitor open while using another backend.
-
-### Strata 0.2.4.2 calibrated profile
-
-The separate `strata-0.2.4.2` container uses localhost port 5816 and the
-`qwen3.8-flash-next-iq3-s-0242` route. Its monitor is available on all interfaces
-through llama-swap port 8000 at
-`http://192.168.0.181:8000/upstream/qwen3.8-flash-next-iq3-s-0242/`.
-Calibration selected PCIe share 0.35 and draft confidence 0.70; the paired
-confirmation medians were 141.7 versus 146.1 generation tokens/second (+3.1%).
-This calibrated 0.2.4.2 route remains available on demand. The retained boot
-unit selects the native Strata 0.2.8 Qwen route. Full-context and fresh-boot
-verification remain outstanding.
-
-[Runtime provenance, calibration and restore instructions](images/strata-release/README.md).
+The boot profile `qwen3.8-flash-next-iq3-s-2gpu` runs Strata 0.2.48 across both
+RTX 3090s with a 256K context, INT8 KV cache, MTP4 and GPU vision. The
+[consolidated profile list](strata-0.2.48.md#profiles) lists the available
+quantizations, memory presets, parallel profiles and LAN routes. The
+[pinned model assets](../../models/README.md#strata-flash-next-assets)
+are stored separately from the runtime.
 
 ### DeepSeek V4.1 Flash IQ2_XS
 
-The native official bundled Terminal and signed DeepSeek engine run independently
-of the Qwen containers. The 273.8 GB model download is verified and its 8.6 MiB
-pack references existing weights. The profile uses both GPUs in a layer split,
-262144 context and a saved 112 GB expert RAM-store limit (decimal GB). The
-running engine has loaded 112 GB, preloaded 87.7 GB of hot expert payloads and
-completed a short request. Long-session memory headroom, sustained performance
-and full-context operation at this limit remain unverified. DSpark remains automatic and does not load on this rig.
-The dedicated llama-swap route is `deepseek-v4.1-flash-iq2-xs`, localhost port
-5818, in the exclusive GPU group. Qwen remains the retained boot default.
-Local text, streaming and tool-call validation passed. The updated selector,
-suspend guard and boot unit are installed. Qwen-to-DeepSeek switching, loaded
-health and monitor HTML plus all four CSS/JS assets passed through the LAN
-listener. DeepSeek is available on demand; fresh-boot verification remains
-outstanding.
-
-[Model sources, preparation and integration](../../models/deepseek-v4.1-flash-iq2-xs.md).
+See the [consolidated profiles](strata-0.2.48.md#profiles) for serving and
+the [model provenance](../../models/deepseek-v4.1-flash-iq2-xs.md) for the
+existing weights and prepared pack.
 
 ### OpenCode clients
 
@@ -853,17 +584,8 @@ the completed-request timestamp; dashboard polling preserved that timestamp.
 All 18 suspend-guard regression tests passed. Graceful server shutdown released
 its engine and GPU allocation. Maya → Nemotron Bolt → Maya switching passed
 through the exclusive group, with the old Maya engine confirmed stopped and
-Maya ready at 256K afterward. The retained llama-swap unit selects Strata 0.2.8 Flash Next on boot. Long-context comprehension, maximum-context multimodal capacity,
+Maya ready at 256K afterward. The retained llama-swap unit selects Strata 0.2.48 Flash Next on boot. Long-context comprehension, maximum-context multimodal capacity,
 tool use and general model/vision quality remain unverified.
-
-## Additional Strata 0.2.7 backends
-
-[Strata 0.2.7](strata-0.2.7.md) adds isolated Qwen and DeepSeek 0.1.52
-runtimes sharing the existing weights and packs. The `-027` selector entries
-use localhost ports 5820 and 5821 and preserve the 0.2.8 boot default.
-Both entries passed live text and streaming checks; Qwen vision and DeepSeek
-tool calls also passed. See the linked instructions for restoration, validation
-and remaining full-context/performance checks.
 
 ## ComfyUI GPU switching
 
@@ -873,69 +595,13 @@ drains accepted image jobs before releasing the GPU for chat. Install the
 helper and create the container before applying this selector; see
 [ComfyUI setup and verification status](../comfyui/README.md).
 
-For simultaneous chat and image work, open [single-GPU Strata](strata-0.2.46.md)
+For simultaneous chat and image work, open [single-GPU Strata](strata-0.2.48.md)
 and use the [Direct3D-V3 ComfyUI route](../comfyui/README.md#direct3d-v3-preview).
 
-## Additional Strata 0.2.8 backends
+## Strata 0.2.48
 
-[Strata 0.2.8](strata-0.2.8.md) supplies isolated Qwen and DeepSeek 0.1.54
-CUDA 13 engines on localhost ports 5822 and 5823. The additional selector IDs
-end in `-028`; both reuse existing model assets and retain the current profiles.
-Pinned provenance, restoration and validation are recorded in the linked guide.
-
-## Strata 0.2.11 and sequential Unsloth acquisition
-
-[Strata 0.2.11](strata-0.2.11.md) adds a separate native engine 0.1.57 route
-for the current Qwen IQ3_S model on localhost port 5824. The retained 0.2.8
-boot preload stays selected. The pinned sequential model queue uses the second
-SSD under `/mnt/data/models/strata-unsloth`, reuses existing Q4/Q5 files and
-reserves 20% free space. The installed route passed arithmetic, streaming and
-image-input checks. All eight queued variants are downloaded and SHA-256
-verified. All eight have captured serving profiles and passed live checks.
-
-[Completed Unsloth quantizations on Strata 0.2.11](strata-unsloth-0211.md) add
-separate IQ3_XXS, Q3_K_XL, IQ4_XS-v31, Q4_K_XL and Q5_K_XL routes on ports
-5825–5829, plus original IQ4_XS, Q6_K_XL and Q8_0 on ports 5835–5837,
-with LAN monitors through port 8000. The second SSD holds their
-small native packs; Q4/Q5 weights are reused in place. All eight installed routes
-passed arithmetic, streaming, vision and LAN HTML/assets/browser-Origin metrics
-checks. Q5/Q6/Q8 use bounded RAM and SSD streaming; full-context performance remains
-unverified. IQ3_S Parallel 2 is restored; all queued downloads are complete.
-
-[Strata 0.2.16](strata-0.2.16.md) adds separate IQ3_S, UD-IQ3_XXS and original
-UD-IQ4_XS routes with CUDA 13 engine 0.1.62, reusing the existing weights and
-tuning. The 0.2.8 boot preload remains selected.
-
-## Hy4-Flash SQ-128
-
-[Native Hy4-Flash on Strata 0.2.18](strata-hy4.md) serves verified SQ-128 with
-256K context, both RTX 3090s, DFly2 and vision as `hy4-flash-sq-128` on port
-5844. An 11 GiB primary-GPU reserve accommodates KV/workspaces and vision.
-Text, streaming, image input and LAN UI/assets/monitor checks with a browser
-Origin header passed. Full-context capacity and sustained performance remain
-unverified. The selected boot preload remains Qwen 0.2.8.
-
-## Hy4-Flash SQ-96 fallback
-
-[The separate SQ-96 profile](strata-hy4-sq96.md) configures a 256K, two-GPU
-fallback with DFly2 and vision as `hy4-flash-sq-96` on port 5845. Its pinned
-89.58 GB pack shares SQ-128's Engram, vision and tokenizer assets. Acquisition
-and live validation status are recorded in the installation instructions.
-SQ-128 remains the main Hy4 option.
-
-## Dual-GPU Qwen3.8 Flash Next on Strata 0.2.46
-
-[The sixteen Flash Next profiles](strata-0.2.46.md) run on CUDA
-13 engine 0.1.97. They cover IQ3_S, Swift 1.5 IQ3_S and eight local Unsloth
-quantizations, including six Parallel 2 profiles. llama-swap serves their
-LAN UI and Monitor on port 8000.
-
-## Inkling 2 Mini SQ-20
-
-[Inkling 2 Mini on Strata 0.2.21](strata-inkling.md) prepares SQ-20 with Vision
-and a 1,048,576-token configured context across both RTX 3090s. The exclusive
-GPU route `inkling-2-mini-sq-20` uses loopback port 5846. On activation, the LAN chat UI and monitor use
-`http://192.168.0.181:8000/upstream/inkling-2-mini-sq-20/`.
+[Consolidated Strata](strata-0.2.48.md) records the active Flash Next,
+Qwen4, DeepSeek, Hy4 and Inkling profiles, restore steps and LAN checks.
 
 ## Dual RTX 3090 recipes
 
@@ -1146,5 +812,5 @@ The live LAN API identified a red image, and the backend reported vision
 enabled and a 131,072-token context. A prompt near the context limit remains
 untested.
 
-[Qwen4 Q4 XL on Strata 0.2.46](strata-0.2.46.md) documents the
+[Qwen4 Q4 XL on Strata 0.2.48](strata-0.2.48.md) documents the
 single-request, Parallel 2 and Parallel 4 routes and their LAN UIs.

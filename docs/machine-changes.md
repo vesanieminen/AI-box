@@ -191,8 +191,7 @@ one model at a time; GPU placement follows the selected backend profile.
   final arithmetic question. General long-context quality, maximum-context
   multimodal capacity and tool use remain unverified. Two 512-token greedy
   runs measured 109.0 and 113.2 decode tokens/second; the detailed benchmark
-  and prefill tradeoff are in the service record. Strata 0.2.4.2 Flash Next IQ3_S is the retained
-  boot default; fresh-boot verification remains outstanding.
+  and prefill tradeoff are in the service record. Strata 0.2.48 Flash Next IQ3_S is the boot default. The systemd service restart and preload passed.
 - Ollama uses `/usr/bin/ollama` and `~/.local/share/ollama/models`. It is a manual
   alternative to llama-swap; its services remain disabled while llama-swap
   manages the GPUs.
@@ -285,68 +284,6 @@ Text, image and streaming requests through llama-swap and live suspend-guard
 activity detection passed. Maya → Nemotron Bolt → Maya switching passed; Maya
 was left loaded at 256K. The boot default remains Flash Next.
 
-## Strata 0.2.4.2 separate installation
-
-Strata Terminal 0.2.4.2 and Qwen engine 0.1.48 are installed as the separate
-`strata-0.2.4.2` container on localhost port 5816, sharing Qwen model files and
-keeping its own settings and runtime directory. Its installed selector route is
-`qwen3.8-flash-next-iq3-s-0242` in the exclusive GPU group. The installed suspend
-guard includes port 5816; both installed files match the retained templates.
-Health, arithmetic (323), streaming (STREAM_OK) and synthetic red-image vision
-passed, including after calibration. Calibration took 488 seconds and selected
-PCIe share 0.35 and draft confidence 0.70; paired short-prompt generation medians
-rose from 141.7 to 146.1 tok/s (+3.1%). Workers (7), prompt chunks and adaptation
-retain defaults. The explicit conversation-cache setting of zero preserves the
-beta's disabled behavior despite the newer engine's automatic default. Context,
-quant, KV and 350 W GPU power limits are retained. The active profile adds
-`--ple-io ram`, locking the 26.82 GiB PLE table in system RAM; startup confirmed
-the lock in 11.1 seconds. About 39 GiB remained available, with no engine swap.
-Health, arithmetic, streaming and monitor metrics passed. A single 256-token
-coding comparison measured 117.1 versus 121.3 tok/s, with only 4 KiB of physical
-engine reads in RAM mode; repeatable speedup and full-context RAM headroom remain
-unverified. Conversation caching remains disabled. LAN HTML and all four CSS/JS
-assets passed. The previous baseline is committed as `4ba9578`; the full report
-and a live-file backup remain outside Git under the release calibration directory.
-Older containers remain available on demand. The retained boot unit selects
-native Strata 0.2.8 Qwen. Full-context, sustained-workload and fresh-boot checks remain
-outstanding. Restore commands and verified provenance are in
-[the release instructions](../system/local-ai/images/strata-release/README.md).
-
-## DeepSeek V4.1 Flash IQ2_XS
-
-The IST-DAS 2.25 bpw model and shared files (273.8 GB) are downloaded under
-`~/.local/share/strata-deepseek/models`. The downloader verified pinned sizes and
-SHA-256; all seven completion markers record the expected hashes. Strata Control
-0.1.49.2 (Terminal 0.2.4.2) and the signed DeepSeek CUDA 13 engine 0.1.49.2 are
-installed independently of the Qwen containers under the same DeepSeek base
-directory. No host packages or Python dependencies were installed. The 8.6 MiB
-model pack references the weights rather than copying them; pack-info confirms
-all files and kernels are present.
-
-The retained profile uses 262144 context, both RTX 3090s in a layer split,
-`--tp 1`, 8 automatic CPU threads and a saved 112 GB (decimal) expert RAM-store
-ceiling. The restarted engine loaded 112 GB, preloaded 87.7 GB of hot expert
-payloads and completed a short request. Long-session memory headroom, sustained
-performance and full-context stability at 112 GB remain unverified. The automatic store is capped at 48 GB. DSpark remains automatic and the
-engine chooses not to load it on this rig. Local Paris, arithmetic (323), streamed
-code and parsed echo tool-call checks passed. The validated 104 GB profile's 160-token
-coding stream measured 14.3 decode tok/s; total RAM used was about 103 GiB with
-22 GiB available, and each GPU used about 23 GiB. These are short checks, not a
-full-context or sustained performance benchmark.
-
-The `deepseek-v4.1-flash-iq2-xs` selector entry uses localhost port 5818 and joins
-the exclusive GPU group; the installed suspend guard includes that port. Both
-installed files and the installed boot unit match their retained templates.
-Qwen-to-DeepSeek switching, loaded health and LAN monitor HTML plus all four
-CSS/JS assets passed, as did arithmetic (323) through the LAN API.
-Strata 0.2.8 Qwen is the retained boot default; the
-service is enabled and its preload passed after restart, with fresh boot still
-unverified. DeepSeek was left loaded through llama-swap. Do not start a standalone
-test server beside a managed GPU backend. Weights, generated packs, logs and
-test backups remain outside Git.
-[Sources and restore instructions](../models/deepseek-v4.1-flash-iq2-xs.md) and
-[the pinned manifest](../models/deepseek-v4.1-flash-iq2-xs.json) record the runtime.
-
 ## Additional NVMe storage
 
 The additional Samsung 970 EVO Plus 2TB, serial `S4J4NX0RA13684E`, has a
@@ -358,29 +295,6 @@ fragment is installed, the generated mount unit is active, and the correct
 filesystem is mounted read/write with desktop-user ownership (1000:1000, 0755).
 User file creation, reading and deletion passed; fstab validation has no errors.
 Fresh-boot verification remains outstanding.
-
-## Strata 0.2.7 additional backends
-
-Terminal 0.2.7 and the Qwen/DeepSeek CUDA 13 engines 0.1.52 are installed
-separately under `~/.local/share/strata-0.2.7`, reusing existing model weights
-and packs. This adds about 2.1 GB without new host packages. Profiles for
-`qwen3.8-flash-next-iq3-s-027` (5820) and
-`deepseek-v4.1-flash-iq2-xs-027` (5821) retain the existing 256K settings and
-explicit tuning. Both join the selector's exclusive GPU group and suspend
-activity detection. The selected boot service, Qwen 0.2.8 preload and default
-vLLM profile are preserved. Signed-feed, archive, manifest and full engine-file
-verification passed, as did runtime imports, shared-library resolution and
-selector configuration validation. Both entries are visible in the running
-selector, both services are active, and installed system files match the retained
-templates. Qwen loaded with 256K, vision and PLE locked in RAM. Its second GPU
-reserves 1136 MiB for generation workspace. Qwen arithmetic, streaming, red-image
-vision and browser-Origin LAN chat passed. DeepSeek loaded at 256K with the
-112 GB expert store and passed arithmetic, streaming and parsed echo tool calls.
-Both served LAN HTML and all 11 local assets; active connections on both ports
-prevented suspend. Qwen-to-DeepSeek switching passed; the original 0.2.4.2
-Qwen route was restored and passed loaded health. Full-context stability,
-sustained performance and new-version calibration remain unverified.
-[Restore commands, pinned provenance and validation](../system/local-ai/strata-0.2.7.md).
 
 ## Local image generation
 
@@ -458,143 +372,15 @@ automatically; its full URL is retained in the setup guide.
 [pinned model provenance](../models/qwen-image-2.1.json) are retained; weights
 and generated images stay outside Git.
 
-## Strata 0.2.8 additional backends
+## Consolidated Strata 0.2.48
 
-Strata Terminal 0.2.8, Control and Qwen/DeepSeek engines 0.1.54 are installed
-separately under `~/.local/share/strata-0.2.8`, using official bundled runtimes
-and existing model assets without additional host packages. New llama-swap
-entries `qwen3.8-flash-next-iq3-s-028` and
-`deepseek-v4.1-flash-iq2-xs-028` use localhost ports 5822 and 5823 in the
-exclusive GPU group. The automatic suspend guard includes both ports.
-The selected boot service, Strata 0.2.8 preload and default vLLM profile
-are retained. [Restore instructions, pinned provenance and validation](../system/local-ai/strata-0.2.8.md).
-Qwen quick automatic tuning on engine 0.1.54 confirmed the current profile
-within its tested search space; no settings or presets changed. Serving was
-restored and verified. The linked guide records measurements and scope.
-
-## Strata 0.2.11 and model storage
-
-Native Terminal 0.2.11 / Control and CUDA 13 engine 0.1.57 are installed at
-`~/.local/share/strata-0.2.11`. The separate selector route
-`qwen3.8-flash-next-iq3-s-0211` shares the existing Qwen IQ3_S model and tuning
-on port 5824; the current 0.2.8 boot preload and vLLM profile remain selected.
-Release-feed signature, archive hashes, engine signature and all packaged
-file hashes verify. The selector template and suspend-guard tests pass.
-The installed route passed arithmetic, streaming and red-image vision through
-llama-swap, with engine 0.1.57, 256K configured context and RAM-locked PLE.
-Installed selector and suspend guard match the templates; both services are active.
-
-The existing second SSD is mounted at `/mnt/data` and provides new model
-storage at `/mnt/data/models/strata-unsloth`. The sequential pinned queue begins
-with UD-IQ3_XXS and UD-Q3_K_XL, then IQ4 variants and Q4/Q5/Q6/Q8, reuses
-existing Q4/Q5 files, shares identical shards and keeps 20% of destination
-capacity free. New unique files total about 512 GiB. The transient download job
-holds a sleep inhibitor for its lifetime. All eight variants completed
-SHA-256 verification. The completed download supervisor has exited successfully;
-the download unit is inactive and its sleep inhibitor is released. The AI-aware
-suspend guard remains active. Serving profiles and validation are recorded below.
-No formatting or host package changes are required. [Restore, acquisition and validation](../system/local-ai/strata-0.2.11.md).
-
-## Completed Unsloth selector routes
-
-Eight native packs and profiles target Strata 0.2.11 / engine 0.1.57 for
-UD-IQ3_XXS, UD-Q3_K_XL, both UD-IQ4_XS revisions, UD-Q4_K_XL, UD-Q5_K_XL,
-UD-Q6_K_XL and Q8_0. Selector routes use both RTX 3090 GPUs, 256K INT8-KV
-context, MTP4, GPU vision and RAM-locked PLE. Q5/Q6/Q8 request a 64 GiB RAM
-expert budget, automatically clamped to available RAM, with remaining experts
-streamed from SSD. Monitors are exposed through llama-swap on `0.0.0.0:8000`;
-backend ports 5825–5829 and 5835–5837 join the suspend guard and exclusive
-GPU group. The boot default remains 0.2.8; the default vLLM profile is retained.
-The selector unit requires the second SSD model mount. Eight packs occupy
-11.14 GiB on `/mnt/data`, with no host packages or expert copies added.
-All downloaded shards are SHA-256 verified. All eight routes passed arithmetic,
-streaming, vision and LAN HTML/all 12 assets/browser-Origin metrics checks.
-Installed selector and guard match the templates, and all 30 guard tests pass.
-Q6/Q8 bounded expert caches loaded at 57.05/57.94 GiB; their remaining expert
-data streams from SSD. Q8 uses 768/1204 MiB GPU reserves. IQ3_S Parallel 2 is
-restored after validation. Full-context performance, long-session RAM headroom
-and per-quant tuning remain unverified.
-[Restore and validation](../system/local-ai/strata-unsloth-0211.md).
-
-## Strata Parallel 2 selector profiles
-
-Five optional Strata 0.2.11 profiles add two simultaneous conversations for
-IQ3_S, UD-IQ3_XXS, UD-Q3_K_XL, UD-IQ4_XS-v31 and UD-Q4_K_XL. Their selector
-IDs append `-p2`, use loopback ports 5830–5834 and share the existing model
-assets. Only `parallel` and each route's model name, port and log path differ
-from the original profiles. The exclusive GPU group and AI-aware suspend guard
-include the new entries; the selected boot service, 0.2.8 preload and default
-vLLM profile are retained. LAN UI and monitors use
-`http://192.168.0.181:8000/upstream/<selector-id>/`. Selector validation and
-all 30 suspend-guard tests pass. All five routes loaded with two effective
-slots and passed arithmetic, overlapping SSE streams, two-slot decoding,
-LAN HTML/all 12 assets/browser-Origin metrics and live suspend-guard checks.
-IQ3_S median solo decode in three short runs was 161.7 tok/s on the original
-profile and 152.0 tok/s on Parallel 2; its paired streams measured 80.6 and
-84.8 tok/s. Full-context and sustained-load validation remain outstanding.
-No packages or model copies are added.
-[Restore, usage and verification](../system/local-ai/strata-parallel2.md).
-
-## Strata 0.2.16 model routes
-
-Strata Terminal 0.2.16 and CUDA 13 engine 0.1.62 are installed separately under
-`~/.local/share/strata-0.2.16`, sharing existing IQ3_S, UD-IQ3_XXS and original
-UD-IQ4_XS weights and packs. Three exclusive llama-swap routes use backend
-ports 5838–5840, with LAN UI/monitor access through port 8000 and suspend-guard
-coverage. The 0.2.8 boot preload and vLLM default are retained. Signed release
-and archive verification, selector validation and 30 suspend-guard tests pass.
-All three routes passed short text, streaming, vision, LAN HTML/14 assets/
-browser-Origin metrics checks; the suspend guard detected each active stream.
-Three additional Parallel 2 profiles share these models on ports 5841–5843,
-with matching LAN UI/monitor access and suspend protection. Configuration and
-suspend-guard tests pass; the installed selector and guard match the retained
-templates. All three Parallel 2 routes passed arithmetic, two simultaneous
-512-output-token SSE streams, two decoding-slot metrics, LAN HTML/14 assets/
-browser-Origin metrics and active-stream suspend protection.
-Full-context and sustained-load checks remain unverified.
-[Restore and verification](../system/local-ai/strata-0.2.16.md).
-
-## Hy4-Flash SQ-128
-
-Strata 0.2.18 / native Hy4 engine 0.1.64 is installed separately under
-`~/.local/share/strata-0.2.18`. Verified SQ-128 assets are stored on
-`/mnt/data/models/strata-hy4`. The `hy4-flash-sq-128` route on localhost 5844
-uses 262144-token context, both RTX 3090 GPUs, built-in DFly2 and native vision.
-An 11 GiB primary-GPU reserve leaves room for KV, workspaces and vision.
-Text, streaming, image input, LAN UI/assets/monitor with a browser Origin and
-active-stream suspend protection passed. The UI and monitor use the llama-swap
-LAN proxy on port 8000; the backend port is included in the suspend guard.
-No host packages are added. The selected boot service, Qwen boot preload and
-vLLM default profile are retained. Full-context capacity and sustained
-performance remain unverified.
-[Restore, provenance and validation](../system/local-ai/strata-hy4.md).
-
-## Hy4-Flash SQ-96 fallback
-
-SQ-96 is acquired on `/mnt/data/models/strata-hy4` and shares SQ-128's existing
-native Hy4 engine, Engram, vision and tokenizer. A separate captured profile
-configures 262144-token context, both RTX 3090 GPUs, DFly2, vision and an 11 GiB
-primary-GPU reserve. The prepared `hy4-flash-sq-96` route uses localhost 5845,
-with LAN UI/monitor through llama-swap and backend connections covered by the
-suspend guard. No packages are added; SQ-128 stays the main Hy4 option.
-[Restore, provenance and validation status](../system/local-ai/strata-hy4-sq96.md).
-
-## Flash Next on Strata 0.2.46
-
-Strata Terminal 0.2.46 and CUDA 13 engine 0.1.97 serve the existing
-single-GPU UD-IQ3_XXS profile and sixteen dual-GPU Flash Next profiles,
-including Swift 1.5 IQ3_S and six Parallel 2 profiles. All report a 256K
-context. The routing matrix permits the single-GPU profile on GPU 1 and
-Direct3D-V3 on GPU 0 to coexist. The suspend guard covers ports 5851–5866
-and 5875.
-[Canonical IDs, restore and verification](../system/local-ai/strata-0.2.46.md).
-
-## Inkling 2 Mini SQ-20
-
-Strata Terminal 0.2.21, CUDA 13 Inkling engine 0.1.67, SQ-20 and Vision
-were installed and checksum-verified. The staged profile configures both
-RTX 3090s and a 1,048,576-token context. LAN activation and inference
-verification remain pending. [Restore and provenance](../system/local-ai/strata-inkling.md).
+One Strata installation serves the Flash Next, Qwen4, DeepSeek, Hy4 and
+Inkling profiles with version-free model IDs. The runtime shares the
+existing weights, tokenizers and prepared packs. llama-swap preloads the
+dual-GPU IQ3_S profile at boot and serves the model UI and Monitor on LAN
+port 8000. Older runtime builds, Docker routes and duplicate configurations
+have been retired. The [Strata profile guide](../system/local-ai/strata-0.2.48.md)
+records the installed profiles, pinned engines and validation.
 
 ## Dual RTX 3090 recipes
 
@@ -633,7 +419,7 @@ both streaming and non-streaming requests.
 
 ## Qwen4 35B-A3B Q4 XL and Q8 XL
 
-Strata 0.2.46 serves Q4 XL across both RTX 3090s in single-request, Parallel 2
+Strata 0.2.48 serves Q4 XL across both RTX 3090s in single-request, Parallel 2
 and Parallel 4 profiles with a reported 512K context per slot. The exclusive
 GPU group and suspend guard cover these profiles and the llama.cpp Q8 XL
 profile, which also passed image input.
