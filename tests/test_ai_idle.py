@@ -250,6 +250,8 @@ class ComfyActivityTests(unittest.TestCase):
     def test_open_idle_ui_does_not_count_as_generation(self):
         with patch.object(guard, 'urlopen', side_effect=[
                 response({'queue_running': [], 'queue_pending': []}), response({}),
+                URLError(ConnectionRefusedError()),
+                URLError(ConnectionRefusedError()),
                 URLError(ConnectionRefusedError())]):
             self.assertEqual(guard.recent_comfy_request(), 0)
 
@@ -259,7 +261,8 @@ class ComfyActivityTests(unittest.TestCase):
             queue[key] = [[1, 'prompt-id']]
             with self.subTest(key=key), patch.object(guard.time, 'time', return_value=2000), \
                  patch.object(guard, 'urlopen', side_effect=[
-                     response(queue), URLError(ConnectionRefusedError())]):
+                     response(queue), URLError(ConnectionRefusedError()),
+                     URLError(ConnectionRefusedError()), URLError(ConnectionRefusedError())]):
                 self.assertEqual(guard.recent_comfy_request(), 2000)
 
     def test_completed_image_preserves_idle_grace(self):
@@ -268,16 +271,21 @@ class ComfyActivityTests(unittest.TestCase):
                 response({'prompt-id': {'status': {'messages': [
                     ['execution_start', {'timestamp': 1980000}],
                     ['execution_success', {'timestamp': 1990000}]]}}}),
+                URLError(ConnectionRefusedError()),
+                URLError(ConnectionRefusedError()),
                 URLError(ConnectionRefusedError())]):
             self.assertEqual(guard.recent_comfy_request(), 1990)
 
-    def test_second_comfy_container_keeps_machine_active(self):
-        with patch.object(guard.time, 'time', return_value=2000), \
-             patch.object(guard, 'urlopen', side_effect=[
-                 URLError(ConnectionRefusedError()),
-                 response({'queue_running': [], 'queue_pending': [[1, 'prompt-id']]})]) as request:
-            self.assertEqual(guard.recent_comfy_request(), 2000)
-            self.assertEqual(request.call_args.args[0], 'http://127.0.0.1:8189/queue')
+    def test_newer_comfy_containers_keep_machine_active(self):
+        for port in (8189, 8190, 8192):
+            def queue(url, **kwargs):
+                if url == f'http://127.0.0.1:{port}/queue':
+                    return response({'queue_running': [], 'queue_pending': [[1, 'prompt-id']]})
+                raise URLError(ConnectionRefusedError())
+
+            with self.subTest(port=port), patch.object(guard.time, 'time', return_value=2000), \
+                 patch.object(guard, 'urlopen', side_effect=queue):
+                self.assertEqual(guard.recent_comfy_request(), 2000)
 
     def test_suspend_decision_uses_comfy_activity(self):
         for activity, expected in ((0, True), (1990, False), (2000, False)):

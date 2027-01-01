@@ -1,5 +1,8 @@
 # PixelArtistry workflows in ComfyUI
 
+Use the [ComfyUI 0.50.0 texture workspace](README.md#textured-models-on-comfyui-0500)
+for **04 Low Poly Textured 512** and **00 UltraTex Retexture**.
+
 Open [Direct3D-V3 ComfyUI](http://192.168.0.181:8000/upstream/comfyui-direct3d-v3/)
 and select **Workflows → PixelArtistry**. **Originals** contains the seven
 unchanged JSON files from [PixelArtistry at revision `9cae180`](https://github.com/pixelartistry/PixelArtistry-Direct3D-V3/tree/9cae18010b6b93785871575ea63e526d9921c384/workflows).

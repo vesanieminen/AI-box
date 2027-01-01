@@ -62,11 +62,16 @@ def main():
     variants = parser.add_mutually_exclusive_group()
     variants.add_argument('--v047', action='store_true', help='Use the ComfyUI 0.47.0 container')
     variants.add_argument('--direct3d-v3', action='store_true', help='Use the Direct3D-V3 container')
+    variants.add_argument('--texture-v050', action='store_true', help='Use ComfyUI 0.50.0 for texturing')
     args = parser.parse_args()
     if args.v047:
         container = 'qwen-image-comfyui-v047'
         runtime = RUNTIME.parent.with_name('comfyui-0.47.0') / 'runtime'
         url = 'http://127.0.0.1:8189/local-ai/queue-state'
+    elif args.texture_v050:
+        container = 'comfyui-texture-v050'
+        runtime = RUNTIME.parent.with_name(container) / 'runtime'
+        url = 'http://127.0.0.1:8192/local-ai/queue-state'
     elif args.direct3d_v3:
         container = 'comfyui-direct3d-v3'
         runtime = RUNTIME.parent.with_name(container) / 'runtime'

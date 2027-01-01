@@ -445,6 +445,20 @@
         "ignoreWebsockets": true
       }
     },
+    "comfyui-texture-v050": {
+      "name": "Textured models (ComfyUI 0.50.0)",
+      "description": "VecShape, native Direct3D-V3 and UltraTex on RTX 3090 GPU 0",
+      "cmd": "/usr/bin/python3 /usr/local/libexec/comfyui-lifecycle.py start --texture-v050",
+      "cmdStop": "/usr/bin/python3 /usr/local/libexec/comfyui-lifecycle.py stop --texture-v050",
+      "proxy": "http://127.0.0.1:8192",
+      "checkEndpoint": "/local-ai/queue-state",
+      "ttl": 0,
+      "unloadTimeout": 86400,
+      "unlisted": true,
+      "compat": {
+        "ignoreWebsockets": true
+      }
+    },
     "comfyui-direct3d-v3": {
       "name": "Direct3D-V3 mesh refinement (ComfyUI)",
       "description": "Native Direct3D-V3 preview on one RTX 3090 with queue-safe GPU switching",
@@ -1171,7 +1185,8 @@
       "settings": {
         "matrix": {
           "sets": {
-            "strata-and-comfyui": "qwen3.8-flash-next-ud-iq3-xxs-1gpu & comfyui-direct3d-v3"
+            "strata-and-comfyui": "qwen3.8-flash-next-ud-iq3-xxs-1gpu & comfyui-direct3d-v3",
+            "strata-and-comfyui-texture": "qwen3.8-flash-next-ud-iq3-xxs-1gpu & comfyui-texture-v050"
           }
         }
       }

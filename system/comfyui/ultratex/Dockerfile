@@ -61,10 +61,11 @@ USER 1000:1000
 FROM ultratex AS vecshape
 
 USER root
+ARG VECSHAPE_TRANSFORMERS=transformers
 ADD --checksum=sha256:f346f716e702c0cd431e46195782b5a7a7f153aea1fd8eff30abf1efe83d5cea https://codeload.github.com/Mstafa-awad/VecShape-ComfyUI-nodes/tar.gz/3afe2c5b9dfb72bb77a5b35ee727d23457c8b9a8 /tmp/vecshape.tar.gz
 RUN mkdir -p /opt/ultratex-nodes/VecShape-ComfyUI-nodes \
     && tar -xzf /tmp/vecshape.tar.gz --strip-components=1 -C /opt/ultratex-nodes/VecShape-ComfyUI-nodes \
-    && /opt/comfyui-venv/bin/python -m pip install --no-cache-dir 'scikit-image==0.25.2' \
+    && /opt/comfyui-venv/bin/python -m pip install --no-cache-dir 'scikit-image==0.25.2' "$VECSHAPE_TRANSFORMERS" \
     && /opt/comfyui-venv/bin/python -c 'import skimage, torch, torchvision, transformers, huggingface_hub' \
     && rm /tmp/vecshape.tar.gz
 

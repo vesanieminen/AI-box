@@ -1,0 +1,15 @@
+services:
+  comfyui:
+    image: local-ai/comfyui:texture-v050
+    container_name: comfyui-texture-v050
+    build:
+      args:
+        COMFYUI_VERSION: "0.50.0"
+        COMFYUI_REF: refs/tags/v0.50.0
+        COMFYUI_SHA256: c191c43fdf60f40005f546c9a7c4e140a576fc6e655269049ab58264eaba80cb
+        VECSHAPE_TRANSFORMERS: transformers==5.24.1
+    ports: !override ["127.0.0.1:8192:8188"]
+    volumes: !override
+      - /home/vesanieminen/.local/share/comfyui-texture-v050:/data
+      - /home/vesanieminen/.local/share/comfyui/models:/data/models:ro
+      - /home/vesanieminen/Projects/dotfiles/system/comfyui/queue_guard:/data/custom_nodes/local_ai_queue_guard:ro

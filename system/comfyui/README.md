@@ -73,6 +73,50 @@ Use the [game asset skills guide](../../docs/game-asset-skills.md) to generate,
 bundle, review, and clean up game assets from OpenCode or Codex. It explains
 when to use each skill and how to install the set in another project.
 
+## Textured models on ComfyUI 0.50.0
+
+Open the [textured model workspace](http://192.168.0.181:8000/upstream/comfyui-texture-v050/).
+Run **PixelArtistry → Linux → 04 Low Poly Textured 512** for generation or
+**PixelArtistry → UltraTex → 00 UltraTex Retexture** to bake a supplied mesh.
+Use the [Direct3D-V3 preview](#direct3d-v3-preview) for SkinToken, UniMate, and
+the bundled game-asset skill.
+
+The texture container uses native Direct3D-V3 and the pinned VecShape,
+UltraTex, and ComfyUI-GGUF releases with EGL. It reads the shared model
+library and keeps its input, output, cache, and queue history in
+`~/.local/share/comfyui-texture-v050`. Llama-swap runs it on GPU 0 through
+the queue-aware lifecycle. The two-GPU chat profile can start after the
+texture queue drains.
+
+LAN validation on 2027-01-01 covered the page, JavaScript, WebSocket, workflow
+listing, and queue guard with a browser Origin. The Allosaurus low-poly job
+exported an 8,000-triangle GLB with an embedded 2048 × 2048 color texture.
+The suspend guard detected the running job.
+
+Restore the [shared models](PIXELARTISTRY.md#restore), [VecShape weights](vecshape/README.md#models),
+and [UltraTex weights](ultratex/README.md#restore-model-weights). From
+`system/comfyui`, create the new container and seed the two workflows.
+
+```bash
+texture_data="$HOME/.local/share/comfyui-texture-v050"
+source_data="$HOME/.local/share/comfyui-direct3d-v3"
+mkdir -p "$texture_data"/{cache,input/3d,output,runtime,temp,user/default/workflows/PixelArtistry/{Linux,UltraTex}}
+cp -n "$source_data/input/viking_wolf_rune_axe.png" "$texture_data/input/"
+cp -n "$source_data/user/default/workflows/PixelArtistry/Linux/04_Low_Poly_Textured_512.json" \
+  "$texture_data/user/default/workflows/PixelArtistry/Linux/"
+cp -n "$source_data/user/default/workflows/PixelArtistry/UltraTex/00_UltraTex_Retexture.json" \
+  "$texture_data/user/default/workflows/PixelArtistry/UltraTex/"
+texture_compose=(docker compose --project-name comfyui-texture-v050
+  -f compose.direct3d-v3.yaml -f compose.direct3d-v3.ultratex.yaml
+  -f compose.direct3d-v3.vecshape.yaml -f compose.texture-v050.yaml)
+sudo "${texture_compose[@]}" build
+sudo "${texture_compose[@]}" create
+```
+
+Install the repository versions of `comfyui-lifecycle.py`,
+`ollama-idle-suspend.py`, and the llama-swap configuration using the
+deployment steps above. Select a mesh before running retexture.
+
 ## Direct3D-V3 preview
 
 The [Direct3D-V3 route](http://192.168.0.181:8000/upstream/comfyui-direct3d-v3/)
