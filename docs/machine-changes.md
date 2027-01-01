@@ -448,6 +448,9 @@ The Game Assets workspace runs Qwen Image 2.1, VecShape, Direct3D-V3,
 UltraTex, SkinToken, and UniMate on GPU 0 through llama-swap. It uses
 the shared model library and keeps its workflows and outputs in
 `~/.local/share/comfyui-texture-v050`.
+The same workspace serves Qwen Image App Mode, LTX 2.3 video, YuE2 audio,
+and Pixal3D or TRELLIS.2. The migrated presets passed short image, video,
+audio, and 3D runs with only GPU 0 visible to ComfyUI.
 [Workspace and restore details](../system/comfyui/README.md#game-assets-on-comfyui-0500).
 
 ## UltraTex and VecShape in the Direct3D-V3 preview
