@@ -1,8 +1,6 @@
 # Qwen Image 2.1 Edit in ComfyUI
 
-Open [ComfyUI 0.47.0](http://192.168.0.181:8000/upstream/comfyui-v047/) or the
-[Direct3D-V3 preview](http://192.168.0.181:8000/upstream/comfyui-direct3d-v3/)
-and select **Workflows → Qwen Image 2.1 Edit**. The official template uses
+Open [ComfyUI](http://192.168.0.181:8000/comfyui/) and select **Workflows → Qwen Image 2.1 Edit**. The official template uses
 the INT8 ConvRot diffusion model and Qwen3-VL text encoder. Its optional
 **Prompt Enhancer** uses the Qwen 3.5 image-edit encoder. It reuses the
 existing Qwen Image 2.1 BF16 VAE.

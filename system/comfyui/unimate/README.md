@@ -81,8 +81,7 @@ sudo "${preview_compose[@]}" build comfyui && \
   sudo "${preview_compose[@]}" create --force-recreate comfyui
 ```
 
-Open the [Direct3D-V3 LAN route](http://192.168.0.181:8000/upstream/comfyui-direct3d-v3/)
-to start the preview and queue the example.
+Open [ComfyUI](http://192.168.0.181:8000/comfyui/) to queue the example in the current workspace.
 
 ## Validation
 

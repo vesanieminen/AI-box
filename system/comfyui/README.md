@@ -1,71 +1,14 @@
-# Local Qwen image generation
+# ComfyUI on the AI box
 
-ComfyUI 0.43.0 runs on demand in Docker with PyTorch 2.13.0 / CUDA 13.0.
-The Dockerfile pins the base image digest and verifies the ComfyUI source
-archive. No ComfyUI host package or Python environment is required.
-Dependencies use a virtual environment inside the image, sharing the base
-image's PyTorch installation. CUDA and Triton caches stay in the data directory.
+Open [ComfyUI](http://192.168.0.181:8000/comfyui/) on the LAN. The workspace
+runs v0.50.0 in Docker on RTX 3090 GPU 0 through llama-swap. It serves
+image, video, audio, and 3D workflows. The shared model library is
+`~/.local/share/comfyui/models`.
 
-All persistent application data lives in `~/.local/share/comfyui`: models,
-input, output, user workflows, temporary images and caches. Docker retains
-the image and bounded container logs in its normal storage. Model weights,
-runtime data and generated images stay outside Git.
-
-Open the [Qwen Image app](http://192.168.0.181:8000/comfyui/?template=qwen-image-2.1-2gpu.app&source=local_ai_queue_guard)
-from the home LAN. This native template link explicitly loads the two-GPU app,
-including when a browser restores an empty tab. The llama-swap `/comfyui/`
-route starts the container and unloads the active chat backend.
-The interface also listens on `0.0.0.0:8188` while the container is running;
-use the port 8000 route for automatic startup and GPU switching. Direct port
-8188 does not start the container. Docker's published port is reachable on
-all host IPv4 interfaces; it is not restricted by the existing UFW port 8000 rule.
-
-The container configuration exposes both RTX 3090 GPUs as UID/GID 1000, with
-automatic memory offloading and a 1 GB VRAM reserve. The ordinary workflow uses
-GPU 0; the separate two-GPU workflow uses sequence parallelism. Its root
-filesystem is read-only. Partner nodes and other custom nodes are disabled;
-only the retained queue guard and pinned Qwen sequence-parallel loader are
-whitelisted. The Pi can keep hosting LiteLLM/Open WebUI while GPU execution
-stays on this AI box.
-
-## ComfyUI 0.47.0
-
-Open the [0.47.0 two-GPU Qwen Image app](http://192.168.0.181:8000/upstream/comfyui-v047/?template=qwen-image-2.1-2gpu.app&source=local_ai_queue_guard).
-The llama-swap matrix runs `comfyui-v047` alone. Its loopback backend is on
-port 8189, and the linked Qwen sequence-parallel workflow uses both RTX 3090s.
-The existing [0.43.0 app](http://192.168.0.181:8000/comfyui/) remains available
-as the rollback option.
-
-The containers share the model weights and pinned custom nodes. The 0.47.0
-container mounts the weights read-only and keeps its output, workflows, cache,
-and queue history under `~/.local/share/comfyui-0.47.0`. The suspend guard checks
-both versions for active work and recent jobs.
-
-Verified on 2026-12-03 through the LAN route with a matching browser Origin.
-The page, JavaScript, CSS, two-GPU workflow template, and WebSocket loaded.
-The 1024-square, 25-step BF16 benchmark took 35.470 s cold and 12.031 / 12.065 s
-warm with reused prompt conditioning. Both 3090s reached 100% utilization.
-The suspend guard detected the running image job, and a YuE2 test also rendered
-audio. An open WebSocket permits switching backends in an isolated test with
-the installed selector binary. Polling jobs on the inactive 0.47.0 live route
-left the boot chat model selected.
-
-After restoring the base ComfyUI setup below, provision 0.47.0 from this directory:
-
-```bash
-mkdir -p "$HOME/.local/share/comfyui-0.47.0"/{cache,input,output,runtime,temp,user/default/workflows}
-cp queue_guard/example_workflows/qwen-image-2.1-2gpu.app.json "$HOME/.local/share/comfyui-0.47.0/user/default/workflows/"
-sudo docker compose -f compose.v047.yaml build
-sudo docker compose -f compose.v047.yaml create
-sudo install -Dm755 usr/local/libexec/comfyui-lifecycle.py /usr/local/libexec/comfyui-lifecycle.py
-sudo install -Dm755 ../local-ai/usr/local/libexec/ollama-idle-suspend.py /usr/local/libexec/ollama-idle-suspend.py
-sudo install -Dm644 ../local-ai/etc/llama-swap/config.yaml /etc/llama-swap/config.yaml
-sudo llama-swap -config /etc/llama-swap/config.yaml -validate
-sudo systemctl restart ollama-idle-suspend.service llama-swap.service
-```
-
-The benchmark script accepts `--route /upstream/comfyui-v047` to target the newer
-container. Store its results in `~/.local/share/comfyui-0.47.0/runtime`.
+The retired 0.43.0, 0.47.0, and Direct3D-V3 preview containers are stopped.
+Their saved workflows, inputs, and outputs remain in
+`~/.local/share/comfyui`, `~/.local/share/comfyui-0.47.0`, and
+`~/.local/share/comfyui-direct3d-v3`, respectively.
 
 ## Game asset skills
 
@@ -77,7 +20,7 @@ when to use each skill and how to install the set in another project.
 
 ## Game Assets on ComfyUI 0.50.0
 
-Open [Game Assets](http://192.168.0.181:8000/upstream/comfyui-texture-v050/)
+Open [Game Assets](http://192.168.0.181:8000/comfyui/)
 and use these workflows in order.
 
 1. **Qwen Image 2.1 Character** generates the color reference from a prompt.
@@ -96,8 +39,7 @@ The container uses local Qwen Image 2.1, native Direct3D-V3, VecShape,
 UltraTex with EGL, SkinToken with headless Blender, and UniMate. It reads
 the shared model library and keeps its input, output, cache, and queue history in
 `~/.local/share/comfyui-texture-v050`. Llama-swap runs it on GPU 0 through
-the queue-aware lifecycle. The separate [two-GPU Qwen Image workspace](#comfyui-0470)
-serves the distributed image-generation preset.
+the queue-aware lifecycle.
 
 The workflow browser also includes Qwen Image 2.1 Edit and the other
 PixelArtistry Linux presets for high-detail geometry, multiview input,
@@ -180,14 +122,11 @@ through llama-swap before running Compose with `create --force-recreate`.
 
 ## Direct3D-V3 preview
 
-The [Direct3D-V3 route](http://192.168.0.181:8000/upstream/comfyui-direct3d-v3/)
-uses the native preview from [ComfyUI PR #18144](https://github.com/Comfy-Org/ComfyUI/pull/18144)
-at commit `59789a7f786c4dcee4926556472810861aee3c90`. The container uses
-GPU 0, and llama-swap can keep it loaded with
-[single-GPU Strata 0.2.48 on GPU 1](../local-ai/strata-0.2.48.md). The browser
-route starts it on demand and proxies the loopback backend on port 8190.
-The queue guard drains jobs before a GPU handover, and the suspend service
-checks the same backend.
+This archived deployment used the native preview from
+[ComfyUI PR #18144](https://github.com/Comfy-Org/ComfyUI/pull/18144)
+at commit `59789a7f786c4dcee4926556472810861aee3c90`. Its Compose recipe
+and model provenance are retained for restoration. For current use, open
+[ComfyUI v0.50.0](#game-assets-on-comfyui-0500).
 
 The [512-stage workflow](workflows/direct3d-v3-512.json) adapts the PR example
 to the authors' public FP32 checkpoint. It takes an aligned coarse mesh and
@@ -268,7 +207,7 @@ the standard model, 1024 by 1024 pixels, 25 Euler/simple steps and CFG 1.
 It accepts a detailed English scene description directly; no separate prompt
 enhancer model is installed. Start with this size before trying larger images.
 
-## Two-GPU extension and benchmark
+## Archived two-GPU extension and benchmark
 
 The separate `qwen-image-2.1-2gpu.app.json` browser workflow and
 `qwen-image-2.1-2gpu-api.json` API workflow replace only the diffusion loader
@@ -359,35 +298,11 @@ and restarting ComfyUI restored successful history and served the resulting PNG.
 
 ## App Mode interface
 
-The saved `qwen-image-2.1-2gpu.app.json` browser workflow opens directly in App Mode
-at <http://192.168.0.181:8000/comfyui/>. Open Apps in the left sidebar and select
-`qwen-image-2.1-2gpu`. The `.app.json` suffix makes it appear in the Apps list.
-Refresh the page if the list was already open. The interface exposes the
-scene prompt (node 4), seed (node 7), standard Run controls and generated image
-output (node 9). The default seed is fixed at 42. Resolution remains 1024 square
-with 25 Euler/simple steps, CFG 1 and both GPUs. Select Graph when advanced
-workflow editing is needed. ComfyUI may show its first-use App Mode tour.
-
-The layout is stored in the workflow's `extra.linearMode` and
-`extra.linearData` metadata. The canonical template is
-`queue_guard/example_workflows/qwen-image-2.1-2gpu.app.json`; the file under
-`workflows/` is a relative symlink to it. The existing queue-guard mount exposes
-this template through ComfyUI's native custom-node template route. This enables
-the direct link above without a frontend patch or extra service. ComfyUI removes
-the template query after loading; bookmarks must retain the full link above.
-Restore it with the workflow copy command above;
-no image rebuild or service change is required. The API workflow used by
-Open WebUI remains the same.
-
-Verified on 2026-10-29: a fresh browser listed the saved app in the Apps
-sidebar, and clicking its entry loaded it through the LAN proxy in App Mode
-with exactly the prompt/seed selections and SaveImage output. Its nine
-backend node types and inputs matched the retained two-GPU API workflow. A real
-Run-button submission at seed 20261029 completed successfully and displayed its
-1024-square result in the app. The saved default remains fixed seed 42. The full
-template URL was separately verified in a fresh browser: it loaded the app with
-both exposed controls, output node 9 and the unchanged two-GPU API graph,
-without a menu click or injected workflow loading.
+Open **Apps** in the [ComfyUI sidebar](http://192.168.0.181:8000/comfyui/)
+and select **Qwen Image 2.1**. The app exposes the prompt and seed. Select
+**Graph** for the editable workflow. The single-GPU preset and its
+restore location are described under [Image, video, audio, and other 3D
+presets](#image-video-audio-and-other-3d-presets).
 
 ## Repeatable images
 
@@ -406,10 +321,10 @@ showed small pixel differences even with identical seeds.
 
 ## GPU use and suspend
 
-The matrix runs `comfyui_auto` alone. An image request unloads chat, and a chat
-request drains and stops the image container before loading chat. The boot
-service preloads Strata 0.2.8 Flash Next IQ3_S. Idle browser WebSockets do not
-keep the image backend active or restart it after a switch.
+The matrix lets `comfyui_auto` share the machine with single-GPU Strata on
+GPU 1. Switching to an incompatible backend drains and stops ComfyUI before
+releasing GPU 0. The boot service preloads Strata 0.2.48 Flash Next IQ3_S.
+Idle browser WebSockets allow the selector to switch backends.
 
 The lifecycle helper sets a drain marker before shutdown. The local extension
 rejects new prompt submissions with HTTP 503 while draining, counts accepted
@@ -442,19 +357,12 @@ sudo systemctl restart ollama-idle-suspend.service
 python3 /usr/local/libexec/ollama-idle-suspend.py --check
 ```
 
-## Stop and remove
+## Stop ComfyUI
 
-```bash
-sudo docker compose down
-sudo docker image rm local-ai/comfyui:0.43.0-cu130
-```
+Use the selector's **Unload** control to drain the queue and stop ComfyUI.
+Keep `~/.local/share/comfyui/models` when archiving the retired workspaces.
 
-The data directory remains available for reuse. Delete
-`~/.local/share/comfyui` only when its models and generated images are no
-longer wanted. No AUR package, dedicated system account or `/opt/comfyui`
-directory is used by this Docker installation.
-
-## Verification
+## Archived 0.43.0 verification
 
 Verified on 2026-10-29: container build and localhost API, PyTorch
 2.13.0+cu130 on an RTX 3090, all nine workflow nodes in the browser, and all

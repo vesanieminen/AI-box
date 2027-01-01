@@ -85,7 +85,7 @@ definitions are in `compose.yaml`.
 ### Available model IDs
 
 The routing matrix allows the single-GPU Strata 0.2.48 route and
-`comfyui-direct3d-v3` to run together. All other routes run alone.
+`comfyui_auto` to run together. All other routes run alone.
 Switches that require eviction wait for active inference and stop the
 previous backend before starting another.
 
@@ -589,14 +589,11 @@ tool use and general model/vision quality remain unverified.
 
 ## ComfyUI GPU switching
 
-The retained selector runs `comfyui_auto` alone. Its native `/comfyui/`
-route starts the image container and the local stop helper
-drains accepted image jobs before releasing the GPU for chat. Install the
-helper and create the container before applying this selector; see
-[ComfyUI setup and verification status](../comfyui/README.md).
-
-For simultaneous chat and image work, open [single-GPU Strata](strata-0.2.48.md)
-and use the [Direct3D-V3 ComfyUI route](../comfyui/README.md#direct3d-v3-preview).
+The selector serves one [ComfyUI workspace](../comfyui/README.md) at
+`/comfyui/`. The `comfyui_auto` route starts ComfyUI v0.50.0 on GPU 0,
+and the lifecycle helper drains accepted jobs before releasing the GPU.
+For simultaneous chat and ComfyUI work, use
+[single-GPU Strata](strata-0.2.48.md) on GPU 1.
 
 ## Strata 0.2.48
 

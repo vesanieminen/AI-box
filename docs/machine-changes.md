@@ -298,29 +298,9 @@ Fresh-boot verification remains outstanding.
 
 ## Local image generation
 
-Qwen-Image-2.1 uses an on-demand ComfyUI 0.43.0 Docker container built from a
-digest-pinned PyTorch 2.13.0 / CUDA 13.0 base. The retained Compose configuration publishes `0.0.0.0:8188` and
-uses GPU 0, UID/GID 1000, a read-only container root and automatic VRAM
-offloading. All model files, workflows, caches and generated images live under
-`~/.local/share/comfyui`; no ComfyUI host package or system account is required.
-The three core BF16 files total 32,440,124,920 bytes. The selected llama-swap
-boot service and default vLLM profile are retained. The retained selector adds `comfyui_auto` to the exclusive GPU group and serves
-its native interface at `http://192.168.0.181:8000/comfyui/`. The local lifecycle
-helper drains accepted image jobs before stopping Docker for a chat switch;
-the last 20 job results persist outside Git. The selected boot chat model is
-unchanged. LAN proxy/browser access and the `0.0.0.0:8188` listener passed verification.
-A simultaneous chat request waited for an active image to finish; new image
-submissions received HTTP 503 during draining. Docker stopped before chat
-loaded, and the successful image history and PNG survived a restart.
-All 36 suspend/lifecycle tests and Compose/selector validation passed.
-
-ComfyUI 0.47.0 is also available on the LAN at
-`http://192.168.0.181:8000/upstream/comfyui-v047/`. It shares the existing
-model weights through a read-only mount and uses separate application data
-under `~/.local/share/comfyui-0.47.0`. The two-GPU Qwen app, the legacy
-0.43.0 route, and chat share the llama-swap exclusive GPU group. Both
-ComfyUI queues participate in automatic suspend detection.
-[Restore commands and app link](../system/comfyui/README.md#comfyui-0470).
+The Qwen Image 2.1 BF16 weights are stored in the shared ComfyUI model
+library at `~/.local/share/comfyui/models`. The current single-GPU workspace
+is documented under [ComfyUI 0.50.0](#game-assets-on-comfyui-0500).
 
 The Pixal3D and TRELLIS.2 image-to-3D template uses seven local weights
 in the shared ComfyUI model directory. Download sources, pinned revisions,
@@ -445,7 +425,9 @@ with Prompt Enhancer enabled on both routes.
 ## Game Assets on ComfyUI 0.50.0
 
 The Game Assets workspace runs Qwen Image 2.1, VecShape, Direct3D-V3,
-UltraTex, SkinToken, and UniMate on GPU 0 through llama-swap. It uses
+UltraTex, SkinToken, and UniMate on GPU 0 through llama-swap at
+`http://192.168.0.181:8000/comfyui/`. The three older ComfyUI deployments
+were retired and their inputs, outputs, and workflows remain on disk. It uses
 the shared model library and keeps its workflows and outputs in
 `~/.local/share/comfyui-texture-v050`.
 The same workspace serves Qwen Image App Mode, LTX 2.3 video, YuE2 audio,

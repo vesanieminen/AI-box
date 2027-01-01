@@ -4,8 +4,8 @@ Use [Game Assets on ComfyUI 0.50.0](README.md#game-assets-on-comfyui-0500)
 for the Linux workflows, including **04 Low Poly Textured 512** and
 **00 UltraTex Retexture**.
 
-Open [Direct3D-V3 ComfyUI](http://192.168.0.181:8000/upstream/comfyui-direct3d-v3/)
-and select **Workflows → PixelArtistry**. **Originals** contains the seven
+Select **Workflows → PixelArtistry** in the current workspace. The archived
+Direct3D-V3 preview data contains an **Originals** folder with the seven
 unchanged JSON files from [PixelArtistry at revision `9cae180`](https://github.com/pixelartistry/PixelArtistry-Direct3D-V3/tree/9cae18010b6b93785871575ea63e526d9921c384/workflows).
 Workflows 01–06 in that folder depend on the pack's Windows Direct3D-V3 nodes.
 The upstream MIT license is captured with the workflows.

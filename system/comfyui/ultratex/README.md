@@ -9,10 +9,10 @@ packs to the existing custom-node allowlist. The Direct3D-V3 route and
 shared model mount use the existing machine setup.
 
 Open **PixelArtistry → UltraTex → 00_UltraTex_Retexture** in the
-[Direct3D-V3 preview](http://192.168.0.181:8000/upstream/comfyui-direct3d-v3/).
+[current ComfyUI workspace](http://192.168.0.181:8000/comfyui/).
 Select a GLB or OBJ and the matching original color image. UltraTex generates
 views and bakes them onto the supplied geometry. It saves a textured GLB under
-`~/.local/share/comfyui-direct3d-v3/output/3d/UltraTex/`.
+`~/.local/share/comfyui-texture-v050/output/3d/UltraTex/`.
 
 ## Restore model weights
 
